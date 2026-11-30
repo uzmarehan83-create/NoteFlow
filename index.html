@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NoteFlow 2.2 — Your Space</title>
+<title>NoteFlow 3.0 — Future of Notes</title>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8LHF0QPF63"></script>
@@ -15,168 +15,604 @@ gtag('js', new Date());
 gtag('config', 'G-8LHF0QPF63');
 </script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}
-body{
+:root {
+ --bg:#050b16;
+ --panel:#0a1425;
+ --card:#0c192c;
+ --border:rgba(91,155,255,.16);
+ --blue:#2684ff;
+ --cyan:#00e5ff;
+ --text:#e9f3ff;
+ --muted:#8298b8;
+ --glow:0 0 25px rgba(38,132,255,.16);
+}
+
+* {
+ box-sizing:border-box;
+}
+
+body {
  margin:0;
- font-family:Arial,sans-serif;
- background:#080f20;
- color:#eaf0ff;
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 75% 0%,rgba(0,143,255,.12),transparent 38%),
+ radial-gradient(ellipse at 0% 100%,rgba(0,229,255,.06),transparent 35%),
+ var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
  display:flex;
- min-height:100vh
 }
-.sidebar{
- width:240px;
- background:#0d1830;
- padding:25px 18px;
- border-right:1px solid #243453;
- flex-shrink:0
+
+button,input,textarea {
+ font:inherit;
 }
-.logo{font-size:25px;font-weight:bold;color:#8db5ff;margin-bottom:35px}
-.nav{
- padding:13px;
- margin:7px 0;
- border-radius:10px;
- cursor:pointer;
- color:#b9c8e8
-}
-.nav:hover,.nav.active{background:#20375f;color:white}
-main{flex:1;padding:30px;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{margin:0 0 8px}
-.subtitle{color:#94a7ca}
-button{
- border:0;
- padding:11px 16px;
- border-radius:9px;
- background:#477eea;
- color:white;
- cursor:pointer;
- font-weight:bold
-}
-button:hover{filter:brightness(1.12)}
-button.secondary{background:#263957}
-button.danger{background:#a63d50}
-input,textarea{
- width:100%;
- background:#111f39;
- color:white;
- border:1px solid #344969;
- padding:13px;
- border-radius:9px;
- outline:none;
- font:inherit
-}
-input:focus,textarea:focus{border-color:#76a5ff}
-.search{margin:25px 0 18px;max-width:500px}
-.notes{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
- gap:16px;
- margin-top:20px
-}
-.note{
- background:#111f39;
- border:1px solid #263b5d;
- padding:18px;
- border-radius:13px;
- min-height:170px;
+
+.sidebar {
+ width:255px;
+ min-height:100vh;
+ background:rgba(8,18,34,.94);
+ border-right:1px solid var(--border);
+ padding:30px 20px;
+ flex-shrink:0;
  display:flex;
  flex-direction:column;
- gap:12px
+ position:relative;
+ z-index:2;
 }
-.note h3{margin:0;overflow-wrap:anywhere}
-.note p{
- color:#aebedb;
+
+.logo {
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-family:'Space Grotesk',sans-serif;
+ font-size:25px;
+ font-weight:700;
+ letter-spacing:-1px;
+ margin-bottom:48px;
+}
+
+.logo-icon {
+ width:40px;
+ height:40px;
+ display:grid;
+ place-items:center;
+ border-radius:13px;
+ background:linear-gradient(135deg,#087bff,#00d9ed);
+ color:white;
+ box-shadow:0 0 22px rgba(0,174,255,.4);
+ font-size:22px;
+}
+
+.logo span {
+ color:var(--cyan);
+}
+
+.section-label {
+ color:#536d91;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:2px;
+ margin:0 0 14px 12px;
+}
+
+.nav {
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:14px;
+ margin:4px 0;
+ border-radius:12px;
+ cursor:pointer;
+ color:#8fa5c5;
+ font-size:14px;
+ font-weight:600;
+ transition:.25s;
+ border:1px solid transparent;
+}
+
+.nav:hover {
+ background:rgba(38,132,255,.08);
+ color:white;
+}
+
+.nav.active {
+ background:linear-gradient(100deg,rgba(38,132,255,.2),rgba(0,229,255,.07));
+ border:1px solid rgba(38,132,255,.25);
+ color:#65caff;
+ box-shadow:inset 3px 0 var(--cyan),var(--glow);
+}
+
+.nav-icon {
+ font-size:18px;
+ width:22px;
+ text-align:center;
+}
+
+.nav-count {
+ margin-left:auto;
+ font-size:11px;
+ color:#6f91ba;
+}
+
+.sidebar-bottom {
+ margin-top:auto;
+ padding:17px;
+ background:rgba(24,52,85,.24);
+ border:1px solid var(--border);
+ border-radius:14px;
+}
+
+.status {
+ display:flex;
+ align-items:center;
+ gap:9px;
+ color:#91a9c9;
+ font-size:12px;
+}
+
+.status-dot {
+ width:8px;
+ height:8px;
+ background:#00e5a0;
+ border-radius:50%;
+ box-shadow:0 0 10px #00e5a0;
+}
+
+.version {
+ color:#536d91;
+ font-size:10px;
+ margin-top:12px;
+ letter-spacing:1px;
+}
+
+main {
+ flex:1;
+ min-width:0;
+ padding:42px 48px;
+ max-width:1600px;
+ margin:0 auto;
+ width:100%;
+}
+
+.top {
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+ flex-wrap:wrap;
+}
+
+.eyebrow {
+ color:var(--cyan);
+ font-size:10px;
+ letter-spacing:3px;
+ font-weight:800;
+ margin-bottom:12px;
+}
+
+h1 {
+ font-family:'Space Grotesk',sans-serif;
+ font-size:clamp(28px,4vw,39px);
+ margin:0 0 8px;
+ letter-spacing:-1.5px;
+}
+
+.subtitle {
+ color:var(--muted);
+ font-size:14px;
+}
+
+button {
+ border:1px solid rgba(72,163,255,.3);
+ padding:12px 18px;
+ border-radius:11px;
+ background:linear-gradient(120deg,#087cff,#00aeea);
+ color:white;
+ cursor:pointer;
+ font-weight:700;
+ transition:.25s;
+ box-shadow:0 5px 22px rgba(0,126,255,.17);
+}
+
+button:hover {
+ transform:translateY(-2px);
+ box-shadow:0 0 24px rgba(0,183,255,.32);
+ filter:brightness(1.12);
+}
+
+button.secondary {
+ background:#14243a;
+ border-color:var(--border);
+ color:#b9d8fa;
+ box-shadow:none;
+}
+
+button.danger {
+ background:#351724;
+ border-color:#7e2945;
+ color:#ff91ac;
+ box-shadow:none;
+}
+
+.stats {
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:16px;
+ margin:34px 0 30px;
+}
+
+.stat {
+ padding:19px;
+ background:linear-gradient(135deg,rgba(16,39,68,.8),rgba(8,21,39,.8));
+ border:1px solid var(--border);
+ border-radius:15px;
+ position:relative;
+ overflow:hidden;
+}
+
+.stat:after {
+ content:"";
+ position:absolute;
+ right:-25px;
+ top:-35px;
+ width:90px;
+ height:90px;
+ background:rgba(0,176,255,.09);
+ filter:blur(20px);
+ border-radius:50%;
+}
+
+.stat-label {
+ color:#8298b8;
+ font-size:12px;
+}
+
+.stat-number {
+ font-family:'Space Grotesk',sans-serif;
+ font-size:25px;
+ font-weight:700;
+ margin-top:8px;
+ color:#e7f5ff;
+}
+
+.search-wrap {
+ position:relative;
+ max-width:650px;
+ margin-bottom:26px;
+}
+
+.search-icon {
+ position:absolute;
+ left:17px;
+ top:50%;
+ transform:translateY(-50%);
+ color:var(--cyan);
+ font-size:18px;
+ pointer-events:none;
+}
+
+input,textarea {
+ width:100%;
+ background:#09172a;
+ color:white;
+ border:1px solid #1d3a5c;
+ padding:14px 15px;
+ border-radius:11px;
+ outline:none;
+ transition:.2s;
+}
+
+input:focus,textarea:focus {
+ border-color:var(--cyan);
+ box-shadow:0 0 0 3px rgba(0,229,255,.08),0 0 18px rgba(0,229,255,.08);
+}
+
+.search {
+ padding-left:47px;
+}
+
+.notes {
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
+ gap:18px;
+}
+
+.note {
+ background:linear-gradient(145deg,rgba(15,34,57,.95),rgba(8,20,36,.98));
+ border:1px solid var(--border);
+ padding:21px;
+ border-radius:16px;
+ min-height:190px;
+ display:flex;
+ flex-direction:column;
+ gap:14px;
+ position:relative;
+ overflow:hidden;
+ transition:.3s;
+}
+
+.note:before {
+ content:"";
+ position:absolute;
+ top:0;
+ left:20px;
+ right:20px;
+ height:1px;
+ background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+ opacity:.35;
+}
+
+.note:hover {
+ transform:translateY(-5px);
+ border-color:rgba(0,210,255,.42);
+ box-shadow:0 10px 35px rgba(0,90,180,.14),0 0 15px rgba(0,229,255,.07);
+}
+
+.note h3 {
+ margin:0;
+ font-family:'Space Grotesk',sans-serif;
+ font-size:17px;
+ overflow-wrap:anywhere;
+}
+
+.note p {
+ color:#9bb1cf;
  white-space:pre-wrap;
  overflow-wrap:anywhere;
  flex:1;
- margin:0
+ margin:0;
+ font-size:13px;
+ line-height:1.7;
 }
-.note-actions{display:flex;gap:7px;flex-wrap:wrap}
-.note-actions button{padding:8px 10px;font-size:12px}
-.note small{color:#8095ba}
-.empty{color:#91a5c8;margin-top:40px}
-.modal{
+
+.note small {
+ color:#617b9e;
+ font-size:11px;
+}
+
+.note-actions {
+ display:flex;
+ gap:7px;
+ flex-wrap:wrap;
+}
+
+.note-actions button {
+ padding:8px 11px;
+ font-size:11px;
+ border-radius:8px;
+}
+
+.empty {
+ color:#7189aa;
+ text-align:center;
+ padding:65px 15px;
+ grid-column:1/-1;
+ border:1px dashed #24405e;
+ border-radius:16px;
+ background:rgba(10,25,43,.4);
+}
+
+.modal {
  display:none;
  position:fixed;
  inset:0;
- background:#000b;
+ background:rgba(1,6,15,.84);
+ backdrop-filter:blur(12px);
  align-items:center;
  justify-content:center;
  padding:15px;
- z-index:10
+ z-index:10;
 }
-.modal-box{
- background:#101e38;
- border:1px solid #344969;
- padding:24px;
- border-radius:15px;
- width:min(500px,100%)
+
+.modal-box {
+ background:linear-gradient(145deg,#10233d,#091527);
+ border:1px solid rgba(0,210,255,.3);
+ padding:27px;
+ border-radius:19px;
+ width:min(510px,100%);
+ box-shadow:0 0 50px rgba(0,120,255,.15);
 }
-.modal-box h2{margin-top:0}
-.modal-box textarea{height:180px;resize:vertical;margin:12px 0}
-.modal-box input{margin:8px 0}
-.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-@media(max-width:650px){
- body{display:block}
- .sidebar{width:100%;padding:15px}
- .logo{margin-bottom:12px}
- .sidebar nav{display:flex;flex-wrap:wrap}
- main{padding:20px}
+
+.modal-box h2 {
+ font-family:'Space Grotesk',sans-serif;
+ margin:0 0 22px;
+}
+
+.modal-box input {
+ margin:7px 0;
+}
+
+.modal-box textarea {
+ height:180px;
+ resize:vertical;
+ margin:10px 0;
+}
+
+#lockOptions {
+ color:#a5bad5;
+ font-size:13px;
+}
+
+#lockOptions input[type="checkbox"] {
+ width:auto;
+ accent-color:var(--cyan);
+}
+
+.modal-actions {
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:18px;
+}
+
+@media(max-width:850px) {
+ main {
+  padding:30px 24px;
+ }
+ .sidebar {
+  width:220px;
+ }
+}
+
+@media(max-width:650px) {
+ body {
+  display:block;
+ }
+ .sidebar {
+  width:100%;
+  min-height:auto;
+  padding:17px;
+ }
+ .logo {
+  margin-bottom:18px;
+ }
+ .sidebar nav {
+  display:flex;
+  flex-wrap:wrap;
+ }
+ .section-label {
+  margin-top:12px;
+ }
+ .nav {
+  flex:1;
+  min-width:105px;
+  justify-content:center;
+  padding:11px 7px;
+  gap:7px;
+  font-size:12px;
+ }
+ .nav-count {
+  display:none;
+ }
+ .sidebar-bottom {
+  display:none;
+ }
+ main {
+  padding:26px 17px;
+ }
+ .stats {
+  gap:9px;
+ }
+ .stat {
+  padding:13px;
+ }
+ .stat-number {
+  font-size:21px;
+ }
+ .stat-label {
+  font-size:10px;
+ }
+ .notes {
+  grid-template-columns:1fr;
+ }
 }
 </style>
- <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8LHF0QPF63"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-8LHF0QPF63');
-</script>
-
-</head>
-
-<body>
 </head>
 
 <body>
 
 <aside class="sidebar">
- <div class="logo">▤ NoteFlow</div>
- <div class="nav active" data-view="all" onclick="changeView('all')">▤ All Notes <span id="allCount"></span></div>
- <div class="nav" data-view="favorites" onclick="changeView('favorites')">☆ Favorites</div>
- <div class="nav" data-view="trash" onclick="changeView('trash')">▱ Trash</div>
- <p style="color:#7187ad;font-size:12px;margin-top:35px">YOUR PERSONAL WORKSPACE</p>
- <small style="color:#7187ad">NoteFlow 2.2</small>
+
+ <div class="logo">
+  <div class="logo-icon">▤</div>
+  Note<span>Flow</span>
+ </div>
+
+ <div class="section-label">WORKSPACE</div>
+
+ <nav>
+  <div class="nav active" data-view="all" onclick="changeView('all')">
+   <span class="nav-icon">▤</span>
+   All Notes
+   <span class="nav-count" id="allCount">0</span>
+  </div>
+
+  <div class="nav" data-view="favorites" onclick="changeView('favorites')">
+   <span class="nav-icon">☆</span>
+   Favorites
+  </div>
+
+  <div class="nav" data-view="trash" onclick="changeView('trash')">
+   <span class="nav-icon">▱</span>
+   Trash
+  </div>
+ </nav>
+
+ <div class="sidebar-bottom">
+  <div class="status">
+   <span class="status-dot"></span>
+   Your workspace is ready
+  </div>
+  <div class="version">NOTEFLOW 3.0 · FUTURE EDITION</div>
+ </div>
+
 </aside>
 
 <main>
+
  <div class="top">
   <div>
-   <h1 id="heading">Your Notes ✨</h1>
-   <div class="subtitle">Capture your thoughts. Keep your ideas.</div>
+   <div class="eyebrow">YOUR DIGITAL WORKSPACE</div>
+   <h1 id="heading">Your Notes</h1>
+   <div class="subtitle">Your ideas. Your space. Your future.</div>
   </div>
-  <button id="newButton" onclick="openEditor()">+ New Note</button>
+
+  <button id="newButton" onclick="openEditor()">＋ New Note</button>
  </div>
 
- <input class="search" id="search" placeholder="Search your notes..." oninput="renderNotes()">
+ <div class="stats">
+  <div class="stat">
+   <div class="stat-label">TOTAL NOTES</div>
+   <div class="stat-number" id="totalCount">0</div>
+  </div>
+
+  <div class="stat">
+   <div class="stat-label">FAVORITES</div>
+   <div class="stat-number" id="favoriteCount">0</div>
+  </div>
+
+  <div class="stat">
+   <div class="stat-label">PINNED NOTES</div>
+   <div class="stat-number" id="pinnedCount">0</div>
+  </div>
+ </div>
+
+ <div class="search-wrap">
+  <span class="search-icon">⌕</span>
+  <input class="search" id="search" placeholder="Search your notes..." oninput="renderNotes()">
+ </div>
+
  <div id="notes" class="notes"></div>
+
 </main>
 
 <div class="modal" id="editor">
  <div class="modal-box">
+
   <h2 id="editorHeading">Create Note</h2>
-  <input id="noteTitle" placeholder="Note title">
-  <textarea id="noteContent" placeholder="Write something..."></textarea>
+
+  <input id="noteTitle" placeholder="Give your note a title...">
+
+  <textarea id="noteContent" placeholder="Start writing your ideas..."></textarea>
+
   <div id="lockOptions">
-   <label><input type="checkbox" id="makeLocked" style="width:auto"> Password protect this note</label>
-   <input id="newPassword" type="password" placeholder="Create a password (for new locked notes)">
+   <label>
+    <input type="checkbox" id="makeLocked">
+    Password protect this note
+   </label>
+   <input id="newPassword" type="password" placeholder="Create a password">
   </div>
+
   <div class="modal-actions">
    <button onclick="saveNote()">Save Note</button>
    <button class="secondary" onclick="closeEditor()">Cancel</button>
   </div>
+
  </div>
 </div>
 
@@ -213,24 +649,34 @@ function uid(){
 
 function changeView(next){
  view=next;
+
  document.querySelectorAll('.nav').forEach(el=>{
   el.classList.toggle('active',el.dataset.view===next);
  });
+
  document.getElementById('heading').textContent=
-  next==='all'?'Your Notes ✨':
-  next==='favorites'?'Your Favorites ☆':'Trash ▱';
- document.getElementById('newButton').style.display=next==='trash'?'none':'block';
+  next==='all'?'Your Notes':
+  next==='favorites'?'Your Favorites':'Trash';
+
+ document.getElementById('newButton').style.display=
+  next==='trash'?'none':'block';
+
  renderNotes();
 }
 
 async function hashPassword(password,salt){
  const encoder=new TextEncoder();
+
  const keyMaterial=await crypto.subtle.importKey(
   'raw',encoder.encode(password),'PBKDF2',false,['deriveKey']
  );
+
  return crypto.subtle.deriveKey(
   {name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},
-  keyMaterial,{name:'AES-GCM',length:256},false,['encrypt','decrypt']
+  keyMaterial,
+  {name:'AES-GCM',length:256},
+  false,
+  ['encrypt','decrypt']
  );
 }
 
@@ -245,10 +691,15 @@ function fromBase64(value){
 async function encryptData(text,password){
  const salt=crypto.getRandomValues(new Uint8Array(16));
  const iv=crypto.getRandomValues(new Uint8Array(12));
+
  const key=await hashPassword(password,salt);
+
  const encrypted=await crypto.subtle.encrypt(
-  {name:'AES-GCM',iv},key,new TextEncoder().encode(text)
+  {name:'AES-GCM',iv},
+  key,
+  new TextEncoder().encode(text)
  );
+
  return {
   salt:toBase64(salt),
   iv:toBase64(iv),
@@ -257,37 +708,60 @@ async function encryptData(text,password){
 }
 
 async function decryptData(note,password){
- const key=await hashPassword(note.salt?password:password,fromBase64(note.salt));
+ const key=await hashPassword(password,fromBase64(note.salt));
+
  const decrypted=await crypto.subtle.decrypt(
   {name:'AES-GCM',iv:fromBase64(note.iv)},
-  key,fromBase64(note.data)
+  key,
+  fromBase64(note.data)
  );
+
  return JSON.parse(new TextDecoder().decode(decrypted));
 }
 
+function resetEditor(){
+ document.getElementById('noteTitle').readOnly=false;
+ document.getElementById('noteContent').readOnly=false;
+
+ document.querySelector('#editor .modal-actions').innerHTML=
+  '<button onclick="saveNote()">Save Note</button><button class="secondary" onclick="closeEditor()">Cancel</button>';
+}
+
 function openEditor(id=null){
+ resetEditor();
  editingId=id;
+
  const note=id?notes.find(n=>n.id===id):null;
+
  if(note&&note.locked){
   alert('Locked notes must be unlocked before editing.');
   return;
  }
- document.getElementById('editorHeading').textContent=note?'Edit Note':'Create Note';
+
+ document.getElementById('editorHeading').textContent=
+  note?'Edit Note':'Create Note';
+
  document.getElementById('noteTitle').value=note?.title||'';
  document.getElementById('noteContent').value=note?.content||'';
+
  document.getElementById('makeLocked').checked=false;
  document.getElementById('newPassword').value='';
- document.getElementById('lockOptions').style.display=note?'none':'block';
+
+ document.getElementById('lockOptions').style.display=
+  note?'none':'block';
+
  document.getElementById('editor').style.display='flex';
 }
 
 function closeEditor(){
+ resetEditor();
  document.getElementById('editor').style.display='none';
 }
 
 async function saveNote(){
  const title=document.getElementById('noteTitle').value.trim();
  const content=document.getElementById('noteContent').value.trim();
+
  if(!title&&!content){
   alert('Please write a title or some content.');
   return;
@@ -296,11 +770,15 @@ async function saveNote(){
  if(editingId){
   const note=notes.find(n=>n.id===editingId);
   if(!note)return;
+
   note.title=title||'Untitled';
   note.content=content;
   note.updated=Date.now();
+
  }else{
+
   const locked=document.getElementById('makeLocked').checked;
+
   let note={
    id:uid(),
    title:title||'Untitled',
@@ -314,38 +792,53 @@ async function saveNote(){
   };
 
   if(locked){
+
    if(!crypto.subtle){
-    alert('Secure encryption is unavailable in this browser. Open the HTTPS website.');
+    alert('Secure encryption is unavailable. Open the HTTPS website.');
     return;
    }
+
    const password=document.getElementById('newPassword').value;
+
    if(!password){
     alert('Please create a password.');
     return;
    }
+
    try{
     const encrypted=await encryptData(
-     JSON.stringify({title:note.title,content:note.content}),password
+     JSON.stringify({
+      title:note.title,
+      content:note.content
+     }),
+     password
     );
+
     note={...note,...encrypted,locked:true};
+
     delete note.title;
     delete note.content;
+
    }catch(error){
     alert('Could not protect this note.');
     return;
    }
   }
+
   notes.unshift(note);
  }
 
  if(!persist())return;
+
  closeEditor();
  renderNotes();
 }
 
 async function unlockNote(note){
  const password=prompt('Enter the password for this note:');
+
  if(password===null)return null;
+
  try{
   const data=await decryptData(note,password);
   unlockedNotes.add(note.id);
@@ -357,12 +850,15 @@ async function unlockNote(note){
 }
 
 async function verifyNotePassword(note){
- const password=prompt('🔐 Enter this note’s password to confirm deletion:');
+ const password=prompt('Enter this note’s password to confirm deletion:');
+
  if(password===null)return false;
+
  if(!password){
   alert('A password is required.');
   return false;
  }
+
  try{
   await decryptData(note,password);
   return true;
@@ -375,29 +871,32 @@ async function verifyNotePassword(note){
 async function openNote(id){
  const note=notes.find(n=>n.id===id);
  if(!note)return;
+
  if(note.locked){
+
   const data=await unlockNote(note);
   if(!data)return;
+
+  resetEditor();
+
   document.getElementById('editor').style.display='flex';
-  document.getElementById('editorHeading').textContent='Locked Note — View Only';
+  document.getElementById('editorHeading').textContent=
+   'Locked Note — View Only';
+
   document.getElementById('noteTitle').value=data.title;
   document.getElementById('noteContent').value=data.content;
+
   document.getElementById('noteTitle').readOnly=true;
   document.getElementById('noteContent').readOnly=true;
+
   document.getElementById('lockOptions').style.display='none';
+
   document.querySelector('#editor .modal-actions').innerHTML=
-   '<button class="secondary" onclick="closeLockedViewer()">Close</button>';
+   '<button class="secondary" onclick="closeEditor()">Close</button>';
+
  }else{
   openEditor(id);
  }
-}
-
-function closeLockedViewer(){
- document.getElementById('noteTitle').readOnly=false;
- document.getElementById('noteContent').readOnly=false;
- document.querySelector('#editor .modal-actions').innerHTML=
-  '<button onclick="saveNote()">Save Note</button><button class="secondary" onclick="closeEditor()">Cancel</button>';
- closeEditor();
 }
 
 async function deleteNote(id){
@@ -410,10 +909,14 @@ async function deleteNote(id){
  }
 
  if(note.trash){
+
   if(!confirm('Permanently delete this note? This cannot be undone.'))return;
+
   notes=notes.filter(n=>n.id!==id);
   unlockedNotes.delete(id);
+
  }else{
+
   note.trash=true;
   unlockedNotes.delete(id);
  }
@@ -423,12 +926,14 @@ async function deleteNote(id){
   renderNotes();
   return;
  }
+
  renderNotes();
 }
 
 function restoreNote(id){
  const note=notes.find(n=>n.id===id);
  if(!note)return;
+
  note.trash=false;
  persist();
  renderNotes();
@@ -437,6 +942,7 @@ function restoreNote(id){
 function toggleFavorite(id){
  const note=notes.find(n=>n.id===id);
  if(!note)return;
+
  note.favorite=!note.favorite;
  persist();
  renderNotes();
@@ -445,6 +951,7 @@ function toggleFavorite(id){
 function togglePin(id){
  const note=notes.find(n=>n.id===id);
  if(!note)return;
+
  note.pinned=!note.pinned;
  persist();
  renderNotes();
@@ -453,27 +960,46 @@ function togglePin(id){
 function renderNotes(){
  const container=document.getElementById('notes');
  const query=document.getElementById('search').value.toLowerCase();
- document.getElementById('allCount').textContent=
-  '('+notes.filter(n=>!n.trash).length+')';
+
+ const activeNotes=notes.filter(n=>!n.trash);
+
+ document.getElementById('allCount').textContent=activeNotes.length;
+ document.getElementById('totalCount').textContent=activeNotes.length;
+ document.getElementById('favoriteCount').textContent=
+  activeNotes.filter(n=>n.favorite).length;
+ document.getElementById('pinnedCount').textContent=
+  activeNotes.filter(n=>n.pinned).length;
 
  let visible=notes.filter(note=>{
+
   if(view==='trash'?!note.trash:note.trash)return false;
+
   if(view==='favorites'&&!note.favorite)return false;
+
   if(note.locked){
-   return query===''&&true;
+   return query==='';
   }
+
   return (note.title+' '+note.content).toLowerCase().includes(query);
  });
 
- visible.sort((a,b)=>(Number(b.pinned)-Number(a.pinned))||((b.updated||0)-(a.updated||0)));
+ visible.sort((a,b)=>
+  (Number(b.pinned)-Number(a.pinned))||
+  ((b.updated||0)-(a.updated||0))
+ );
 
  if(!visible.length){
-  container.innerHTML='<div class="empty">No notes here yet. Create a note to get started!</div>';
+
+  container.innerHTML=
+   '<div class="empty">✦<br><br>No notes here yet.<br>Create a note to get started!</div>';
+
   return;
  }
 
  container.innerHTML='';
+
  visible.forEach(note=>{
+
   const card=document.createElement('article');
   card.className='note';
 
@@ -481,10 +1007,14 @@ function renderNotes(){
   title.textContent=note.locked?'🔒 Locked Note':note.title;
 
   const content=document.createElement('p');
-  content.textContent=note.locked?'Your private note is protected.':note.content;
+  content.textContent=note.locked?
+   'Your private note is protected.':
+   note.content;
 
   const date=document.createElement('small');
-  date.textContent=note.pinned?'📌 Pinned · '+new Date(note.updated||note.created).toLocaleDateString():
+
+  date.textContent=
+   (note.pinned?'📌 Pinned · ':'')+
    new Date(note.updated||note.created).toLocaleDateString();
 
   const actions=document.createElement('div');
@@ -499,22 +1029,28 @@ function renderNotes(){
   }
 
   if(note.trash){
+
    addButton('Restore',()=>restoreNote(note.id));
    addButton('Delete permanently',()=>deleteNote(note.id),'danger');
+
   }else{
+
    addButton('Open',()=>openNote(note.id));
    addButton(note.favorite?'★':'☆',()=>toggleFavorite(note.id));
    addButton(note.pinned?'Unpin':'📌 Pin',()=>togglePin(note.id));
    addButton('Delete',()=>deleteNote(note.id),'danger');
+
   }
 
   card.append(title,content,date,actions);
   container.appendChild(card);
+
  });
 }
 
 loadNotes();
 renderNotes();
 </script>
+
 </body>
 </html>
