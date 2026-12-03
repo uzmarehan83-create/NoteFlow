@@ -4,474 +4,449 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NoteFlow 5.0 — Black Edition</title>
+<title>NoteFlow 5.1 — Pure Black</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
 
-:root{
---bg:#000;
---panel:#090909;
---card:#111;
---line:#252525;
---text:#fff;
---muted:#929292;
---blue:#438cff;
---purple:#9875ff;
---red:#ff647c;
---green:#48d6a0;
+:root {
+  --bg:#000000;
+  --panel:#080808;
+  --card:#101010;
+  --line:#252525;
+  --text:#ffffff;
+  --muted:#929292;
+  --accent:#ffffff;
 }
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+}
 button,input,textarea{font:inherit}
-button{cursor:pointer;border:1px solid transparent;border-radius:10px;padding:10px 15px;background:var(--blue);color:white;font-weight:700;transition:.2s}
-button:hover{filter:brightness(1.2);transform:translateY(-1px)}
-button.secondary{background:#171717;border-color:#303030;color:white}
-button.danger{background:#421a25}
-input,textarea{width:100%;background:#080808;border:1px solid #292929;border-radius:10px;padding:13px;color:white;outline:none}
-input:focus,textarea:focus{border-color:var(--blue)}
-textarea{min-height:140px;resize:vertical}
+button{cursor:pointer}
 .app{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#050505;border-right:1px solid #222;padding:24px 16px;flex-shrink:0}
-.brand{font-size:24px;font-weight:800;margin:0 0 32px 8px;letter-spacing:-1px}
-.brand span{color:var(--blue)}
-.nav-label{font-size:10px;color:#777;letter-spacing:2px;font-weight:800;margin:22px 10px 9px}
-.nav button{display:flex;width:100%;text-align:left;gap:12px;background:transparent;color:#999;margin:3px 0;border:0}
-.nav button.active,.nav button:hover{background:#151515;color:white}
-.main{flex:1;min-width:0;padding:32px;max-width:1500px;margin:auto;width:100%}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}
-h1{font-size:31px;margin:0 0 5px}
-h2{margin-top:0}
-.sub{color:var(--muted);font-size:14px}
-.page{display:none}.page.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:21px;margin-bottom:17px}
-.stat{font-size:34px;font-weight:800;margin-top:12px}
-.muted{color:var(--muted)}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.toolbar input{flex:1;min-width:180px}
-.note{background:var(--card);border:1px solid #282828;padding:18px;border-radius:14px;min-height:150px;display:flex;flex-direction:column;gap:10px}
-.note h3{margin:0}.note p{color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
-.note-actions{display:flex;gap:7px;flex-wrap:wrap}
-.note-actions button{font-size:12px;padding:7px 10px}
-.small{font-size:12px;color:var(--muted)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.row>*{flex:1}
-.list-item{display:flex;align-items:center;gap:12px;padding:13px;border-bottom:1px solid #252525}
-.list-item span{flex:1;overflow-wrap:anywhere}
-.list-item.done span{text-decoration:line-through;color:var(--muted)}
-.timer{font-size:66px;font-weight:800;text-align:center;margin:25px}
-.empty{text-align:center;color:var(--muted);padding:35px}
-@media(max-width:750px){
-.app{display:block}
-.sidebar{width:100%;padding:14px}
-.brand{margin:4px 8px 12px}
-.nav{display:flex;overflow-x:auto;gap:5px}
-.nav-label{display:none}
-.nav button{white-space:nowrap;width:auto}
-.main{padding:18px}
-h1{font-size:25px}
+.sidebar{
+  width:245px;
+  background:#050505;
+  border-right:1px solid var(--line);
+  padding:28px 18px;
+  flex-shrink:0;
+}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#777}
+.side-label{
+  color:#666;font-size:10px;font-weight:700;
+  letter-spacing:2px;margin:38px 10px 12px;
+}
+.nav{
+  width:100%;display:flex;align-items:center;gap:12px;
+  padding:13px 14px;border:0;border-radius:10px;
+  color:#aaa;background:transparent;text-align:left;
+  margin:4px 0;font-size:14px;
+}
+.nav:hover,.nav.active{background:#191919;color:white}
+.count{margin-left:auto;color:#777}
+.sidebar-bottom{
+  position:sticky;top:90vh;margin-top:60px;
+  color:#666;font-size:12px;padding:10px;
+}
+.main{flex:1;min-width:0;padding:35px 5%;max-width:1500px}
+.topbar{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;margin-bottom:42px;
+}
+.tag{font-size:11px;letter-spacing:2px;color:#777}
+.top-title{font-size:14px;color:#aaa}
+.profile{
+  border:1px solid var(--line);border-radius:50%;
+  width:38px;height:38px;display:grid;place-items:center;
+  background:#111;font-weight:700;
+}
+.hero{margin-bottom:32px}
+.hero h1{font-size:clamp(32px,5vw,52px);margin:10px 0 8px;letter-spacing:-2px}
+.hero p{color:#888;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.btn{
+  background:white;color:black;border:1px solid white;
+  border-radius:9px;padding:12px 18px;font-weight:700;
+}
+.btn:hover{background:#ccc}
+.btn.secondary{background:#111;color:white;border-color:#333}
+.btn.secondary:hover{background:#222}
+.search{
+  width:100%;max-width:420px;background:#101010;
+  color:white;border:1px solid #292929;border-radius:9px;
+  padding:13px 15px;outline:none;
+}
+.search:focus{border-color:#777}
+.stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;margin:28px 0;
+}
+.stat{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:13px;padding:20px;
+}
+.stat small{color:#777}
+.stat h2{font-size:28px;margin:10px 0 0}
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;margin:35px 0 18px;
+}
+.section-head h2{font-size:19px;margin:0}
+.notes{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:15px;
+}
+.note{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:13px;padding:19px;min-height:170px;
+  display:flex;flex-direction:column;
+}
+.note h3{font-size:17px;margin:0 0 10px;overflow-wrap:anywhere}
+.note p{
+  color:#999;font-size:13px;line-height:1.6;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  flex:1;margin:0 0 18px;
+}
+.note-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.note-date{font-size:10px;color:#666}
+.note-buttons{display:flex;gap:5px}
+.icon-btn{
+  border:1px solid #292929;background:#151515;color:#ddd;
+  border-radius:7px;padding:7px 9px;
+}
+.icon-btn:hover{background:#303030}
+.empty{
+  grid-column:1/-1;text-align:center;padding:65px 15px;
+  border:1px dashed #292929;border-radius:13px;color:#777;
+}
+.empty h3{color:white}
+.modal{
+  display:none;position:fixed;inset:0;background:#000c;
+  z-index:10;align-items:center;justify-content:center;padding:18px;
+}
+.modal.open{display:flex}
+.modal-box{
+  width:100%;max-width:550px;background:#0b0b0b;
+  border:1px solid #333;border-radius:15px;padding:25px;
+}
+.modal-box h2{margin-top:0}
+.field{
+  width:100%;background:#151515;border:1px solid #333;
+  color:white;border-radius:8px;padding:13px;margin:8px 0 15px;
+  outline:none;
+}
+textarea.field{min-height:180px;resize:vertical}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px}
+.footer{
+  border-top:1px solid #222;margin-top:60px;padding-top:20px;
+  color:#555;font-size:12px;text-align:center;
+}
+@media(max-width:700px){
+  .sidebar{width:66px;padding:20px 8px}
+  .logo{font-size:0}.logo:first-letter{font-size:24px}
+  .side-label,.nav span:not(.nav-icon),.sidebar-bottom{display:none}
+  .nav{justify-content:center;padding:14px 5px;font-size:19px}
+  .main{padding:23px 15px}
+  .stats{gap:7px}
+  .stat{padding:12px}
+  .stat h2{font-size:22px}
 }
 </style>
 </head>
 <body>
+
 <div class="app">
-<aside class="sidebar">
-<div class="brand">▤ Note<span>Flow</span></div>
-<div class="nav-label">WORKSPACE</div>
-<nav class="nav">
-<button class="active" data-page="home">▦ Overview</button>
-<button data-page="notes">▤ All Notes</button>
-<button data-page="favorites">☆ Favorites</button>
-<button data-page="trash">▱ Trash</button>
-</nav>
-<div class="nav-label">PRODUCTIVITY</div>
-<nav class="nav">
-<button data-page="tasks">✓ Tasks</button>
-<button data-page="planner">▦ Planner</button>
-<button data-page="focus">◷ Focus Timer</button>
-<button data-page="goals">◎ Goals</button>
-</nav>
-<div class="nav-label">STUDIO</div>
-<nav class="nav">
-<button data-page="voice">🎙 Voice Studio</button>
-<button data-page="flashcards">▣ Flashcards</button>
-<button data-page="quiz">✎ Quiz Maker</button>
-<button data-page="journal">✧ Journal</button>
-<button data-page="export">⇩ Export Center</button>
-</nav>
-</aside>
+  <aside class="sidebar">
+    <div class="logo">Note<span>Flow.</span></div>
 
-<main class="main">
-<header class="top">
-<div>
-<h1 id="pageTitle">Your Workspace</h1>
-<div class="sub" id="pageSub">Your ideas. Your space. Your future.</div>
-</div>
-<button onclick="newNote()">＋ New Note</button>
-</header>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-page="all">▤ <span>All Notes</span><span class="count" id="allCount">0</span></button>
+    <button class="nav" data-page="favorites">☆ <span>Favorites</span></button>
+    <button class="nav" data-page="trash">▱ <span>Trash</span></button>
 
-<section class="page active" id="home">
-<div class="grid">
-<div class="card"><div class="muted">TOTAL NOTES</div><div class="stat" id="statNotes">0</div></div>
-<div class="card"><div class="muted">FAVORITES</div><div class="stat" id="statFav">0</div></div>
-<div class="card"><div class="muted">TASKS TO DO</div><div class="stat" id="statTasks">0</div></div>
-</div>
-<div class="card">
-<h2>Welcome to NoteFlow 5.0</h2>
-<p class="muted">A darker workspace. A clearer mind. Everything you need to organise your ideas.</p>
-<button onclick="go('notes')">Open my notes</button>
-</div>
-<div class="card"><h2>Recent Notes</h2><div id="recentNotes"></div></div>
-</section>
+    <div class="sidebar-bottom">NOTEFLOW 5.1<br>YOUR SPACE. YOUR IDEAS.</div>
+  </aside>
 
-<section class="page" id="notes">
-<div class="toolbar">
-<input id="noteSearch" placeholder="Search your notes..." oninput="renderNotes()">
-<button onclick="newNote()">＋ Create Note</button>
-</div>
-<div class="grid" id="notesGrid"></div>
-</section>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="tag">YOUR DIGITAL WORKSPACE</div>
+        <div class="top-title">Welcome to NoteFlow</div>
+      </div>
+      <div class="profile">N</div>
+    </div>
 
-<section class="page" id="favorites"><div class="grid" id="favGrid"></div></section>
-<section class="page" id="trash">
-<div class="toolbar"><button class="danger" onclick="emptyTrash()">Empty Trash</button></div>
-<div class="grid" id="trashGrid"></div>
-</section>
+    <section class="hero">
+      <div class="tag" id="pageTag">NOTEFLOW / WORKSPACE</div>
+      <h1 id="pageTitle">Your Notes.</h1>
+      <p id="pageDescription">Your ideas. Your space. Your future.</p>
+    </section>
 
-<section class="page" id="editor">
-<div class="card">
-<label class="muted">NOTE TITLE</label>
-<input id="editTitle" placeholder="Give your note a title..." style="margin:8px 0 16px">
-<label class="muted">YOUR CONTENT</label>
-<textarea id="editBody" placeholder="Start writing your ideas..."></textarea>
-<div class="toolbar">
-<button onclick="saveNote()">Save Note</button>
-<button class="secondary" onclick="go('notes')">Cancel</button>
-</div>
-</div>
-</section>
+    <div class="actions">
+      <button class="btn" id="newNote">＋ New Note</button>
+      <button class="btn secondary" id="exportBtn">↓ Export Notes</button>
+    </div>
 
-<section class="page" id="tasks">
-<div class="card">
-<h2>Add a task</h2>
-<div class="row"><input id="taskInput" placeholder="What do you need to do?"><button onclick="addTask()">Add Task</button></div>
-</div>
-<div class="card"><h2>Your Tasks</h2><div id="taskList"></div></div>
-</section>
+    <input class="search" id="search" placeholder="⌕  Search your notes...">
 
-<section class="page" id="planner">
-<div class="card">
-<h2>Daily Planner</h2>
-<input type="date" id="planDate">
-<textarea id="planText" placeholder="Write your plan for this day..." style="margin-top:12px"></textarea>
-<button style="margin-top:12px" onclick="savePlan()">Save Plan</button>
-</div>
-<div class="card"><h2>Saved Plans</h2><div id="savedPlans"></div></div>
-</section>
+    <div class="stats">
+      <div class="stat"><small>TOTAL NOTES</small><h2 id="totalStat">0</h2></div>
+      <div class="stat"><small>FAVORITES</small><h2 id="favoriteStat">0</h2></div>
+      <div class="stat"><small>TRASH</small><h2 id="trashStat">0</h2></div>
+    </div>
 
-<section class="page" id="focus">
-<div class="card">
-<h2 style="text-align:center">Focus Timer</h2>
-<div class="timer" id="timerDisplay">25:00</div>
-<div class="row">
-<button onclick="startTimer()">Start</button>
-<button class="secondary" onclick="pauseTimer()">Pause</button>
-<button class="secondary" onclick="resetTimer()">Reset</button>
-</div>
-<p class="muted" style="text-align:center">Focus on one thing at a time.</p>
-</div>
-</section>
+    <div class="section-head">
+      <h2 id="listTitle">All Notes</h2>
+      <span class="tag" id="visibleCount">0 NOTES</span>
+    </div>
 
-<section class="page" id="goals">
-<div class="card">
-<h2>Create a Goal</h2>
-<div class="row"><input id="goalInput" placeholder="Your goal..."><button onclick="addGoal()">Add Goal</button></div>
-</div>
-<div class="card"><h2>Your Goals</h2><div id="goalList"></div></div>
-</section>
+    <div class="notes" id="notes"></div>
 
-<section class="page" id="voice">
-<div class="card">
-<h2>Voice Studio</h2>
-<p class="muted">Turn your speech into text using your browser's speech recognition.</p>
-<div class="row"><button onclick="startVoice()">🎙 Start Listening</button><button class="secondary" onclick="stopVoice()">Stop</button></div>
-<textarea id="voiceText" placeholder="Your recognized words appear here..." style="margin-top:15px"></textarea>
-<button style="margin-top:10px" onclick="voiceToNote()">Save as Note</button>
-<p id="voiceStatus" class="small"></p>
+    <div class="footer">NOTEFLOW 5.1 · PURE BLACK EDITION · MADE FOR YOUR IDEAS</div>
+  </main>
 </div>
-</section>
 
-<section class="page" id="flashcards">
-<div class="card">
-<h2>Create a Flashcard</h2>
-<input id="flashFront" placeholder="Question / Front" style="margin-bottom:10px">
-<input id="flashBack" placeholder="Answer / Back" style="margin-bottom:10px">
-<button onclick="addFlash()">Add Flashcard</button>
-</div>
-<div class="card"><h2>Study Cards</h2><div id="flashList"></div></div>
-</section>
-
-<section class="page" id="quiz">
-<div class="card">
-<h2>Quiz Maker</h2>
-<input id="quizQuestion" placeholder="Write a question..." style="margin-bottom:10px">
-<input id="quizAnswer" placeholder="Correct answer..." style="margin-bottom:10px">
-<button onclick="addQuiz()">Add Question</button>
-</div>
-<div class="card"><h2>Your Questions</h2><div id="quizList"></div></div>
-</section>
-
-<section class="page" id="journal">
-<div class="card">
-<h2>Daily Journal</h2>
-<input type="date" id="journalDate">
-<textarea id="journalText" placeholder="Write about your day..." style="margin-top:12px"></textarea>
-<button style="margin-top:10px" onclick="saveJournal()">Save Entry</button>
-</div>
-<div class="card"><h2>Previous Entries</h2><div id="journalList"></div></div>
-</section>
-
-<section class="page" id="export">
-<div class="card">
-<h2>Export your data</h2>
-<p class="muted">Download a backup of your notes, tasks, plans and other NoteFlow data.</p>
-<button onclick="exportData()">Download Backup</button>
-</div>
-<div class="card">
-<h2>Import a backup</h2>
-<input type="file" id="importFile" accept=".json,application/json">
-<button style="margin-top:10px" onclick="importData()">Import Backup</button>
-</div>
-</section>
-</main>
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h2 id="modalTitle">Create a Note</h2>
+    <label for="noteTitle">Note title</label>
+    <input class="field" id="noteTitle" placeholder="Give your note a title...">
+    <label for="noteContent">Your thoughts</label>
+    <textarea class="field" id="noteContent" placeholder="Start writing..."></textarea>
+    <div class="modal-actions">
+      <button class="btn secondary" id="cancelBtn">Cancel</button>
+      <button class="btn" id="saveBtn">Save Note</button>
+    </div>
+  </div>
 </div>
 
 <script>
-"use strict";
-const KEY="noteflow_5_";
-const defaults={notes:[],tasks:[],goals:[],plans:{},flash:[],quiz:[],journal:{}};
-let data={};
+const STORAGE_KEY = "noteflow_51_black";
+let notes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let page = "all";
+let editingId = null;
 
-function load(){
- try{
-  for(const k in defaults){
-   const raw=localStorage.getItem(KEY+k);
-   data[k]=raw?JSON.parse(raw):structuredClone(defaults[k]);
-  }
- }catch(e){
-  data=structuredClone(defaults);
-  alert("Some saved data could not be read. A fresh workspace was opened.");
- }
-}
-function save(){
- for(const k in data)localStorage.setItem(KEY+k,JSON.stringify(data[k]));
-}
-let currentEdit=null;
-const titles={
-home:"Your Workspace",notes:"All Notes",favorites:"Favorites",
-trash:"Trash",editor:"Note Editor",tasks:"Tasks",planner:"Daily Planner",
-focus:"Focus Timer",goals:"Goals",voice:"Voice Studio",
-flashcards:"Flashcards",quiz:"Quiz Maker",journal:"Journal",export:"Export Center"
-};
-function go(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
- document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- document.getElementById("pageTitle").textContent=titles[page]||"NoteFlow";
- document.getElementById("pageSub").textContent=page==="home"?"Your ideas. Your space. Your future.":"Manage your workspace";
- renderAll();
-}
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+const $ = id => document.getElementById(id);
 
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function saveData(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
 }
-function newNote(){
- currentEdit=null;
- document.getElementById("editTitle").value="";
- document.getElementById("editBody").value="";
- go("editor");
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
 }
-function saveNote(){
- const title=document.getElementById("editTitle").value.trim();
- const body=document.getElementById("editBody").value.trim();
- if(!title&&!body){alert("Write something before saving.");return;}
- if(currentEdit){
-  const n=data.notes.find(x=>x.id===currentEdit);
-  if(n){n.title=title||"Untitled";n.body=body;n.updated=Date.now();}
- }else{
-  data.notes.unshift({id:crypto.randomUUID(),title:title||"Untitled",body,fav:false,pinned:false,trash:false,created:Date.now()});
- }
- save();go("notes");
+
+function dateText(date){
+  return new Date(date).toLocaleDateString();
 }
-function editNote(id){
- const n=data.notes.find(x=>x.id===id);if(!n)return;
- currentEdit=id;
- document.getElementById("editTitle").value=n.title;
- document.getElementById("editBody").value=n.body;
- go("editor");
+
+function updateStats(){
+  const active = notes.filter(n => !n.deleted);
+  $("totalStat").textContent = active.length;
+  $("favoriteStat").textContent = active.filter(n => n.favorite).length;
+  $("trashStat").textContent = notes.filter(n => n.deleted).length;
+  $("allCount").textContent = active.length;
 }
-function toggleFav(id){const n=data.notes.find(x=>x.id===id);if(n)n.fav=!n.fav;save();renderAll();}
-function togglePin(id){const n=data.notes.find(x=>x.id===id);if(n)n.pinned=!n.pinned;save();renderAll();}
-function trashNote(id){const n=data.notes.find(x=>x.id===id);if(n)n.trash=true;save();renderAll();}
-function restoreNote(id){const n=data.notes.find(x=>x.id===id);if(n)n.trash=false;save();renderAll();}
-function deleteNote(id){
- if(!confirm("Permanently delete this note?"))return;
- data.notes=data.notes.filter(n=>n.id!==id);save();renderAll();
+
+function showPage(nextPage){
+  page = nextPage;
+  document.querySelectorAll(".nav").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === page);
+  });
+
+  const names = {
+    all:["Your Notes.","NOTEFLOW / WORKSPACE","All Notes"],
+    favorites:["Your Favorites.","NOTEFLOW / FAVORITES","Favorites"],
+    trash:["Your Trash.","NOTEFLOW / TRASH","Trash"]
+  };
+
+  $("pageTitle").textContent = names[page][0];
+  $("pageTag").textContent = names[page][1];
+  $("listTitle").textContent = names[page][2];
+  $("pageDescription").textContent =
+    page === "trash" ? "Deleted notes stay here until you restore or remove them." :
+    page === "favorites" ? "Your most important ideas, all in one place." :
+    "Your ideas. Your space. Your future.";
+
+  renderNotes();
 }
-function noteCard(n){
- return `<article class="note">
- <div class="small">${n.pinned?"📌 Pinned · ":""}${n.fav?"★ Favorite · ":""}${new Date(n.updated||n.created).toLocaleDateString()}</div>
- <h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>
- <div class="note-actions">
- <button onclick="editNote('${n.id}')">Edit</button>
- <button class="secondary" onclick="toggleFav('${n.id}')">${n.fav?"★":"☆"}</button>
- <button class="secondary" onclick="togglePin('${n.id}')">${n.pinned?"Unpin":"Pin"}</button>
- <button class="danger" onclick="trashNote('${n.id}')">Trash</button>
- </div></article>`;
-}
+
 function renderNotes(){
- const q=(document.getElementById("noteSearch")?.value||"").toLowerCase();
- const active=data.notes.filter(n=>!n.trash&&(`${n.title} ${n.body}`).toLowerCase().includes(q)).sort((a,b)=>Number(b.pinned)-Number(a.pinned));
- document.getElementById("notesGrid").innerHTML=active.map(noteCard).join("")||'<div class="empty">No notes yet. Create your first note!</div>';
-}
-function renderAll(){
- const active=data.notes.filter(n=>!n.trash);
- document.getElementById("statNotes").textContent=active.length;
- document.getElementById("statFav").textContent=active.filter(n=>n.fav).length;
- document.getElementById("statTasks").textContent=data.tasks.filter(t=>!t.done).length;
- document.getElementById("recentNotes").innerHTML=active.slice(0,4).map(noteCard).join("")||'<div class="empty">Your recent notes will appear here.</div>';
- renderNotes();
- document.getElementById("favGrid").innerHTML=active.filter(n=>n.fav).map(noteCard).join("")||'<div class="empty">No favorites yet.</div>';
- document.getElementById("trashGrid").innerHTML=data.notes.filter(n=>n.trash).map(n=>`<article class="note"><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><div class="note-actions"><button onclick="restoreNote('${n.id}')">Restore</button><button class="danger" onclick="deleteNote('${n.id}')">Delete Forever</button></div></article>`).join("")||'<div class="empty">Trash is empty.</div>';
- renderTasks();renderGoals();renderPlans();renderFlash();renderQuiz();renderJournal();
-}
-function emptyTrash(){
- if(!confirm("Permanently delete everything in Trash?"))return;
- data.notes=data.notes.filter(n=>!n.trash);save();renderAll();
-}
-function addTask(){
- const v=document.getElementById("taskInput").value.trim();if(!v)return;
- data.tasks.push({id:crypto.randomUUID(),text:v,done:false});
- document.getElementById("taskInput").value="";save();renderAll();
-}
-function toggleTask(id){const t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save();renderAll();}
-function removeTask(id){data.tasks=data.tasks.filter(t=>t.id!==id);save();renderAll();}
-function renderTasks(){
- document.getElementById("taskList").innerHTML=data.tasks.map(t=>`<div class="list-item ${t.done?"done":""}"><input type="checkbox" style="width:auto" ${t.done?"checked":""} onchange="toggleTask('${t.id}')"><span>${esc(t.text)}</span><button class="danger" onclick="removeTask('${t.id}')">Delete</button></div>`).join("")||'<div class="empty">No tasks yet.</div>';
-}
-function addGoal(){
- const v=document.getElementById("goalInput").value.trim();if(!v)return;
- data.goals.push({id:crypto.randomUUID(),text:v,done:false});
- document.getElementById("goalInput").value="";save();renderAll();
-}
-function toggleGoal(id){const g=data.goals.find(x=>x.id===id);if(g)g.done=!g.done;save();renderAll();}
-function removeGoal(id){data.goals=data.goals.filter(x=>x.id!==id);save();renderAll();}
-function renderGoals(){
- document.getElementById("goalList").innerHTML=data.goals.map(g=>`<div class="list-item ${g.done?"done":""}"><input type="checkbox" style="width:auto" ${g.done?"checked":""} onchange="toggleGoal('${g.id}')"><span>${esc(g.text)}</span><button class="danger" onclick="removeGoal('${g.id}')">Delete</button></div>`).join("")||'<div class="empty">Add a goal to get started.</div>';
-}
-function savePlan(){
- const d=document.getElementById("planDate").value;
- if(!d){alert("Choose a date first.");return;}
- data.plans[d]=document.getElementById("planText").value;save();renderPlans();alert("Plan saved!");
-}
-function renderPlans(){
- document.getElementById("savedPlans").innerHTML=Object.keys(data.plans).sort().reverse().map(d=>`<div class="list-item"><span><b>${esc(d)}</b><br>${esc(data.plans[d])}</span><button class="secondary" onclick="loadPlan('${d}')">Open</button><button class="danger" onclick="deletePlan('${d}')">Delete</button></div>`).join("")||'<div class="empty">No saved plans.</div>';
-}
-function loadPlan(d){document.getElementById("planDate").value=d;document.getElementById("planText").value=data.plans[d];}
-function deletePlan(d){delete data.plans[d];save();renderPlans();}
+  const search = $("search").value.toLowerCase().trim();
+  let filtered = notes.filter(note => {
+    if(page === "all" && note.deleted) return false;
+    if(page === "favorites" && (note.deleted || !note.favorite)) return false;
+    if(page === "trash" && !note.deleted) return false;
 
-let timerSeconds=1500,timerInterval=null;
-function showTimer(){document.getElementById("timerDisplay").textContent=String(Math.floor(timerSeconds/60)).padStart(2,"0")+":"+String(timerSeconds%60).padStart(2,"0");}
-function startTimer(){
- if(timerInterval)return;
- timerInterval=setInterval(()=>{
-  if(timerSeconds>0){timerSeconds--;showTimer();}
-  else{pauseTimer();alert("Focus session complete!");}
- },1000);
-}
-function pauseTimer(){clearInterval(timerInterval);timerInterval=null;}
-function resetTimer(){pauseTimer();timerSeconds=1500;showTimer();}
+    return (note.title + " " + note.content).toLowerCase().includes(search);
+  });
 
-function startVoice(){
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Speech){document.getElementById("voiceStatus").textContent="Speech recognition is not supported in this browser. Try Chrome.";return;}
- const rec=new Speech();rec.lang="en-US";rec.interimResults=true;rec.continuous=true;
- rec.onresult=e=>{
-  let s="";for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript+" ";
-  document.getElementById("voiceText").value=s.trim();
- };
- rec.onerror=e=>document.getElementById("voiceStatus").textContent="Voice error: "+e.error;
- rec.onend=()=>{window.currentRecognition=null;};
- window.currentRecognition=rec;rec.start();
- document.getElementById("voiceStatus").textContent="Listening...";
-}
-function stopVoice(){
- if(window.currentRecognition)window.currentRecognition.stop();
- document.getElementById("voiceStatus").textContent="Stopped.";
-}
-function voiceToNote(){
- const v=document.getElementById("voiceText").value.trim();
- if(!v){alert("Record or type something first.");return;}
- data.notes.unshift({id:crypto.randomUUID(),title:"Voice Note",body:v,fav:false,pinned:false,trash:false,created:Date.now()});
- save();go("notes");
-}
-function addFlash(){
- const f=document.getElementById("flashFront").value.trim(),b=document.getElementById("flashBack").value.trim();
- if(!f||!b){alert("Enter both sides of the flashcard.");return;}
- data.flash.push({id:crypto.randomUUID(),front:f,back:b,show:false});
- document.getElementById("flashFront").value="";document.getElementById("flashBack").value="";
- save();renderFlash();
-}
-function flipFlash(id){const f=data.flash.find(x=>x.id===id);if(f)f.show=!f.show;renderFlash();}
-function deleteFlash(id){data.flash=data.flash.filter(x=>x.id!==id);save();renderFlash();}
-function renderFlash(){
- document.getElementById("flashList").innerHTML=data.flash.map(f=>`<div class="list-item"><span>${esc(f.show?f.back:f.front)}</span><button onclick="flipFlash('${f.id}')">Flip</button><button class="danger" onclick="deleteFlash('${f.id}')">Delete</button></div>`).join("")||'<div class="empty">No flashcards yet.</div>';
-}
-function addQuiz(){
- const q=document.getElementById("quizQuestion").value.trim(),a=document.getElementById("quizAnswer").value.trim();
- if(!q||!a){alert("Enter both a question and answer.");return;}
- data.quiz.push({id:crypto.randomUUID(),q,a,show:false});
- document.getElementById("quizQuestion").value="";document.getElementById("quizAnswer").value="";
- save();renderQuiz();
-}
-function revealQuiz(id){const q=data.quiz.find(x=>x.id===id);if(q)q.show=!q.show;renderQuiz();}
-function deleteQuiz(id){data.quiz=data.quiz.filter(x=>x.id!==id);save();renderQuiz();}
-function renderQuiz(){
- document.getElementById("quizList").innerHTML=data.quiz.map(q=>`<div class="list-item"><span><b>${esc(q.q)}</b><br>${q.show?esc(q.a):"Answer hidden"}</span><button onclick="revealQuiz('${q.id}')">${q.show?"Hide":"Reveal"}</button><button class="danger" onclick="deleteQuiz('${q.id}')">Delete</button></div>`).join("")||'<div class="empty">No questions yet.</div>';
-}
-function saveJournal(){
- const d=document.getElementById("journalDate").value,v=document.getElementById("journalText").value.trim();
- if(!d||!v){alert("Choose a date and write an entry.");return;}
- data.journal[d]=v;save();renderJournal();alert("Journal entry saved!");
-}
-function renderJournal(){
- document.getElementById("journalList").innerHTML=Object.keys(data.journal).sort().reverse().map(d=>`<div class="list-item"><span><b>${esc(d)}</b><br>${esc(data.journal[d])}</span><button onclick="loadJournal('${d}')">Open</button><button class="danger" onclick="deleteJournal('${d}')">Delete</button></div>`).join("")||'<div class="empty">No journal entries yet.</div>';
-}
-function loadJournal(d){document.getElementById("journalDate").value=d;document.getElementById("journalText").value=data.journal[d];}
-function deleteJournal(d){delete data.journal[d];save();renderJournal();}
+  filtered.sort((a,b) => b.updated - a.updated);
+  $("visibleCount").textContent = filtered.length + " NOTES";
 
-function exportData(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="noteflow-backup.json";a.click();URL.revokeObjectURL(a.href);
-}
-function importData(){
- const file=document.getElementById("importFile").files[0];
- if(!file){alert("Choose a backup file first.");return;}
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const obj=JSON.parse(reader.result);
-   for(const k in defaults){if(!(k in obj))throw new Error("Backup is missing "+k);}
-   if(!confirm("Import this backup? It will replace current NoteFlow data."))return;
-   data=obj;save();renderAll();alert("Backup imported!");
-  }catch(e){alert("This backup file is invalid: "+e.message);}
- };
- reader.readAsText(file);
+  if(!filtered.length){
+    $("notes").innerHTML = `
+      <div class="empty">
+        <h3>Nothing here yet.</h3>
+        <p>Your workspace is waiting for your ideas.</p>
+      </div>`;
+    updateStats();
+    return;
+  }
+
+  $("notes").innerHTML = filtered.map(note => `
+    <article class="note">
+      <h3>${escapeHTML(note.title || "Untitled")}</h3>
+      <p>${escapeHTML(note.content)}</p>
+      <div class="note-footer">
+        <span class="note-date">${dateText(note.updated)}</span>
+        <div class="note-buttons">
+          ${page !== "trash" ? `
+            <button class="icon-btn" data-action="favorite" data-id="${note.id}" title="Favorite">
+              ${note.favorite ? "★" : "☆"}
+            </button>
+            <button class="icon-btn" data-action="edit" data-id="${note.id}" title="Edit">✎</button>
+            <button class="icon-btn" data-action="delete" data-id="${note.id}" title="Move to trash">▱</button>
+          ` : `
+            <button class="icon-btn" data-action="restore" data-id="${note.id}">↶ Restore</button>
+            <button class="icon-btn" data-action="permanent" data-id="${note.id}">✕ Delete</button>
+          `}
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  updateStats();
 }
 
-load();
-renderAll();
-showTimer();
+function openModal(note = null){
+  editingId = note ? note.id : null;
+  $("modalTitle").textContent = note ? "Edit Note" : "Create a Note";
+  $("noteTitle").value = note ? note.title : "";
+  $("noteContent").value = note ? note.content : "";
+  $("modal").classList.add("open");
+  $("noteTitle").focus();
+}
+
+function closeModal(){
+  $("modal").classList.remove("open");
+  editingId = null;
+}
+
+function saveNote(){
+  const title = $("noteTitle").value.trim();
+  const content = $("noteContent").value.trim();
+
+  if(!title && !content){
+    alert("Please write something before saving.");
+    return;
+  }
+
+  if(editingId){
+    const note = notes.find(n => n.id === editingId);
+    if(note){
+      note.title = title || "Untitled";
+      note.content = content;
+      note.updated = Date.now();
+    }
+  } else {
+    notes.push({
+      id: crypto.randomUUID(),
+      title: title || "Untitled",
+      content,
+      favorite:false,
+      deleted:false,
+      updated:Date.now()
+    });
+  }
+
+  saveData();
+  closeModal();
+  renderNotes();
+}
+
+$("newNote").addEventListener("click", () => openModal());
+$("cancelBtn").addEventListener("click", closeModal);
+$("saveBtn").addEventListener("click", saveNote);
+$("search").addEventListener("input", renderNotes);
+
+document.querySelectorAll(".nav").forEach(button => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+
+$("notes").addEventListener("click", event => {
+  const button = event.target.closest("[data-action]");
+  if(!button) return;
+
+  const id = button.dataset.id;
+  const action = button.dataset.action;
+  const note = notes.find(n => n.id === id);
+  if(!note) return;
+
+  if(action === "favorite"){
+    note.favorite = !note.favorite;
+  }
+
+  if(action === "edit"){
+    openModal(note);
+    return;
+  }
+
+  if(action === "delete"){
+    note.deleted = true;
+  }
+
+  if(action === "restore"){
+    note.deleted = false;
+  }
+
+  if(action === "permanent"){
+    if(!confirm("Permanently delete this note?")) return;
+    notes = notes.filter(n => n.id !== id);
+  }
+
+  saveData();
+  renderNotes();
+});
+
+$("exportBtn").addEventListener("click", () => {
+  const activeNotes = notes.filter(n => !n.deleted);
+  const blob = new Blob(
+    [JSON.stringify(activeNotes, null, 2)],
+    {type:"application/json"}
+  );
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "noteflow-notes.json";
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+$("modal").addEventListener("click", event => {
+  if(event.target === $("modal")) closeModal();
+});
+
+document.addEventListener("keydown", event => {
+  if(event.key === "Escape") closeModal();
+  if((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s"){
+    if($("modal").classList.contains("open")){
+      event.preventDefault();
+      saveNote();
+    }
+  }
+});
+
+updateStats();
+renderNotes();
 </script>
+
 </body>
 </html>
