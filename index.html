@@ -49,3 +49,160 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.a
 </main></div>
 <div id="toast" class="toast hide"></div>
 <script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const store = {
+ get(k,d){try{return JSON.parse(localStorage.getItem('nf43_'+k)) ?? d}catch{return d}},
+ set(k,v){localStorage.setItem('nf43_'+k,JSON.stringify(v))}
+};
+let notes=store.get('notes',[]), trash=store.get('trash',[]), tasks=store.get('tasks',[]), goals=store.get('goals',[]), cards=store.get('cards',[]), books=store.get('books',[]), files=store.get('files',[]), page='home', currentCard=0, timerId=null, seconds=1500, recognition=null;
+const save=()=>{store.set('notes',notes);store.set('trash',trash);store.set('tasks',tasks);store.set('goals',goals);store.set('cards',cards);store.set('books',books);store.set('files',files)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date=()=>new Date().toLocaleDateString();
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.remove('hide');setTimeout(()=>el.classList.add('hide'),2200)}
+function setPage(p){page=p;document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+function head(title,sub){$('#pageTitle').textContent=title;$('#pageSub').textContent=sub}
+function noteCard(n){return `<article class="note-card" data-open="${n.id}"><div class="row" style="justify-content:space-between"><span class="meta">${esc(n.date||'')}</span><span>${n.pinned?'📌':''} ${n.favorite?'★':''}</span></div><h3>${esc(n.title||'Untitled')}</h3><p>${esc(n.body||'No content')}</p><span class="tag">${esc(n.tag||'Personal')}</span></article>`}
+function notesPage(mode='notes'){
+ let list=mode==='trash'?trash:mode==='favorites'?notes.filter(n=>n.favorite):notes;
+ head(mode==='trash'?'Trash':mode==='favorites'?'Favorites':'All Notes',`${list.length} saved item${list.length===1?'':'s'}`);
+ return `<div class="panel"><input class="field" id="noteSearch" placeholder="⌕ Search your notes..." style="margin:0"><div class="section-head"><h2>${mode==='trash'?'Deleted notes':'Your notes'}</h2><button class="btn primary" data-action="add-note">＋ New Note</button></div></div><div class="notes-grid" id="notesGrid">${list.map(noteCard).join('')||'<div class="empty">Nothing here yet. Create your first note!</div>'}</div>`;
+}
+function editor(id){
+ const n=notes.find(x=>x.id===id)||{};
+ head(id?'Edit Note':'Create a Note','Capture your thoughts and ideas');
+ return `<div class="panel"><label>Note title</label><input class="field" id="noteTitle" placeholder="Give your note a title..." value="${esc(n.title||'')}"><label>Content</label><textarea class="field" id="noteBody" placeholder="Start writing...">${esc(n.body||'')}</textarea><label>Category</label><input class="field" id="noteTag" value="${esc(n.tag||'Personal')}" placeholder="Personal, School, Work..."><div class="row"><label><input type="checkbox" id="noteFav" ${n.favorite?'checked':''}> ☆ Favorite</label><label><input type="checkbox" id="notePin" ${n.pinned?'checked':''}> 📌 Pin note</label></div><div class="row" style="margin-top:18px"><button class="btn primary" data-action="save-note" data-id="${id}">Save Note</button><button class="btn" data-action="cancel-editor">Cancel</button>${id?`<button class="btn danger" data-action="delete-note" data-id="${id}">Move to Trash</button>`:''}</div></div>`;
+}
+function home(){
+ head('Your Space','Your ideas. Your notes. Your future.');
+ const recent=notes.slice(0,3);
+ return `<div class="grid"><div class="stat"><small>TOTAL NOTES</small><strong>${notes.length}</strong></div><div class="stat"><small>FAVORITES</small><strong>${notes.filter(n=>n.favorite).length}</strong></div><div class="stat"><small>TASKS LEFT</small><strong>${tasks.filter(t=>!t.done).length}</strong></div></div><div class="section-head"><h2>Recently created</h2><button class="btn small" data-page="notes">View all →</button></div><div class="notes-grid">${recent.map(noteCard).join('')||'<div class="empty">Your workspace is ready. Create your first note!</div>'}</div><div class="section-head"><h2>Explore your tools</h2></div><div class="tool-grid"><div class="tool-card" data-page="tasks"><div class="big">☑</div><h3>Task Manager</h3><p>Organise what you need to do.</p></div><div class="tool-card" data-page="focus"><div class="big">◷</div><h3>Focus Timer</h3><p>Work in focused sessions.</p></div><div class="tool-card" data-page="study"><div class="big">✧</div><h3>Study Helper</h3><p>Make revision outlines and practice questions.</p></div><div class="tool-card" data-page="whiteboard"><div class="big">✎</div><h3>Whiteboard</h3><p>Draw and save your ideas.</p></div></div>`;
+}
+function tasksPage(){
+ head('Task Manager','Keep track of what needs to get done.');
+ return `<div class="panel"><h2>Add a task</h2><div class="row"><input class="field" id="taskInput" placeholder="What do you need to do?"><button class="btn primary" data-action="add-task">＋ Add</button></div></div><div class="panel">${tasks.map((t,i)=>`<div class="checkrow"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><span style="${t.done?'text-decoration:line-through;color:#7186a8':''}">${esc(t.text)}</span><button class="btn small danger" data-action="remove-task" data-index="${i}">Remove</button></div>`).join('')||'<div class="empty">No tasks yet.</div>'}</div>`;
+}
+function planner(){
+ head('Planner','Write down your plans and priorities.');
+ return `<div class="panel"><h2>My planner</h2><textarea class="field" id="planText" placeholder="Today I want to...">${esc(store.get('planner',''))}</textarea><button class="btn primary" data-action="save-plan">Save Plan</button></div>`;
+}
+function fmt(s){return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+function focus(){
+ head('Focus Timer','A little focus can make a big difference.');
+ return `<div class="panel" style="text-align:center"><div class="eyebrow">FOCUS SESSION</div><div class="timer" id="timerDisplay">${fmt(seconds)}</div><div class="row"><button class="btn primary" data-action="timer-start">▶ Start</button><button class="btn" data-action="timer-pause">Ⅱ Pause</button><button class="btn" data-action="timer-reset">↻ Reset</button></div><p class="muted">25-minute focus session</p></div>`;
+}
+function goalsPage(){
+ head('Goals','Turn big plans into small steps.');
+ return `<div class="panel"><div class="row"><input class="field" id="goalInput" placeholder="Write a goal..."><button class="btn primary" data-action="add-goal">＋ Add Goal</button></div></div><div class="tool-grid">${goals.map((g,i)=>`<div class="tool-card"><h3>${esc(g.text)}</h3><label>Progress: ${g.progress}%</label><input type="range" min="0" max="100" value="${g.progress}" data-goal="${i}" style="width:100%"><button class="btn small danger" data-action="remove-goal" data-index="${i}">Remove</button></div>`).join('')||'<div class="empty">Add a goal to get started.</div>'}</div>`;
+}
+function voice(){
+ head('Voice Studio','Turn your speech into text.');
+ return `<div class="panel"><div class="eyebrow">VOICE TRANSCRIPTION</div><p class="muted">Speech recognition depends on browser support and microphone permission.</p><div class="row"><button class="btn primary" data-action="voice-start">🎙 Start Listening</button><button class="btn" data-action="voice-stop">Stop</button><button class="btn" data-action="voice-save">Save as Note</button></div><textarea class="field" id="voiceText" placeholder="Your recognized words will appear here..."></textarea></div>`;
+}
+function study(){
+ head('Study Helper','Create a simple study outline.');
+ return `<div class="panel"><label>What topic are you studying?</label><input class="field" id="studyTopic" placeholder="e.g. Fractions, cells, the Middle Ages..."><label>What do you need?</label><select class="field" id="studyMode"><option value="explain">Topic overview</option><option value="steps">Study steps</option><option value="revise">Revision checklist</option><option value="questions">Practice questions</option></select><button class="btn primary" data-action="study-go">Generate</button><div id="studyResult" class="panel hide" style="white-space:pre-wrap;margin-top:16px"></div><p class="muted">This is an offline template helper, not a connected AI tutor.</p></div>`;
+}
+function flashcards(){
+ head('Flashcards','Create cards to help you revise.');
+ const c=cards[currentCard];
+ return `<div class="split"><div class="panel"><h2>Create a flashcard</h2><input class="field" id="cardQ" placeholder="Question or term"><textarea class="field" id="cardA" placeholder="Answer or definition"></textarea><button class="btn primary" data-action="add-card">Add Flashcard</button></div><div class="panel"><div class="eyebrow">YOUR FLASHCARDS · ${cards.length}</div><div class="flash" id="flashText">${c?esc(c.q):'No cards yet'}</div><div class="row"><button class="btn" data-action="prev-card">←</button><button class="btn primary" data-action="flip-card">Flip</button><button class="btn" data-action="next-card">→</button></div><p class="muted" style="text-align:center">${cards.length?`${currentCard+1} of ${cards.length}`:'Add your first card'}</p></div></div>`;
+}
+  const quizQs=[
+ ['What does HTML stand for?',['HyperText Markup Language','HighText Machine Language','Home Tool Markup Language'],0],
+ ['Which one is a programming language?',['HTML','Python','HTTP'],1],
+ ['Which number is binary?',['102','1010','128'],1],
+ ['What does CPU stand for?',['Central Processing Unit','Computer Personal Unit','Control Program Utility'],0],
+ ['Which is used to style web pages?',['CSS','SQL','DNS'],0]
+];
+function quiz(){
+ head('Quiz Maker','Test yourself with a quick quiz.');
+ return `<div class="panel"><div class="eyebrow">QUICK KNOWLEDGE CHECK</div>${quizQs.map((q,i)=>`<div style="margin:20px 0"><h3>${i+1}. ${q[0]}</h3>${q[1].map((o,j)=>`<label class="checkrow"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}</div>`).join('')}<button class="btn primary" data-action="grade-quiz">Check Answers</button><h2 id="quizScore"></h2></div>`;
+}
+function mindmap(){
+ head('Mind Map','Break a big topic into smaller ideas.');
+ return `<div class="panel"><label>Central topic</label><input class="field" id="mindTopic" placeholder="Enter your main topic"><label>Related ideas — one per line</label><textarea class="field" id="mindIdeas" placeholder="First idea&#10;Second idea&#10;Third idea"></textarea><button class="btn primary" data-action="make-map">Create Mind Map</button><div id="mindResult" style="margin-top:20px"></div></div>`;
+}
+function whiteboard(){
+ head('Whiteboard','Draw, sketch and save your ideas.');
+ return `<div class="panel"><div class="row"><label>Pen colour <input type="color" id="penColor" value="#172b4c"></label><label>Pen size <input type="range" id="penSize" min="1" max="20" value="4"></label><button class="btn" data-action="clear-board">Clear</button><button class="btn primary" data-action="save-board">Download PNG</button></div><div class="canvas-wrap"><canvas id="board" width="1100" height="500"></canvas></div></div>`;
+}
+function journal(){
+ head('Journal','A private space for your daily thoughts.');
+ return `<div class="panel"><div class="eyebrow">DAILY JOURNAL</div><p class="muted">Write about your day, ideas or reflections.</p><textarea class="field" id="journalText" placeholder="Today I...">${esc(store.get('journal',''))}</textarea><button class="btn primary" data-action="save-journal">Save Journal</button></div>`;
+}
+function reading(){
+ head('Reading Tracker','Keep a record of what you read.');
+ return `<div class="panel"><h2>Add a book</h2><input class="field" id="bookTitle" placeholder="Book title"><input class="field" id="bookPages" type="number" min="1" placeholder="Pages read"><button class="btn primary" data-action="add-book">Add Book</button></div><div class="tool-grid">${books.map((b,i)=>`<div class="tool-card"><div class="big">📚</div><h3>${esc(b.title)}</h3><p>${b.pages} pages read</p><button class="btn small danger" data-action="remove-book" data-index="${i}">Remove</button></div>`).join('')||'<div class="empty">Your reading list is empty.</div>'}</div>`;
+}
+function markdown(){
+ head('Markdown Editor','Write simple formatted notes.');
+ return `<div class="split"><div class="panel"><h2>Editor</h2><textarea class="field" id="mdInput" placeholder="# Heading&#10;Write **bold** text...">${esc(store.get('markdown',''))}</textarea><button class="btn primary" data-action="save-md">Save Draft</button></div><div class="panel"><h2>Preview</h2><div id="mdPreview" style="line-height:1.8;overflow-wrap:anywhere"></div></div></div>`;
+}
+function vault(){
+ head('File Vault','Keep useful file links and references together.');
+ return `<div class="panel"><p class="muted">This is a list of file references. It does not upload files to cloud storage.</p><input class="field" id="fileLabel" placeholder="Name or description"><input class="field" id="fileUrl" placeholder="Link (optional)"><button class="btn primary" data-action="add-file">＋ Add Reference</button></div><div class="tool-grid">${files.map((f,i)=>`<div class="tool-card"><div class="big">📁</div><h3>${esc(f.name)}</h3>${f.url?`<p><a href="${esc(f.url)}" target="_blank" rel="noopener" style="color:var(--cyan)">Open reference ↗</a></p>`:''}<button class="btn small danger" data-action="remove-file" data-index="${i}">Remove</button></div>`).join('')||'<div class="empty">No references added yet.</div>'}</div>`;
+}
+function templates(){
+ head('Templates','Start writing with a ready-made layout.');
+ const names=['Class Notes','Meeting Notes','Project Plan','Revision Sheet'];
+ const desc=['Organise your lesson notes','Capture meeting details','Plan a project','Prepare for a test'];
+ return `<div class="tool-grid">${names.map((n,i)=>`<div class="tool-card"><div class="big">${['📚','🗒️','🚀','🧠'][i]}</div><h3>${n}</h3><p>${desc[i]}</p><button class="btn primary small" data-template="${i}">Use Template</button></div>`).join('')}</div>`;
+}
+function exportPage(){
+ head('Export Center','Back up or export your workspace.');
+ return `<div class="tool-grid"><div class="tool-card"><div class="big">📦</div><h3>Full Backup</h3><p>Download your NoteFlow data as a JSON file.</p><button class="btn primary" data-action="export-json">Export Backup</button></div><div class="tool-card"><div class="big">📝</div><h3>Notes as Text</h3><p>Export your notes into a readable text file.</p><button class="btn primary" data-action="export-notes">Export Notes</button></div><div class="tool-card"><div class="big">↥</div><h3>Restore Backup</h3><p>Import a NoteFlow JSON backup.</p><input type="file" id="importFile" accept=".json,application/json" class="field"><button class="btn primary" data-action="import-json">Import Backup</button></div></div>`;
+}
+function render(){
+ const v=$('#view');let html='';
+ switch(page){
+ case'home':html=home();break;
+ case'notes':html=notesPage('notes');break;
+ case'favorites':html=notesPage('favorites');break;
+ case'trash':html=notesPage('trash');break;
+ case'editor':html=editor(window.editingId||'');break;
+ case'tasks':html=tasksPage();break;
+ case'planner':html=planner();break;
+ case'focus':html=focus();break;
+ case'goals':html=goalsPage();break;
+ case'voice':html=voice();break;
+ case'study':html=study();break;
+ case'flashcards':html=flashcards();break;
+ case'quiz':html=quiz();break;
+ case'mindmap':html=mindmap();break;
+ case'whiteboard':html=whiteboard();break;
+ case'journal':html=journal();break;
+ case'reading':html=reading();break;
+ case'markdown':html=markdown();break;
+ case'vault':html=vault();break;
+ case'templates':html=templates();break;
+ case'export':html=exportPage();break;
+ default:html=home()
+ }
+ v.innerHTML=html;
+ if(page==='whiteboard')setupBoard();
+ if(page==='markdown')previewMarkdown();
+ if(page==='flashcards')currentCard=Math.min(currentCard,Math.max(0,cards.length-1));
+}
+function setupBoard(){
+ const c=$('#board'),ctx=c.getContext('2d');
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
+ let drawing=false;
+ c.onpointerdown=e=>{drawing=true;c.setPointerCapture(e.pointerId);const r=c.getBoundingClientRect();ctx.beginPath();ctx.moveTo((e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height)};
+ c.onpointermove=e=>{if(!drawing)return;const r=c.getBoundingClientRect();ctx.strokeStyle=$('#penColor').value;ctx.lineWidth=Number($('#penSize').value);ctx.lineCap='round';ctx.lineTo((e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height);ctx.stroke()};
+ c.onpointerup=c.onpointercancel=()=>drawing=false;
+}
+function previewMarkdown(){
+ const s=$('#mdInput')?.value||'';
+ $('#mdPreview').innerHTML=esc(s).replace(/^# (.*)$/gm,'<h2>$1</h2>').replace(/^## (.*)$/gm,'<h3>$1</h3>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/^- (.*)$/gm,'• $1');
+}
+function saveNote(id){
+ const n={id:id||crypto.randomUUID(),title:$('#noteTitle').value.trim()||'Untitled',body:$('#noteBody').value,tag:$('#noteTag').value,favorite:$('#noteFav').checked,pinned:$('#notePin').checked,date:id?(notes.find(x=>x.id===id)?.date||date()):date(),updated:Date.now()};
+ if(id)notes=notes.map(x=>x.id===id?n:x);else notes.unshift(n);
+ save();setPage('notes');toast('Note saved');
+}
+function download(name,data,type='application/json'){
+ const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
