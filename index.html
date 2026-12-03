@@ -4,1053 +4,284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NoteFlow 3.0 — Future of Notes</title>
-
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-8LHF0QPF63"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-8LHF0QPF63');
-</script>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<title>NoteFlow 3.1 — Your Space</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
 :root {
- --bg:#050b16;
- --panel:#0a1425;
- --card:#0c192c;
- --border:rgba(91,155,255,.16);
- --blue:#2684ff;
- --cyan:#00e5ff;
- --text:#e9f3ff;
- --muted:#8298b8;
- --glow:0 0 25px rgba(38,132,255,.16);
+  --bg:#080f20;--panel:#0d1830;--card:#111f3b;
+  --border:#203252;--text:#edf3ff;--muted:#8293b3;
+  --blue:#398cff;--purple:#9270ff;--green:#39d6a0;
 }
-
-* {
- box-sizing:border-box;
-}
-
-body {
- margin:0;
- min-height:100vh;
- background:
- radial-gradient(ellipse at 75% 0%,rgba(0,143,255,.12),transparent 38%),
- radial-gradient(ellipse at 0% 100%,rgba(0,229,255,.06),transparent 35%),
- var(--bg);
- color:var(--text);
- font-family:'DM Sans',sans-serif;
- display:flex;
-}
-
-button,input,textarea {
- font:inherit;
-}
-
-.sidebar {
- width:255px;
- min-height:100vh;
- background:rgba(8,18,34,.94);
- border-right:1px solid var(--border);
- padding:30px 20px;
- flex-shrink:0;
- display:flex;
- flex-direction:column;
- position:relative;
- z-index:2;
-}
-
-.logo {
- display:flex;
- align-items:center;
- gap:12px;
- font-family:'Space Grotesk',sans-serif;
- font-size:25px;
- font-weight:700;
- letter-spacing:-1px;
- margin-bottom:48px;
-}
-
-.logo-icon {
- width:40px;
- height:40px;
- display:grid;
- place-items:center;
- border-radius:13px;
- background:linear-gradient(135deg,#087bff,#00d9ed);
- color:white;
- box-shadow:0 0 22px rgba(0,174,255,.4);
- font-size:22px;
-}
-
-.logo span {
- color:var(--cyan);
-}
-
-.section-label {
- color:#536d91;
- font-size:10px;
- font-weight:800;
- letter-spacing:2px;
- margin:0 0 14px 12px;
-}
-
-.nav {
- display:flex;
- align-items:center;
- gap:13px;
- padding:14px;
- margin:4px 0;
- border-radius:12px;
- cursor:pointer;
- color:#8fa5c5;
- font-size:14px;
- font-weight:600;
- transition:.25s;
- border:1px solid transparent;
-}
-
-.nav:hover {
- background:rgba(38,132,255,.08);
- color:white;
-}
-
-.nav.active {
- background:linear-gradient(100deg,rgba(38,132,255,.2),rgba(0,229,255,.07));
- border:1px solid rgba(38,132,255,.25);
- color:#65caff;
- box-shadow:inset 3px 0 var(--cyan),var(--glow);
-}
-
-.nav-icon {
- font-size:18px;
- width:22px;
- text-align:center;
-}
-
-.nav-count {
- margin-left:auto;
- font-size:11px;
- color:#6f91ba;
-}
-
-.sidebar-bottom {
- margin-top:auto;
- padding:17px;
- background:rgba(24,52,85,.24);
- border:1px solid var(--border);
- border-radius:14px;
-}
-
-.status {
- display:flex;
- align-items:center;
- gap:9px;
- color:#91a9c9;
- font-size:12px;
-}
-
-.status-dot {
- width:8px;
- height:8px;
- background:#00e5a0;
- border-radius:50%;
- box-shadow:0 0 10px #00e5a0;
-}
-
-.version {
- color:#536d91;
- font-size:10px;
- margin-top:12px;
- letter-spacing:1px;
-}
-
-main {
- flex:1;
- min-width:0;
- padding:42px 48px;
- max-width:1600px;
- margin:0 auto;
- width:100%;
-}
-
-.top {
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:20px;
- flex-wrap:wrap;
-}
-
-.eyebrow {
- color:var(--cyan);
- font-size:10px;
- letter-spacing:3px;
- font-weight:800;
- margin-bottom:12px;
-}
-
-h1 {
- font-family:'Space Grotesk',sans-serif;
- font-size:clamp(28px,4vw,39px);
- margin:0 0 8px;
- letter-spacing:-1.5px;
-}
-
-.subtitle {
- color:var(--muted);
- font-size:14px;
-}
-
-button {
- border:1px solid rgba(72,163,255,.3);
- padding:12px 18px;
- border-radius:11px;
- background:linear-gradient(120deg,#087cff,#00aeea);
- color:white;
- cursor:pointer;
- font-weight:700;
- transition:.25s;
- box-shadow:0 5px 22px rgba(0,126,255,.17);
-}
-
-button:hover {
- transform:translateY(-2px);
- box-shadow:0 0 24px rgba(0,183,255,.32);
- filter:brightness(1.12);
-}
-
-button.secondary {
- background:#14243a;
- border-color:var(--border);
- color:#b9d8fa;
- box-shadow:none;
-}
-
-button.danger {
- background:#351724;
- border-color:#7e2945;
- color:#ff91ac;
- box-shadow:none;
-}
-
-.stats {
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:16px;
- margin:34px 0 30px;
-}
-
-.stat {
- padding:19px;
- background:linear-gradient(135deg,rgba(16,39,68,.8),rgba(8,21,39,.8));
- border:1px solid var(--border);
- border-radius:15px;
- position:relative;
- overflow:hidden;
-}
-
-.stat:after {
- content:"";
- position:absolute;
- right:-25px;
- top:-35px;
- width:90px;
- height:90px;
- background:rgba(0,176,255,.09);
- filter:blur(20px);
- border-radius:50%;
-}
-
-.stat-label {
- color:#8298b8;
- font-size:12px;
-}
-
-.stat-number {
- font-family:'Space Grotesk',sans-serif;
- font-size:25px;
- font-weight:700;
- margin-top:8px;
- color:#e7f5ff;
-}
-
-.search-wrap {
- position:relative;
- max-width:650px;
- margin-bottom:26px;
-}
-
-.search-icon {
- position:absolute;
- left:17px;
- top:50%;
- transform:translateY(-50%);
- color:var(--cyan);
- font-size:18px;
- pointer-events:none;
-}
-
-input,textarea {
- width:100%;
- background:#09172a;
- color:white;
- border:1px solid #1d3a5c;
- padding:14px 15px;
- border-radius:11px;
- outline:none;
- transition:.2s;
-}
-
-input:focus,textarea:focus {
- border-color:var(--cyan);
- box-shadow:0 0 0 3px rgba(0,229,255,.08),0 0 18px rgba(0,229,255,.08);
-}
-
-.search {
- padding-left:47px;
-}
-
-.notes {
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(245px,1fr));
- gap:18px;
-}
-
-.note {
- background:linear-gradient(145deg,rgba(15,34,57,.95),rgba(8,20,36,.98));
- border:1px solid var(--border);
- padding:21px;
- border-radius:16px;
- min-height:190px;
- display:flex;
- flex-direction:column;
- gap:14px;
- position:relative;
- overflow:hidden;
- transition:.3s;
-}
-
-.note:before {
- content:"";
- position:absolute;
- top:0;
- left:20px;
- right:20px;
- height:1px;
- background:linear-gradient(90deg,transparent,var(--cyan),transparent);
- opacity:.35;
-}
-
-.note:hover {
- transform:translateY(-5px);
- border-color:rgba(0,210,255,.42);
- box-shadow:0 10px 35px rgba(0,90,180,.14),0 0 15px rgba(0,229,255,.07);
-}
-
-.note h3 {
- margin:0;
- font-family:'Space Grotesk',sans-serif;
- font-size:17px;
- overflow-wrap:anywhere;
-}
-
-.note p {
- color:#9bb1cf;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
- flex:1;
- margin:0;
- font-size:13px;
- line-height:1.7;
-}
-
-.note small {
- color:#617b9e;
- font-size:11px;
-}
-
-.note-actions {
- display:flex;
- gap:7px;
- flex-wrap:wrap;
-}
-
-.note-actions button {
- padding:8px 11px;
- font-size:11px;
- border-radius:8px;
-}
-
-.empty {
- color:#7189aa;
- text-align:center;
- padding:65px 15px;
- grid-column:1/-1;
- border:1px dashed #24405e;
- border-radius:16px;
- background:rgba(10,25,43,.4);
-}
-
-.modal {
- display:none;
- position:fixed;
- inset:0;
- background:rgba(1,6,15,.84);
- backdrop-filter:blur(12px);
- align-items:center;
- justify-content:center;
- padding:15px;
- z-index:10;
-}
-
-.modal-box {
- background:linear-gradient(145deg,#10233d,#091527);
- border:1px solid rgba(0,210,255,.3);
- padding:27px;
- border-radius:19px;
- width:min(510px,100%);
- box-shadow:0 0 50px rgba(0,120,255,.15);
-}
-
-.modal-box h2 {
- font-family:'Space Grotesk',sans-serif;
- margin:0 0 22px;
-}
-
-.modal-box input {
- margin:7px 0;
-}
-
-.modal-box textarea {
- height:180px;
- resize:vertical;
- margin:10px 0;
-}
-
-#lockOptions {
- color:#a5bad5;
- font-size:13px;
-}
-
-#lockOptions input[type="checkbox"] {
- width:auto;
- accent-color:var(--cyan);
-}
-
-.modal-actions {
- display:flex;
- gap:10px;
- flex-wrap:wrap;
- margin-top:18px;
-}
-
-@media(max-width:850px) {
- main {
-  padding:30px 24px;
- }
- .sidebar {
-  width:220px;
- }
-}
-
-@media(max-width:650px) {
- body {
-  display:block;
- }
- .sidebar {
-  width:100%;
-  min-height:auto;
-  padding:17px;
- }
- .logo {
-  margin-bottom:18px;
- }
- .sidebar nav {
-  display:flex;
-  flex-wrap:wrap;
- }
- .section-label {
-  margin-top:12px;
- }
- .nav {
-  flex:1;
-  min-width:105px;
-  justify-content:center;
-  padding:11px 7px;
-  gap:7px;
-  font-size:12px;
- }
- .nav-count {
-  display:none;
- }
- .sidebar-bottom {
-  display:none;
- }
- main {
-  padding:26px 17px;
- }
- .stats {
-  gap:9px;
- }
- .stat {
-  padding:13px;
- }
- .stat-number {
-  font-size:21px;
- }
- .stat-label {
-  font-size:10px;
- }
- .notes {
-  grid-template-columns:1fr;
- }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0a1428;border-right:1px solid var(--border);padding:25px 17px;position:fixed;inset:0 auto 0 0}
+.logo{font:700 25px 'Space Grotesk';margin:5px 8px 38px}
+.logo span{color:var(--blue)}
+.side-label{font-size:10px;letter-spacing:2px;color:#627596;font-weight:800;margin:25px 10px 12px}
+.nav{width:100%;padding:13px 14px;border:0;background:transparent;color:var(--muted);text-align:left;border-radius:10px;margin:3px 0;font-weight:600}
+.nav:hover,.nav.active{background:#172b4d;color:white}
+.nav.active{box-shadow:inset 3px 0 var(--blue)}
+.main{margin-left:245px;width:calc(100% - 245px);padding:36px 5%;max-width:1500px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;gap:15px}
+.eyebrow{color:var(--blue);font-size:11px;letter-spacing:2px;font-weight:800}
+h1{font:700 clamp(27px,4vw,38px) 'Space Grotesk';margin:8px 0}
+.sub{color:var(--muted);margin:0}
+.primary{background:var(--blue);color:white;border:0;padding:12px 18px;border-radius:10px;font-weight:700}
+.primary:hover{filter:brightness(1.12)}
+.secondary{background:#172b4d;color:#dce8ff;border:1px solid var(--border);padding:11px 15px;border-radius:10px;font-weight:600}
+.danger{color:#ff8585}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px 0}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:20px}
+.stat small{color:var(--muted);font-weight:700;letter-spacing:1px}
+.stat strong{display:block;font:700 30px 'Space Grotesk';margin-top:9px}
+.toolbar{display:flex;gap:12px;margin:25px 0;flex-wrap:wrap}
+.search{flex:1;min-width:180px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 15px;color:white;outline:none}
+.search:focus,textarea:focus,input:focus{border-color:var(--blue)}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}
+.note{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:19px;min-height:170px;display:flex;flex-direction:column;transition:.2s}
+.note:hover{transform:translateY(-3px);border-color:#426ba6}
+.note h3{font:600 18px 'Space Grotesk';margin:8px 0}
+.note p{color:#9aaccb;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}
+.note-date{font-size:11px;color:#7185a8}
+.note-actions{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}
+.mini{border:1px solid var(--border);background:#172b4d;color:#cbd9f3;border-radius:7px;padding:7px 10px}
+.mini:hover{background:#24416e}
+.empty{text-align:center;padding:65px 15px;color:var(--muted);grid-column:1/-1}
+.empty b{display:block;font:600 22px 'Space Grotesk';color:#dce8ff;margin-bottom:8px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:25px;margin-top:25px}
+.voice-icon{width:75px;height:75px;background:#172d52;border:1px solid #31578b;border-radius:22px;display:grid;place-items:center;font-size:34px;margin:22px auto}
+.voice-center{text-align:center}
+.voice-center h2{font:700 25px 'Space Grotesk'}
+.voice-center p{color:var(--muted)}
+.voice-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px}
+.recording{color:#ff7373!important}
+textarea{width:100%;min-height:180px;background:#081328;border:1px solid var(--border);border-radius:12px;color:white;padding:16px;resize:vertical;outline:none;line-height:1.6}
+.modal-bg{position:fixed;inset:0;background:#020817cc;display:none;place-items:center;padding:20px;z-index:5}
+.modal{width:min(600px,100%);background:#101e38;border:1px solid var(--border);border-radius:18px;padding:25px}
+.modal input{width:100%;padding:13px;background:#081328;border:1px solid var(--border);border-radius:9px;color:white;margin:10px 0;outline:none}
+.modal textarea{min-height:220px;margin:10px 0}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+.hidden{display:none!important}
+footer{color:#526787;font-size:12px;margin-top:50px;text-align:center}
+@media(max-width:700px){
+ .sidebar{width:65px;padding:18px 7px}
+ .logo{font-size:0;margin:5px 7px 35px}.logo span{font-size:23px}
+ .side-label{font-size:0;margin:20px 0}
+ .nav{font-size:0;text-align:center;padding:14px 2px}
+ .nav::first-letter{font-size:19px}
+ .main{margin-left:65px;width:calc(100% - 65px);padding:25px 17px}
+ .stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}
 }
 </style>
 </head>
-
 <body>
-
+<div class="app">
 <aside class="sidebar">
-
- <div class="logo">
-  <div class="logo-icon">▤</div>
-  Note<span>Flow</span>
- </div>
-
- <div class="section-label">WORKSPACE</div>
-
- <nav>
-  <div class="nav active" data-view="all" onclick="changeView('all')">
-   <span class="nav-icon">▤</span>
-   All Notes
-   <span class="nav-count" id="allCount">0</span>
-  </div>
-
-  <div class="nav" data-view="favorites" onclick="changeView('favorites')">
-   <span class="nav-icon">☆</span>
-   Favorites
-  </div>
-
-  <div class="nav" data-view="trash" onclick="changeView('trash')">
-   <span class="nav-icon">▱</span>
-   Trash
-  </div>
- </nav>
-
- <div class="sidebar-bottom">
-  <div class="status">
-   <span class="status-dot"></span>
-   Your workspace is ready
-  </div>
-  <div class="version">NOTEFLOW 3.0 · FUTURE EDITION</div>
- </div>
-
+  <div class="logo">▤ Note<span>Flow</span></div>
+  <div class="side-label">WORKSPACE</div>
+  <button class="nav active" data-page="all">▤ &nbsp; All Notes <span id="allCount"></span></button>
+  <button class="nav" data-page="favorites">☆ &nbsp; Favorites</button>
+  <button class="nav" data-page="trash">▱ &nbsp; Trash</button>
+  <div class="side-label">TOOLS</div>
+  <button class="nav" data-page="voice">🎙 &nbsp; Voice Studio</button>
+  <div class="side-label">YOUR SPACE</div>
+  <button class="nav" id="newSide">＋ &nbsp; New Note</button>
 </aside>
 
-<main>
-
- <div class="top">
-  <div>
-   <div class="eyebrow">YOUR DIGITAL WORKSPACE</div>
-   <h1 id="heading">Your Notes</h1>
-   <div class="subtitle">Your ideas. Your space. Your future.</div>
+<main class="main">
+  <div class="top">
+    <div>
+      <div class="eyebrow">NOTEFLOW 3.1 · YOUR DIGITAL WORKSPACE</div>
+      <h1 id="pageTitle">Your Notes</h1>
+      <p class="sub" id="pageSub">Your ideas. Your space. Your future.</p>
+    </div>
+    <button class="primary" id="newBtn">＋ New Note</button>
   </div>
 
-  <button id="newButton" onclick="openEditor()">＋ New Note</button>
- </div>
+  <section id="homePage">
+    <div class="stats">
+      <div class="stat"><small>TOTAL NOTES</small><strong id="total">0</strong></div>
+      <div class="stat"><small>FAVORITES</small><strong id="favs">0</strong></div>
+      <div class="stat"><small>PINNED NOTES</small><strong id="pinned">0</strong></div>
+    </div>
+    <div class="toolbar">
+      <input class="search" id="search" placeholder="⌕  Search your notes...">
+      <button class="secondary" id="sortBtn">↕ Sort</button>
+    </div>
+    <div class="notes" id="notesGrid"></div>
+  </section>
 
- <div class="stats">
-  <div class="stat">
-   <div class="stat-label">TOTAL NOTES</div>
-   <div class="stat-number" id="totalCount">0</div>
-  </div>
-
-  <div class="stat">
-   <div class="stat-label">FAVORITES</div>
-   <div class="stat-number" id="favoriteCount">0</div>
-  </div>
-
-  <div class="stat">
-   <div class="stat-label">PINNED NOTES</div>
-   <div class="stat-number" id="pinnedCount">0</div>
-  </div>
- </div>
-
- <div class="search-wrap">
-  <span class="search-icon">⌕</span>
-  <input class="search" id="search" placeholder="Search your notes..." oninput="renderNotes()">
- </div>
-
- <div id="notes" class="notes"></div>
-
+  <section id="voicePage" class="hidden">
+    <div class="panel voice-center">
+      <div class="eyebrow">NOTEFLOW · VOICE STUDIO</div>
+      <h2>Turn your voice into notes.</h2>
+      <p>Speak naturally. Your words will appear in the transcript below.</p>
+      <div class="voice-icon" id="micIcon">🎙</div>
+      <h3 id="voiceStatus">Ready when you are</h3>
+      <p id="voiceHelp">Press the microphone to start speaking.</p>
+      <div class="voice-buttons">
+        <button class="primary" id="micBtn">🎙 Start speaking</button>
+        <button class="secondary" id="stopBtn" disabled>Stop</button>
+      </div>
+      <div style="text-align:left;margin-top:30px">
+        <h3>Your transcript</h3>
+        <textarea id="transcript" placeholder="Your recognized words will appear here. You can also type or edit them yourself..."></textarea>
+        <div class="voice-buttons">
+          <button class="primary" id="saveTranscript">＋ Save as Note</button>
+          <button class="secondary" id="clearTranscript">Clear</button>
+        </div>
+      </div>
+      <p style="font-size:12px">Speech recognition works best in Google Chrome and may require an internet connection and microphone permission.</p>
+    </div>
+  </section>
+  <footer>NOTEFLOW 3.1 · MADE FOR YOUR IDEAS</footer>
 </main>
+</div>
 
-<div class="modal" id="editor">
- <div class="modal-box">
-
-  <h2 id="editorHeading">Create Note</h2>
-
-  <input id="noteTitle" placeholder="Give your note a title...">
-
-  <textarea id="noteContent" placeholder="Start writing your ideas..."></textarea>
-
-  <div id="lockOptions">
-   <label>
-    <input type="checkbox" id="makeLocked">
-    Password protect this note
-   </label>
-   <input id="newPassword" type="password" placeholder="Create a password">
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="eyebrow">YOUR WORKSPACE</div>
+    <h2 id="modalTitle">Create a note</h2>
+    <input id="noteTitle" maxlength="100" placeholder="Give your note a title...">
+    <textarea id="noteContent" placeholder="Start writing your thoughts..."></textarea>
+    <div class="modal-actions">
+      <button class="secondary" id="cancelModal">Cancel</button>
+      <button class="primary" id="saveNote">Save Note</button>
+    </div>
   </div>
-
-  <div class="modal-actions">
-   <button onclick="saveNote()">Save Note</button>
-   <button class="secondary" onclick="closeEditor()">Cancel</button>
-  </div>
-
- </div>
 </div>
 
 <script>
-const STORAGE_KEY='noteflow_notes';
+const KEY='noteflow_31_notes';
+const TRASH='noteflow_31_trash';
+let notes=JSON.parse(localStorage.getItem(KEY)||'[]');
+let trash=JSON.parse(localStorage.getItem(TRASH)||'[]');
+let page='all',editing=null,sortNewest=true,recognition=null;
 
-let notes=[];
-let view='all';
-let editingId=null;
-let unlockedNotes=new Set();
-
-function loadNotes(){
- try{
-  const stored=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
-  notes=Array.isArray(stored)?stored:[];
- }catch{
-  notes=[];
- }
+const $=id=>document.getElementById(id);
+const save=()=>{
+ localStorage.setItem(KEY,JSON.stringify(notes));
+ localStorage.setItem(TRASH,JSON.stringify(trash));
+};
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function openModal(note=null){
+ editing=note?note.id:null;
+ $('modalTitle').textContent=note?'Edit note':'Create a note';
+ $('noteTitle').value=note?.title||'';
+ $('noteContent').value=note?.content||'';
+ $('modalBg').style.display='grid';
+ $('noteTitle').focus();
 }
-
-function persist(){
- try{
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(notes));
-  return true;
- }catch(error){
-  alert('Could not save your notes. Your browser storage may be full.');
-  return false;
- }
+function closeModal(){$('modalBg').style.display='none';}
+function render(){
+ $('total').textContent=notes.length;
+ $('favs').textContent=notes.filter(n=>n.favorite).length;
+ $('pinned').textContent=notes.filter(n=>n.pinned).length;
+ $('allCount').textContent=notes.length;
+ document.querySelectorAll('.nav[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ $('homePage').classList.toggle('hidden',page==='voice');
+ $('voicePage').classList.toggle('hidden',page!=='voice');
+ $('newBtn').classList.toggle('hidden',page==='voice');
+ const titles={all:['Your Notes','Your ideas. Your space. Your future.'],favorites:['Favorites','Your most important ideas.'],trash:['Trash','Deleted notes stay here until you restore or remove them.'],voice:['Voice Studio','Turn what you say into notes.']};
+ $('pageTitle').textContent=titles[page][0];
+ $('pageSub').textContent=titles[page][1];
+ if(page==='voice')return;
+ let list=page==='trash'?trash:notes.filter(n=>page==='favorites'?n.favorite:true);
+ const q=$('search').value.toLowerCase();
+ list=list.filter(n=>(n.title+' '+n.content).toLowerCase().includes(q));
+ list=[...list].sort((a,b)=>page==='trash'?b.date-a.date:(Number(b.pinned)-Number(a.pinned))*(sortNewest?1:-1)||(sortNewest?b.date-a.date:a.date-b.date));
+ $('notesGrid').innerHTML=list.length?list.map(n=>`
+ <article class="note">
+  <div class="note-date">${n.pinned?'📌 PINNED · ':''}${new Date(n.date).toLocaleDateString()}</div>
+  <h3>${escapeHTML(n.title||'Untitled note')}</h3>
+  <p>${escapeHTML(n.content||'No additional text.')}</p>
+  <div class="note-actions">
+  ${page==='trash'?`
+   <button class="mini" onclick="restoreNote('${n.id}')">↶ Restore</button>
+   <button class="mini danger" onclick="deleteForever('${n.id}')">Delete</button>
+  `:`
+   <button class="mini" onclick="editNote('${n.id}')">✎ Edit</button>
+   <button class="mini" onclick="toggleFav('${n.id}')">${n.favorite?'★':'☆'}</button>
+   <button class="mini" onclick="togglePin('${n.id}')">${n.pinned?'Unpin':'📌 Pin'}</button>
+   <button class="mini danger" onclick="moveTrash('${n.id}')">Delete</button>
+  `}
+  </div>
+ </article>`).join(''):`<div class="empty"><b>${page==='trash'?'Your trash is empty':'Nothing here yet'}</b>${page==='trash'?'Deleted notes will appear here.':'Create a note or try another search.'}</div>`;
 }
+function editNote(id){let n=notes.find(x=>x.id===id);if(n)openModal(n);}
+function toggleFav(id){let n=notes.find(x=>x.id===id);if(n)n.favorite=!n.favorite;save();render();}
+function togglePin(id){let n=notes.find(x=>x.id===id);if(n)n.pinned=!n.pinned;save();render();}
+function moveTrash(id){let i=notes.findIndex(n=>n.id===id);if(i<0)return;trash.unshift(notes.splice(i,1)[0]);save();render();}
+function restoreNote(id){let i=trash.findIndex(n=>n.id===id);if(i<0)return;notes.unshift(trash.splice(i,1)[0]);save();render();}
+function deleteForever(id){if(!confirm('Permanently delete this note?'))return;trash=trash.filter(n=>n.id!==id);save();render();}
 
-function uid(){
- return Date.now().toString(36)+Math.random().toString(36).slice(2);
-}
+$('saveNote').onclick=()=>{
+ const title=$('noteTitle').value.trim();
+ const content=$('noteContent').value.trim();
+ if(!title&&!content){alert('Write something before saving.');return;}
+ if(editing){
+  let n=notes.find(x=>x.id===editing);
+  if(n){n.title=title||'Untitled note';n.content=content;n.date=Date.now();}
+ }else notes.unshift({id:crypto.randomUUID(),title:title||'Untitled note',content,date:Date.now(),favorite:false,pinned:false});
+ save();closeModal();render();
+};
+$('newBtn').onclick=()=>openModal();
+$('newSide').onclick=()=>openModal();
+$('cancelModal').onclick=closeModal;
+$('modalBg').onclick=e=>{if(e.target===$('modalBg'))closeModal();};
+$('search').oninput=render;
+$('sortBtn').onclick=()=>{sortNewest=!sortNewest;render();};
+document.querySelectorAll('.nav[data-page]').forEach(b=>b.onclick=()=>{page=b.dataset.page;render();});
+$('clearTranscript').onclick=()=>{$('transcript').value='';};
+$('saveTranscript').onclick=()=>{
+ const content=$('transcript').value.trim();
+ if(!content){alert('Your transcript is empty.');return;}
+ notes.unshift({id:crypto.randomUUID(),title:'Voice Note — '+new Date().toLocaleString(),content,date:Date.now(),favorite:false,pinned:false});
+ save();$('transcript').value='';page='all';render();
+};
 
-function changeView(next){
- view=next;
-
- document.querySelectorAll('.nav').forEach(el=>{
-  el.classList.toggle('active',el.dataset.view===next);
- });
-
- document.getElementById('heading').textContent=
-  next==='all'?'Your Notes':
-  next==='favorites'?'Your Favorites':'Trash';
-
- document.getElementById('newButton').style.display=
-  next==='trash'?'none':'block';
-
- renderNotes();
-}
-
-async function hashPassword(password,salt){
- const encoder=new TextEncoder();
-
- const keyMaterial=await crypto.subtle.importKey(
-  'raw',encoder.encode(password),'PBKDF2',false,['deriveKey']
- );
-
- return crypto.subtle.deriveKey(
-  {name:'PBKDF2',salt,iterations:250000,hash:'SHA-256'},
-  keyMaterial,
-  {name:'AES-GCM',length:256},
-  false,
-  ['encrypt','decrypt']
- );
-}
-
-function toBase64(bytes){
- return btoa(String.fromCharCode(...new Uint8Array(bytes)));
-}
-
-function fromBase64(value){
- return Uint8Array.from(atob(value),c=>c.charCodeAt(0));
-}
-
-async function encryptData(text,password){
- const salt=crypto.getRandomValues(new Uint8Array(16));
- const iv=crypto.getRandomValues(new Uint8Array(12));
-
- const key=await hashPassword(password,salt);
-
- const encrypted=await crypto.subtle.encrypt(
-  {name:'AES-GCM',iv},
-  key,
-  new TextEncoder().encode(text)
- );
-
- return {
-  salt:toBase64(salt),
-  iv:toBase64(iv),
-  data:toBase64(encrypted)
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){
+ recognition=new SpeechRecognition();
+ recognition.continuous=true;
+ recognition.interimResults=true;
+ recognition.lang='en-US';
+ recognition.onresult=e=>{
+  let finalText='',interim='';
+  for(let i=e.resultIndex;i<e.results.length;i++){
+   if(e.results[i].isFinal)finalText+=e.results[i][0].transcript+' ';
+   else interim+=e.results[i][0].transcript;
+  }
+  if(finalText)$('transcript').value+=finalText;
+  $('voiceHelp').textContent=interim?'Hearing: '+interim:'Your words are appearing above.';
  };
+ recognition.onstart=()=>{
+  $('voiceStatus').textContent='Listening...';
+  $('voiceStatus').classList.add('recording');
+  $('micIcon').textContent='🔴';
+  $('micBtn').disabled=true;$('stopBtn').disabled=false;
+ };
+ recognition.onend=()=>{
+  $('voiceStatus').textContent='Ready when you are';
+  $('voiceStatus').classList.remove('recording');
+  $('micIcon').textContent='🎙';
+  $('micBtn').disabled=false;$('stopBtn').disabled=true;
+ };
+ recognition.onerror=e=>{
+  $('voiceHelp').textContent='Microphone error: '+e.error+'. Check microphone permission and try again.';
+ };
+ $('micBtn').onclick=()=>{try{recognition.start();}catch(e){}};
+ $('stopBtn').onclick=()=>recognition.stop();
+}else{
+ $('micBtn').disabled=true;
+ $('voiceStatus').textContent='Speech recognition unavailable';
+ $('voiceHelp').textContent='Try opening NoteFlow in Google Chrome. You can still type directly into the transcript.';
 }
-
-async function decryptData(note,password){
- const key=await hashPassword(password,fromBase64(note.salt));
-
- const decrypted=await crypto.subtle.decrypt(
-  {name:'AES-GCM',iv:fromBase64(note.iv)},
-  key,
-  fromBase64(note.data)
- );
-
- return JSON.parse(new TextDecoder().decode(decrypted));
-}
-
-function resetEditor(){
- document.getElementById('noteTitle').readOnly=false;
- document.getElementById('noteContent').readOnly=false;
-
- document.querySelector('#editor .modal-actions').innerHTML=
-  '<button onclick="saveNote()">Save Note</button><button class="secondary" onclick="closeEditor()">Cancel</button>';
-}
-
-function openEditor(id=null){
- resetEditor();
- editingId=id;
-
- const note=id?notes.find(n=>n.id===id):null;
-
- if(note&&note.locked){
-  alert('Locked notes must be unlocked before editing.');
-  return;
- }
-
- document.getElementById('editorHeading').textContent=
-  note?'Edit Note':'Create Note';
-
- document.getElementById('noteTitle').value=note?.title||'';
- document.getElementById('noteContent').value=note?.content||'';
-
- document.getElementById('makeLocked').checked=false;
- document.getElementById('newPassword').value='';
-
- document.getElementById('lockOptions').style.display=
-  note?'none':'block';
-
- document.getElementById('editor').style.display='flex';
-}
-
-function closeEditor(){
- resetEditor();
- document.getElementById('editor').style.display='none';
-}
-
-async function saveNote(){
- const title=document.getElementById('noteTitle').value.trim();
- const content=document.getElementById('noteContent').value.trim();
-
- if(!title&&!content){
-  alert('Please write a title or some content.');
-  return;
- }
-
- if(editingId){
-  const note=notes.find(n=>n.id===editingId);
-  if(!note)return;
-
-  note.title=title||'Untitled';
-  note.content=content;
-  note.updated=Date.now();
-
- }else{
-
-  const locked=document.getElementById('makeLocked').checked;
-
-  let note={
-   id:uid(),
-   title:title||'Untitled',
-   content,
-   favorite:false,
-   pinned:false,
-   trash:false,
-   locked:false,
-   created:Date.now(),
-   updated:Date.now()
-  };
-
-  if(locked){
-
-   if(!crypto.subtle){
-    alert('Secure encryption is unavailable. Open the HTTPS website.');
-    return;
-   }
-
-   const password=document.getElementById('newPassword').value;
-
-   if(!password){
-    alert('Please create a password.');
-    return;
-   }
-
-   try{
-    const encrypted=await encryptData(
-     JSON.stringify({
-      title:note.title,
-      content:note.content
-     }),
-     password
-    );
-
-    note={...note,...encrypted,locked:true};
-
-    delete note.title;
-    delete note.content;
-
-   }catch(error){
-    alert('Could not protect this note.');
-    return;
-   }
-  }
-
-  notes.unshift(note);
- }
-
- if(!persist())return;
-
- closeEditor();
- renderNotes();
-}
-
-async function unlockNote(note){
- const password=prompt('Enter the password for this note:');
-
- if(password===null)return null;
-
- try{
-  const data=await decryptData(note,password);
-  unlockedNotes.add(note.id);
-  return data;
- }catch{
-  alert('Incorrect password.');
-  return null;
- }
-}
-
-async function verifyNotePassword(note){
- const password=prompt('Enter this note’s password to confirm deletion:');
-
- if(password===null)return false;
-
- if(!password){
-  alert('A password is required.');
-  return false;
- }
-
- try{
-  await decryptData(note,password);
-  return true;
- }catch{
-  alert('Incorrect password. The note was NOT deleted.');
-  return false;
- }
-}
-
-async function openNote(id){
- const note=notes.find(n=>n.id===id);
- if(!note)return;
-
- if(note.locked){
-
-  const data=await unlockNote(note);
-  if(!data)return;
-
-  resetEditor();
-
-  document.getElementById('editor').style.display='flex';
-  document.getElementById('editorHeading').textContent=
-   'Locked Note — View Only';
-
-  document.getElementById('noteTitle').value=data.title;
-  document.getElementById('noteContent').value=data.content;
-
-  document.getElementById('noteTitle').readOnly=true;
-  document.getElementById('noteContent').readOnly=true;
-
-  document.getElementById('lockOptions').style.display='none';
-
-  document.querySelector('#editor .modal-actions').innerHTML=
-   '<button class="secondary" onclick="closeEditor()">Close</button>';
-
- }else{
-  openEditor(id);
- }
-}
-
-async function deleteNote(id){
- const note=notes.find(n=>n.id===id);
- if(!note)return;
-
- if(note.locked){
-  const correct=await verifyNotePassword(note);
-  if(!correct)return;
- }
-
- if(note.trash){
-
-  if(!confirm('Permanently delete this note? This cannot be undone.'))return;
-
-  notes=notes.filter(n=>n.id!==id);
-  unlockedNotes.delete(id);
-
- }else{
-
-  note.trash=true;
-  unlockedNotes.delete(id);
- }
-
- if(!persist()){
-  loadNotes();
-  renderNotes();
-  return;
- }
-
- renderNotes();
-}
-
-function restoreNote(id){
- const note=notes.find(n=>n.id===id);
- if(!note)return;
-
- note.trash=false;
- persist();
- renderNotes();
-}
-
-function toggleFavorite(id){
- const note=notes.find(n=>n.id===id);
- if(!note)return;
-
- note.favorite=!note.favorite;
- persist();
- renderNotes();
-}
-
-function togglePin(id){
- const note=notes.find(n=>n.id===id);
- if(!note)return;
-
- note.pinned=!note.pinned;
- persist();
- renderNotes();
-}
-
-function renderNotes(){
- const container=document.getElementById('notes');
- const query=document.getElementById('search').value.toLowerCase();
-
- const activeNotes=notes.filter(n=>!n.trash);
-
- document.getElementById('allCount').textContent=activeNotes.length;
- document.getElementById('totalCount').textContent=activeNotes.length;
- document.getElementById('favoriteCount').textContent=
-  activeNotes.filter(n=>n.favorite).length;
- document.getElementById('pinnedCount').textContent=
-  activeNotes.filter(n=>n.pinned).length;
-
- let visible=notes.filter(note=>{
-
-  if(view==='trash'?!note.trash:note.trash)return false;
-
-  if(view==='favorites'&&!note.favorite)return false;
-
-  if(note.locked){
-   return query==='';
-  }
-
-  return (note.title+' '+note.content).toLowerCase().includes(query);
- });
-
- visible.sort((a,b)=>
-  (Number(b.pinned)-Number(a.pinned))||
-  ((b.updated||0)-(a.updated||0))
- );
-
- if(!visible.length){
-
-  container.innerHTML=
-   '<div class="empty">✦<br><br>No notes here yet.<br>Create a note to get started!</div>';
-
-  return;
- }
-
- container.innerHTML='';
-
- visible.forEach(note=>{
-
-  const card=document.createElement('article');
-  card.className='note';
-
-  const title=document.createElement('h3');
-  title.textContent=note.locked?'🔒 Locked Note':note.title;
-
-  const content=document.createElement('p');
-  content.textContent=note.locked?
-   'Your private note is protected.':
-   note.content;
-
-  const date=document.createElement('small');
-
-  date.textContent=
-   (note.pinned?'📌 Pinned · ':'')+
-   new Date(note.updated||note.created).toLocaleDateString();
-
-  const actions=document.createElement('div');
-  actions.className='note-actions';
-
-  function addButton(label,handler,cls='secondary'){
-   const btn=document.createElement('button');
-   btn.textContent=label;
-   btn.className=cls;
-   btn.onclick=handler;
-   actions.appendChild(btn);
-  }
-
-  if(note.trash){
-
-   addButton('Restore',()=>restoreNote(note.id));
-   addButton('Delete permanently',()=>deleteNote(note.id),'danger');
-
-  }else{
-
-   addButton('Open',()=>openNote(note.id));
-   addButton(note.favorite?'★':'☆',()=>toggleFavorite(note.id));
-   addButton(note.pinned?'Unpin':'📌 Pin',()=>togglePin(note.id));
-   addButton('Delete',()=>deleteNote(note.id),'danger');
-
-  }
-
-  card.append(title,content,date,actions);
-  container.appendChild(card);
-
- });
-}
-
-loadNotes();
-renderNotes();
+render();
 </script>
-
 </body>
 </html>
