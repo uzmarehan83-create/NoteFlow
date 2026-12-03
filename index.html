@@ -1,368 +1,51 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NoteFlow 4.2 — Futuristic Edition</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoteFlow 4.3 — Your Space</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
-:root {
-  --bg:#070b18;
-  --panel:rgba(15,23,48,.78);
-  --panel2:#111b35;
-  --line:rgba(119,148,255,.15);
-  --text:#edf2ff;
-  --muted:#8794b7;
-  --blue:#5b8cff;
-  --cyan:#42d9ff;
-  --purple:#a879ff;
-  --pink:#ed79d8;
-  --green:#5ce0b2;
-  --shadow:0 20px 60px rgba(0,0,0,.28);
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  min-height:100vh;
-  color:var(--text);
-  font-family:'DM Sans',sans-serif;
-  background:
-    radial-gradient(ellipse at 15% 0%,rgba(55,92,210,.22),transparent 35%),
-    radial-gradient(ellipse at 90% 20%,rgba(141,75,220,.16),transparent 35%),
-    var(--bg);
-}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-.app{display:flex;min-height:100vh}
-.sidebar{
-  width:245px;flex-shrink:0;padding:25px 17px;
-  background:rgba(8,13,30,.88);
-  border-right:1px solid var(--line);
-  backdrop-filter:blur(20px);
-  position:sticky;top:0;height:100vh;
-}
-.logo{display:flex;align-items:center;gap:11px;margin:3px 8px 37px}
-.logo-icon{
-  width:39px;height:39px;border-radius:13px;
-  display:grid;place-items:center;font-size:20px;
-  background:linear-gradient(135deg,var(--blue),var(--purple));
-  box-shadow:0 0 25px rgba(91,140,255,.35)
-}
-.logo-name{font:700 21px 'Space Grotesk'}
-.logo-name span{color:var(--cyan)}
-.nav-label{font-size:10px;letter-spacing:2px;color:#647398;font-weight:800;margin:25px 10px 11px}
-.nav-btn{
-  display:flex;align-items:center;gap:12px;width:100%;
-  padding:12px 13px;border:1px solid transparent;
-  background:transparent;color:#9ba9c9;border-radius:12px;
-  text-align:left;margin:4px 0;transition:.2s;
-}
-.nav-btn:hover,.nav-btn.active{
-  color:white;background:linear-gradient(100deg,rgba(74,120,255,.2),rgba(145,91,255,.1));
-  border-color:rgba(106,145,255,.22);
-  box-shadow:inset 3px 0 var(--blue);
-}
-.nav-icon{width:20px;text-align:center;font-size:16px}
-.nav-count{margin-left:auto;font-size:11px;color:#8292b7}
-.sidebar-bottom{position:absolute;bottom:22px;left:17px;right:17px}
-.profile{
-  padding:13px;border:1px solid var(--line);border-radius:14px;
-  display:flex;align-items:center;gap:10px;background:rgba(20,30,59,.6)
-}
-.avatar{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#526fff,#a46aff)}
-.profile small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-.main{flex:1;min-width:0;padding:32px 38px 60px;max-width:1500px;margin:auto;width:100%}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:35px}
-.breadcrumb{color:var(--muted);font-size:13px}
-.top-actions{display:flex;gap:10px;align-items:center}
-.status{
-  border:1px solid rgba(92,224,178,.25);color:var(--green);
-  padding:8px 12px;border-radius:30px;font-size:11px;
-  background:rgba(92,224,178,.07)
-}
-.status:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 8px var(--green)}
-.icon-btn{
-  border:1px solid var(--line);background:var(--panel);
-  color:#cbd6f5;width:38px;height:38px;border-radius:11px
-}
-.hero{margin-bottom:29px}
-.eyebrow{font-size:11px;letter-spacing:2.5px;color:var(--cyan);font-weight:800;margin-bottom:12px}
-h1{font:700 clamp(30px,4vw,43px) 'Space Grotesk';margin:0;letter-spacing:-1.5px}
-.subtitle{color:var(--muted);margin:10px 0 0;font-size:14px}
-.hero-row{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}
-.primary{
-  border:0;color:white;font-weight:700;padding:12px 18px;border-radius:12px;
-  background:linear-gradient(110deg,#477fff,#865bfa);
-  box-shadow:0 8px 24px rgba(83,111,255,.25);transition:.2s
-}
-.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(83,111,255,.4)}
-.secondary{
-  border:1px solid var(--line);background:rgba(18,28,55,.8);
-  color:#cbd6f5;padding:11px 15px;border-radius:11px
-}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:27px 0}
-.stat{
-  padding:18px;border:1px solid var(--line);border-radius:17px;
-  background:linear-gradient(145deg,rgba(21,34,69,.8),rgba(12,20,42,.85));
-  position:relative;overflow:hidden
-}
-.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-30px;top:-35px;background:rgba(91,140,255,.08);filter:blur(3px)}
-.stat-label{font-size:11px;color:var(--muted);letter-spacing:1px}
-.stat-value{font:700 27px 'Space Grotesk';margin-top:10px}
-.stat-icon{float:right;font-size:19px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:32px 0 17px;gap:12px}
-.section-head h2{font:600 19px 'Space Grotesk';margin:0}
-.search{
-  width:min(270px,100%);padding:11px 14px;border:1px solid var(--line);
-  border-radius:11px;background:rgba(13,22,45,.8);color:white;outline:none
-}
-.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--blue)!important;box-shadow:0 0 0 3px rgba(91,140,255,.12)}
-.notes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.note{
-  border:1px solid var(--line);border-radius:16px;padding:18px;
-  background:linear-gradient(145deg,rgba(20,31,61,.9),rgba(12,19,39,.9));
-  min-height:160px;transition:.2s;position:relative
-}
-.note:hover{transform:translateY(-3px);border-color:rgba(91,140,255,.45);box-shadow:var(--shadow)}
-.note h3{font:600 16px 'Space Grotesk';margin:0 0 10px}
-.note p{color:#9eaccb;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-.note-meta{font-size:10px;color:#68799f;margin-top:15px}
-.note-actions{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
-.note-actions button{font-size:11px;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:#142143;color:#bdcafa}
-.empty{
-  border:1px dashed rgba(116,147,220,.25);border-radius:17px;
-  padding:45px 20px;text-align:center;color:var(--muted);grid-column:1/-1
-}
-.empty b{display:block;color:#dce5ff;font:600 18px 'Space Grotesk';margin-bottom:8px}
-.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.tool-card{
-  border:1px solid var(--line);border-radius:17px;padding:19px;
-  background:linear-gradient(145deg,rgba(21,33,66,.86),rgba(12,20,41,.88));
-  cursor:pointer;transition:.2s
-}
-.tool-card:hover{transform:translateY(-3px);border-color:rgba(105,145,255,.5);box-shadow:0 12px 35px rgba(0,0,0,.2)}
-.tool-icon{font-size:25px;margin-bottom:15px}
-.tool-card h3{font:600 15px 'Space Grotesk';margin:0 0 7px}
-.tool-card p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
-.tool-tag{display:inline-block;margin-top:13px;color:var(--cyan);font-size:10px;letter-spacing:1px}
-.panel{
-  padding:22px;border:1px solid var(--line);border-radius:17px;
-  background:rgba(15,24,49,.8);margin-top:18px
-}
-.field{margin:13px 0}
-.field label{display:block;color:#9aa9cb;font-size:12px;margin-bottom:8px}
-.field input,.field textarea,.field select,textarea,input,select{
-  width:100%;padding:12px 13px;border-radius:10px;
-  border:1px solid var(--line);background:#0b142b;color:white;outline:none
-}
-.field textarea{min-height:130px;resize:vertical;line-height:1.6}
-.row-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.result{white-space:pre-wrap;color:#b8c7e9;line-height:1.7;font-size:13px;margin-top:15px}
-.task-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
-.task-row input{width:auto}
-.task-row span{flex:1}
-.task-row.done span{text-decoration:line-through;color:#68799f}
-.flashcard{padding:30px;text-align:center;min-height:170px;display:grid;place-items:center;font:600 20px 'Space Grotesk';background:linear-gradient(135deg,rgba(55,89,180,.2),rgba(133,76,202,.2));border:1px solid var(--line);border-radius:16px}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px;z-index:10}
-.modal-backdrop.show{display:grid}
-.modal{width:min(600px,100%);max-height:90vh;overflow:auto;background:#101a35;border:1px solid rgba(112,148,255,.3);border-radius:20px;padding:23px;box-shadow:0 30px 100px #000}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-.modal-head h2{font:600 20px 'Space Grotesk';margin:0}
-.toast{position:fixed;bottom:25px;right:25px;background:#17264b;border:1px solid #496dc0;padding:12px 18px;border-radius:12px;display:none;z-index:20;font-size:13px}
-.toast.show{display:block;animation:fade .2s}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.hidden{display:none!important}
-@media(max-width:1000px){.notes-grid,.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){
- .sidebar{width:65px;padding:17px 8px}.logo{margin:3px 4px 30px}.logo-name,.nav-label,.nav-btn span:not(.nav-icon),.nav-count,.profile div:not(.avatar){display:none}
- .nav-btn{justify-content:center;padding:13px 4px}.nav-icon{font-size:18px}.sidebar-bottom{left:8px;right:8px}.profile{justify-content:center;padding:8px}
- .main{padding:23px 15px 45px}.notes-grid,.tool-grid{grid-template-columns:1fr}.topbar{margin-bottom:25px}.status{display:none}
-}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#070d1b;--panel:#0d1830;--card:#111f3b;--line:#213454;--text:#edf4ff;--muted:#8da2c2;--blue:#5795ff;--cyan:#50d8e8;--purple:#a78bfa;--good:#59d6a0;--danger:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#1b3768 0,transparent 42%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:#091326dd;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand{font:700 25px 'Space Grotesk';letter-spacing:-1px;margin:4px 10px 28px}.brand span{color:var(--cyan)}.group-label{font-size:10px;letter-spacing:1.8px;color:#7186a8;font-weight:700;margin:22px 12px 9px}.nav{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#a8bad5;padding:11px 12px;border-radius:11px;text-align:left;margin:3px 0;transition:.2s}.nav:hover,.nav.active{background:#172b4c;color:white}.nav.active{box-shadow:inset 3px 0 var(--cyan)}.nav .ico{width:22px;text-align:center}.main{padding:28px clamp(18px,4vw,56px);max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:30px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:700}.top h1{font:700 clamp(28px,4vw,40px) 'Space Grotesk';margin:7px 0}.sub{color:var(--muted);margin:0}.top-actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#132443;padding:10px 15px;border-radius:10px;color:#eaf2ff}.btn:hover{border-color:var(--blue);background:#1a3156}.btn.primary{background:linear-gradient(120deg,#3479ed,#5b9eff);border:0;color:white;font-weight:700}.btn.danger{color:#ff9aaa}.btn.small{padding:7px 10px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.stat,.panel,.note-card,.tool-card{background:linear-gradient(145deg,#12213e,#0c1830);border:1px solid var(--line);border-radius:16px;padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font:700 28px 'Space Grotesk';margin-top:7px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px;gap:12px}.section-head h2{font:600 19px 'Space Grotesk';margin:0}.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.note-card{min-height:155px;position:relative;cursor:pointer;transition:.2s}.note-card:hover{transform:translateY(-3px);border-color:#4a80ca}.note-card h3{margin:4px 0 9px;font-size:16px}.note-card p{color:#9eb0cc;font-size:13px;line-height:1.5;white-space:pre-wrap;max-height:58px;overflow:hidden}.meta{font-size:11px;color:#7187a9}.tag{display:inline-block;background:#1b3559;color:#8fd9ec;padding:4px 8px;border-radius:20px;font-size:10px;margin:5px 4px 0 0}.panel{margin-bottom:15px}.field{width:100%;background:#081429;border:1px solid #2a4164;color:var(--text);padding:11px 12px;border-radius:10px;outline:none;margin:6px 0 12px}.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px #5795ff20}textarea.field{min-height:140px;resize:vertical}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.muted{color:var(--muted)}.empty{text-align:center;padding:45px 20px;color:var(--muted);border:1px dashed #2a4164;border-radius:15px}.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}.tool-card{cursor:pointer;transition:.2s}.tool-card:hover{border-color:var(--blue);transform:translateY(-2px)}.tool-card .big{font-size:25px}.tool-card h3{margin:10px 0 5px}.tool-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.checkrow{display:flex;gap:10px;align-items:center;padding:10px;border-bottom:1px solid #203352}.checkrow input{accent-color:var(--blue)}.timer{font:700 clamp(48px,10vw,88px) 'Space Grotesk';text-align:center;letter-spacing:3px;margin:22px}.flash{font:600 23px 'Space Grotesk';text-align:center;padding:35px 12px;min-height:140px}.canvas-wrap{background:#f5f7fb;border-radius:12px;overflow:hidden}.canvas-wrap canvas{display:block;width:100%;height:340px;touch-action:none}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pill{padding:6px 10px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:12px}.hide{display:none!important}.toast{position:fixed;bottom:22px;right:22px;background:#18345b;border:1px solid #4777b6;padding:12px 18px;border-radius:12px;z-index:5;box-shadow:0 10px 35px #0008}.foot{color:#5f7495;font-size:11px;text-align:center;margin:35px 0 10px}
+@media(max-width:850px){.app{grid-template-columns:1fr}.side{height:auto;position:relative;padding:12px;display:flex;gap:8px;overflow-x:auto;align-items:center;border-right:0;border-bottom:1px solid var(--line)}.brand{font-size:20px;margin:0 12px 0 2px;white-space:nowrap}.group-label{display:none}.nav{width:auto;white-space:nowrap;margin:0;padding:9px}.nav .ico{width:auto}.main{padding:20px 14px}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}.split{grid-template-columns:1fr}.nav{font-size:12px}.side{gap:3px}.brand{font-size:17px}}
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="sidebar">
-  <div class="logo"><div class="logo-icon">✦</div><div class="logo-name">Note<span>Flow</span></div></div>
-  <div class="nav-label">WORKSPACE</div>
-  <button class="nav-btn active" data-page="notes"><span class="nav-icon">▤</span><span>All Notes</span><span class="nav-count" id="noteCount">0</span></button>
-  <button class="nav-btn" data-page="favorites"><span class="nav-icon">☆</span><span>Favorites</span></button>
-  <button class="nav-btn" data-page="trash"><span class="nav-icon">▱</span><span>Trash</span></button>
-  <div class="nav-label">PRODUCTIVITY</div>
-  <button class="nav-btn" data-page="tasks"><span class="nav-icon">✓</span><span>Task Manager</span></button>
-  <button class="nav-btn" data-page="planner"><span class="nav-icon">▦</span><span>Calendar & Planner</span></button>
-  <button class="nav-btn" data-page="focus"><span class="nav-icon">◷</span><span>Focus Studio</span></button>
-  <div class="nav-label">CREATIVE STUDIO</div>
-  <button class="nav-btn" data-page="voice"><span class="nav-icon">🎙</span><span>Voice Studio</span></button>
-  <button class="nav-btn" data-page="mind"><span class="nav-icon">✧</span><span>Mind Map</span></button>
-  <button class="nav-btn" data-page="whiteboard"><span class="nav-icon">▧</span><span>Whiteboard</span></button>
-  <div class="nav-label">LEARNING</div>
-  <button class="nav-btn" data-page="ai"><span class="nav-icon">✦</span><span>AI Study Assistant</span></button>
-  <button class="nav-btn" data-page="flashcards"><span class="nav-icon">▣</span><span>Flashcards</span></button>
-  <button class="nav-btn" data-page="quiz"><span class="nav-icon">?</span><span>Quiz Maker</span></button>
-  <div class="nav-label">MORE TOOLS</div>
-  <button class="nav-btn" data-page="journal"><span class="nav-icon">✎</span><span>Daily Journal</span></button>
-  <button class="nav-btn" data-page="goals"><span class="nav-icon">◎</span><span>Goal Tracker</span></button>
-  <button class="nav-btn" data-page="reading"><span class="nav-icon">▤</span><span>Reading Tracker</span></button>
-  <button class="nav-btn" data-page="markdown"><span class="nav-icon">M</span><span>Markdown Editor</span></button>
-  <button class="nav-btn" data-page="vault"><span class="nav-icon">▣</span><span>File Vault</span></button>
-  <button class="nav-btn" data-page="templates"><span class="nav-icon">▧</span><span>Templates</span></button>
-  <button class="nav-btn" data-page="export"><span class="nav-icon">⇧</span><span>Export Center</span></button>
-  <div class="sidebar-bottom"><div class="profile"><div class="avatar">N</div><div><b>My Workspace</b><small>Personal edition</small></div></div></div>
+<aside class="side">
+  <div class="brand">Note<span>Flow</span><sup style="font-size:10px;color:#8da2c2"> 4.3</sup></div>
+  <div class="group-label">WORKSPACE</div>
+  <button class="nav active" data-page="home"><span class="ico">▦</span> Overview</button>
+  <button class="nav" data-page="notes"><span class="ico">▤</span> All Notes</button>
+  <button class="nav" data-page="favorites"><span class="ico">☆</span> Favorites</button>
+  <button class="nav" data-page="trash"><span class="ico">▱</span> Trash</button>
+  <div class="group-label">PRODUCTIVITY</div>
+  <button class="nav" data-page="tasks"><span class="ico">☑</span> Tasks</button>
+  <button class="nav" data-page="planner"><span class="ico">▦</span> Planner</button>
+  <button class="nav" data-page="focus"><span class="ico">◷</span> Focus Timer</button>
+  <button class="nav" data-page="goals"><span class="ico">◎</span> Goals</button>
+  <div class="group-label">STUDY STUDIO</div>
+  <button class="nav" data-page="voice"><span class="ico">🎙</span> Voice Studio</button>
+  <button class="nav" data-page="study"><span class="ico">✧</span> Study Helper</button>
+  <button class="nav" data-page="flashcards"><span class="ico">▣</span> Flashcards</button>
+  <button class="nav" data-page="quiz"><span class="ico">?</span> Quiz Maker</button>
+  <button class="nav" data-page="mindmap"><span class="ico">⌘</span> Mind Map</button>
+  <button class="nav" data-page="whiteboard"><span class="ico">✎</span> Whiteboard</button>
+  <div class="group-label">MORE TOOLS</div>
+  <button class="nav" data-page="journal"><span class="ico">✧</span> Journal</button>
+  <button class="nav" data-page="reading"><span class="ico">▧</span> Reading Tracker</button>
+  <button class="nav" data-page="markdown"><span class="ico">M</span> Markdown Editor</button>
+  <button class="nav" data-page="vault"><span class="ico">▣</span> File Vault</button>
+  <button class="nav" data-page="templates"><span class="ico">▤</span> Templates</button>
+  <button class="nav" data-page="export"><span class="ico">⇧</span> Export Center</button>
 </aside>
-
 <main class="main">
-  <div class="topbar">
-    <div class="breadcrumb">Workspace / <span id="crumb">All Notes</span></div>
-    <div class="top-actions"><div class="status">SYSTEM ONLINE</div><button class="icon-btn" onclick="toast('You are all caught up!')">⌁</button></div>
-  </div>
-  <div id="content"></div>
-</main>
-</div>
-
-<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
- <div class="modal">
-  <div class="modal-head"><h2 id="modalTitle">New Note</h2><button class="icon-btn" onclick="closeModal()">✕</button></div>
-  <div class="field"><label>Note title</label><input id="noteTitle" placeholder="Give your note a title..."></div>
-  <div class="field"><label>Your thoughts</label><textarea id="noteBody" placeholder="Start writing..."></textarea></div>
-  <div class="actions"><button class="primary" onclick="saveNote()">Save Note</button><button class="secondary" onclick="closeModal()">Cancel</button></div>
- </div>
-</div>
-<div class="toast" id="toast"></div>
-
+<header class="top"><div><div class="eyebrow">YOUR DIGITAL WORKSPACE</div><h1 id="pageTitle">Your Space</h1><p class="sub" id="pageSub">Your ideas. Your notes. Your future.</p></div><div class="top-actions"><button class="btn" id="quickSearch">⌕ Search</button><button class="btn primary" id="newNote">＋ New Note</button></div></header>
+<div id="view"></div>
+<div class="foot">NOTEFLOW 4.3 · YOUR SPACE · Your data stays in this browser</div>
+</main></div>
+<div id="toast" class="toast hide"></div>
 <script>
-const $=id=>document.getElementById(id);
-const load=(key,def=[])=>{try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}};
-const store=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
-let notes=load('noteflow_31_notes'),trash=load('noteflow_31_trash');
-let tasks=load('noteflow_41_tasks'),events=load('noteflow_41_events');
-let cards=load('noteflow_41_cards'),quizzes=load('noteflow_41_quizzes');
-let journals=load('noteflow_41_journals'),goals=load('noteflow_41_goals');
-let books=load('noteflow_41_books'),mind=load('noteflow_41_mind');
-let sessions=load('noteflow_41_sessions');
-let currentPage='notes',editingId=null,flashIndex=0,showAnswer=false,timer=null,seconds=1500;
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const saveAll=()=>{store('noteflow_31_notes',notes);store('noteflow_31_trash',trash)};
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
-function setPage(page){
- currentPage=page;
- document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- $('crumb').textContent=pageNames[page]||page;
- render();
-}
-const pageNames={notes:'All Notes',favorites:'Favorites',trash:'Trash',tasks:'Task Manager',planner:'Calendar & Planner',focus:'Focus Studio',voice:'Voice Studio',mind:'Mind Map',whiteboard:'Whiteboard',ai:'AI Study Assistant',flashcards:'Flashcards',quiz:'Quiz Maker',journal:'Daily Journal',goals:'Goal Tracker',reading:'Reading Tracker',markdown:'Markdown Editor',vault:'File Vault',templates:'Template Library',export:'Export Center'};
-document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
-function shell(title,sub,action=''){return `<div class="hero"><div class="eyebrow">NOTEFLOW 4.2 · FUTURISTIC EDITION</div><div class="hero-row"><div><h1>${title}</h1><p class="subtitle">${sub}</p></div>${action}</div></div>`}
-function render(){
- $('noteCount').textContent=notes.length;
- const c=$('content');
- if(currentPage==='notes'||currentPage==='favorites'||currentPage==='trash'){
-  let arr=currentPage==='trash'?trash:currentPage==='favorites'?notes.filter(n=>n.favorite):notes;
-  c.innerHTML=shell(currentPage==='notes'?'Your Notes':currentPage==='favorites'?'Your Favorites':'Recently Deleted','Your ideas. Your space. Your future.','<button class="primary" onclick="openModal()">＋ New Note</button>')+
-  `<div class="stats"><div class="stat"><span class="stat-icon">▤</span><div class="stat-label">TOTAL NOTES</div><div class="stat-value">${notes.length}</div></div><div class="stat"><span class="stat-icon">☆</span><div class="stat-label">FAVORITES</div><div class="stat-value">${notes.filter(n=>n.favorite).length}</div></div><div class="stat"><span class="stat-icon">⌁</span><div class="stat-label">TRASHED</div><div class="stat-value">${trash.length}</div></div><div class="stat"><span class="stat-icon">✦</span><div class="stat-label">WORKSPACE</div><div class="stat-value">ACTIVE</div></div></div>
-  <div class="section-head"><h2>${pageNames[currentPage]}</h2><input class="search" id="noteSearch" placeholder="⌕ Search notes..." oninput="filterNotes(this.value)"></div><div class="notes-grid" id="notesGrid">${noteCards(arr)}</div>`;
- }else{
-  const pages={tasks:renderTasks,planner:renderPlanner,focus:renderFocus,voice:renderVoice,mind:renderMind,whiteboard:renderWhiteboard,ai:renderAI,flashcards:renderFlashcards,quiz:renderQuiz,journal:renderJournal,goals:renderGoals,reading:renderReading,markdown:renderMarkdown,vault:renderVault,templates:renderTemplates,export:renderExport};
-  c.innerHTML=(pages[currentPage]||renderTasks)();
- }
-}
-function noteCards(arr){
- if(!arr.length)return '<div class="empty"><b>Nothing here yet</b>Your workspace is waiting for your next idea.</div>';
- return arr.map(n=>`<article class="note"><h3>${esc(n.title||'Untitled note')} ${n.favorite?'☆':''}</h3><p>${esc((n.body||'').slice(0,180))}</p><div class="note-meta">${new Date(n.updated||n.created||Date.now()).toLocaleString()}</div><div class="note-actions">${currentPage==='trash'?`<button onclick="restoreNote('${n.id}')">Restore</button><button onclick="deleteForever('${n.id}')">Delete forever</button>`:`<button onclick="editNote('${n.id}')">Edit</button><button onclick="toggleFavorite('${n.id}')">${n.favorite?'Unfavorite':'☆ Favorite'}</button><button onclick="moveTrash('${n.id}')">Trash</button>`}</div></article>`).join('');
-}
-function filterNotes(q){$('notesGrid').innerHTML=noteCards((currentPage==='trash'?trash:currentPage==='favorites'?notes.filter(n=>n.favorite):notes).filter(n=>(n.title+' '+n.body).toLowerCase().includes(q.toLowerCase())))}
-function openModal(id=null){
- editingId=id;let n=notes.find(x=>x.id===id);
- $('modalTitle').textContent=n?'Edit Note':'New Note';$('noteTitle').value=n?.title||'';$('noteBody').value=n?.body||'';
- $('modalBackdrop').classList.add('show');$('noteTitle').focus();
-}
-function closeModal(){$('modalBackdrop').classList.remove('show')}
-function saveNote(){
- const title=$('noteTitle').value.trim(),body=$('noteBody').value.trim();
- if(!title&&!body)return toast('Write something first.');
- if(editingId){let n=notes.find(x=>x.id===editingId);if(n){n.title=title;n.body=body;n.updated=Date.now()}}
- else notes.unshift({id:uid(),title,body,created:Date.now(),updated:Date.now(),favorite:false});
- saveAll();closeModal();render();toast('Note saved successfully.');
-}
-function editNote(id){openModal(id)}
-function toggleFavorite(id){let n=notes.find(x=>x.id===id);if(n)n.favorite=!n.favorite;saveAll();render()}
-function moveTrash(id){let i=notes.findIndex(n=>n.id===id);if(i>=0)trash.unshift(notes.splice(i,1)[0]);saveAll();render();toast('Moved to trash.')}
-function restoreNote(id){let i=trash.findIndex(n=>n.id===id);if(i>=0)notes.unshift(trash.splice(i,1)[0]);saveAll();render()}
-function deleteForever(id){if(confirm('Permanently delete this note?')){trash=trash.filter(n=>n.id!==id);saveAll();render()}}
-function renderTasks(){return shell('Task Manager','Keep your next steps organised.')+`<div class="panel"><div class="row-fields"><div class="field"><label>New task</label><input id="taskInput" placeholder="What needs to be done?"></div><div class="field"><label>Due date</label><input id="taskDate" type="date"></div></div><button class="primary" onclick="addTask()">＋ Add Task</button><div id="taskList">${taskHTML()}</div></div>`}
-function taskHTML(){return tasks.length?tasks.map(t=>`<div class="task-row ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><span>${esc(t.text)} <small style="color:#7182a9">${t.date||''}</small></span><button class="secondary" onclick="removeTask('${t.id}')">Delete</button></div>`).join(''):'<p class="subtitle">No tasks yet. Add your first task above.</p>'}
-function addTask(){let text=$('taskInput').value.trim();if(!text)return;tasks.push({id:uid(),text,date:$('taskDate').value,done:false});store('noteflow_41_tasks',tasks);render()}
-function toggleTask(id){let t=tasks.find(x=>x.id===id);if(t)t.done=!t.done;store('noteflow_41_tasks',tasks);render()}
-function removeTask(id){tasks=tasks.filter(t=>t.id!==id);store('noteflow_41_tasks',tasks);render()}
-function renderPlanner(){return shell('Calendar & Planner','Plan your days and keep important dates close.')+`<div class="panel"><div class="field"><label>Event title</label><input id="eventName" placeholder="What is happening?"></div><div class="field"><label>Date</label><input id="eventDate" type="date"></div><button class="primary" onclick="addEvent()">＋ Add Event</button><div id="eventList">${events.map(e=>`<div class="task-row"><span><b>${esc(e.name)}</b><br><small>${e.date}</small></span><button class="secondary" onclick="removeEvent('${e.id}')">Delete</button></div>`).join('')||'<p class="subtitle">No events planned yet.</p>'}</div></div>`}
-function addEvent(){let name=$('eventName').value.trim(),date=$('eventDate').value;if(!name||!date)return toast('Enter an event and date.');events.push({id:uid(),name,date});store('noteflow_41_events',events);render()}
-function removeEvent(id){events=events.filter(e=>e.id!==id);store('noteflow_41_events',events);render()}
-function renderFocus(){return shell('Focus Studio','Give one task your full attention.')+`<div class="panel" style="text-align:center"><div class="eyebrow">FOCUS SESSION</div><div id="timerDisplay" style="font:700 clamp(55px,10vw,90px) 'Space Grotesk';margin:20px">${formatTime(seconds)}</div><p class="subtitle">25-minute focus session</p><div class="actions" style="justify-content:center"><button class="primary" id="timerButton" onclick="toggleTimer()">Start Focus</button><button class="secondary" onclick="resetTimer()">Reset</button></div><p class="subtitle" id="timerMessage">Ready when you are.</p></div>`}
-function formatTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function toggleTimer(){if(timer){clearInterval(timer);timer=null;$('timerButton').textContent='Resume Focus';return} $('timerButton').textContent='Pause';timer=setInterval(()=>{seconds--;if($('timerDisplay'))$('timerDisplay').textContent=formatTime(seconds);if(seconds<=0){clearInterval(timer);timer=null;seconds=1500;if($('timerMessage'))$('timerMessage').textContent='Session complete. Great work!';if($('timerButton'))$('timerButton').textContent='Start Focus';}},1000)}
-function resetTimer(){clearInterval(timer);timer=null;seconds=1500;render()}
-function renderVoice(){return shell('Voice Studio','Turn your spoken ideas into text.')+`<div class="panel"><div class="eyebrow">VOICE RECORDER</div><button class="primary" id="voiceButton" onclick="toggleVoice()">🎙 Start Listening</button><p class="subtitle">Speech recognition availability depends on your browser.</p><div class="field"><label>Your transcript</label><textarea id="transcript" placeholder="Your words will appear here. You can also type..."></textarea></div><div class="actions"><button class="secondary" onclick="voiceToNote()">Save as Note</button><button class="secondary" onclick="$('transcript').value=''">Clear</button></div></div>`}
-let recognition=null;
-function toggleVoice(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR)return toast('Speech recognition is not supported in this browser.');
- if(recognition){recognition.stop();recognition=null;$('voiceButton').textContent='🎙 Start Listening';return}
- recognition=new SR();recognition.continuous=true;recognition.interimResults=true;
- recognition.onresult=e=>{let text='';for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+' ';$('transcript').value=text};
- recognition.onend=()=>{recognition=null;if($('voiceButton'))$('voiceButton').textContent='🎙 Start Listening'};
- recognition.start();$('voiceButton').textContent='Stop Listening';
-}
-function voiceToNote(){let body=$('transcript').value.trim();if(!body)return toast('No transcript to save.');notes.unshift({id:uid(),title:'Voice Note',body,created:Date.now(),updated:Date.now(),favorite:false});saveAll();toast('Voice note saved!')}
-function renderMind(){return shell('Mind Map Studio','Turn a central idea into connected thoughts.')+`<div class="panel"><div class="field"><label>Central topic</label><input id="mindTopic" placeholder="e.g. My next big project"></div><div class="field"><label>Ideas (one per line)</label><textarea id="mindIdeas" placeholder="Idea one&#10;Idea two&#10;Idea three"></textarea></div><button class="primary" onclick="saveMind()">Save Mind Map</button><div id="mindResult" class="result"></div></div>`}
-function saveMind(){mind={topic:$('mindTopic').value,ideas:$('mindIdeas').value};store('noteflow_41_mind',mind);showMind()}
-function showMind(){if($('mindTopic')){$('mindTopic').value=mind.topic||'';$('mindIdeas').value=mind.ideas||'';$('mindResult').innerHTML='<h3>'+esc(mind.topic||'Your topic')+'</h3>'+String(mind.ideas||'').split('\n').filter(Boolean).map(x=>'✦ '+esc(x)).join('<br>')}}
-function renderWhiteboard(){return shell('Whiteboard Studio','A simple digital space for sketching ideas.')+`<div class="panel"><canvas id="board" width="900" height="430" style="width:100%;height:auto;background:#f7f8ff;border-radius:12px;touch-action:none"></canvas><div class="actions"><button class="secondary" onclick="clearBoard()">Clear</button><button class="secondary" onclick="downloadBoard()">Download Drawing</button></div></div>`}
-let drawing=false;
-function setupBoard(){let canvas=$('board');if(!canvas)return;let ctx=canvas.getContext('2d');ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#263c78';const pos=e=>{let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}};canvas.onpointerdown=e=>{drawing=true;let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(!drawing)return;let p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()};canvas.onpointerup=()=>drawing=false;canvas.onpointercancel=()=>drawing=false}
-function clearBoard(){let c=$('board');if(c)c.getContext('2d').clearRect(0,0,c.width,c.height)}
-function downloadBoard(){let c=$('board');if(!c)return;let a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='noteflow-whiteboard.png';a.click()}
-function renderAI(){return shell('AI Study Assistant','Your built-in study helper for quick revision.')+`<div class="panel"><div class="field"><label>Paste your study text</label><textarea id="studyText" placeholder="Paste a chapter, lesson or your notes here..."></textarea></div><div class="actions"><button class="primary" onclick="summarizeText()">Create Summary</button><button class="secondary" onclick="makeQuestions()">Revision Questions</button></div><div id="aiResult" class="result"></div><p class="subtitle">Note: These tools use simple browser-based text processing, not a connected AI model.</p></div>`}
-function summarizeText(){let t=$('studyText').value.trim();if(!t)return toast('Paste some text first.');let s=t.match(/[^.!?]+[.!?]+/g)||[t];$('aiResult').textContent='QUICK SUMMARY\n\n'+s.slice(0,Math.max(2,Math.ceil(s.length*.35))).join(' ').trim()}
-function makeQuestions(){let t=$('studyText').value.trim();if(!t)return toast('Paste some text first.');let s=(t.match(/[^.!?]+[.!?]+/g)||[t]).filter(x=>x.trim().length>20);$('aiResult').textContent='REVISION PROMPTS\n\n'+s.slice(0,8).map((x,i)=>(i+1)+'. Explain this idea in your own words: '+x.trim()).join('\n\n')}
-function renderFlashcards(){return shell('Flashcards Studio','Make quick cards to practise what you know.')+`<div class="panel"><div class="row-fields"><div class="field"><label>Question / Front</label><input id="cardFront" placeholder="Question"></div><div class="field"><label>Answer / Back</label><input id="cardBack" placeholder="Answer"></div></div><button class="primary" onclick="addCard()">＋ Add Flashcard</button><div class="section-head"><h2>Study Cards (${cards.length})</h2></div><div id="flashArea">${flashHTML()}</div></div>`}
-function addCard(){let f=$('cardFront').value.trim(),b=$('cardBack').value.trim();if(!f||!b)return toast('Enter both sides.');cards.push({id:uid(),front:f,back:b});store('noteflow_41_cards',cards);render()}
-function flashHTML(){if(!cards.length)return '<p class="subtitle">Create your first flashcard above.</p>';let c=cards[flashIndex%cards.length];return `<div class="flashcard" onclick="showAnswer=!showAnswer;render()">${esc(showAnswer?c.back:c.front)}</div><p class="subtitle" style="text-align:center">Click the card to ${showAnswer?'see the question':'reveal the answer'} · ${flashIndex+1} / ${cards.length}</p><div class="actions" style="justify-content:center"><button class="secondary" onclick="flashIndex=(flashIndex+cards.length-1)%cards.length;showAnswer=false;render()">Previous</button><button class="primary" onclick="flashIndex=(flashIndex+1)%cards.length;showAnswer=false;render()">Next Card</button><button class="secondary" onclick="deleteCard('${c.id}')">Delete</button></div>`}
-function deleteCard(id){cards=cards.filter(c=>c.id!==id);flashIndex=0;store('noteflow_41_cards',cards);render()}
-function renderQuiz(){return shell('Quiz Maker','Create a multiple-choice question for revision.')+`<div class="panel"><div class="field"><label>Question</label><input id="quizQ" placeholder="Enter a question"></div><div class="row-fields">${[1,2,3,4].map(i=>`<div class="field"><label>Option ${i}</label><input id="quizO${i}" placeholder="Option ${i}"></div>`).join('')}</div><div class="field"><label>Correct option number (1–4)</label><select id="quizCorrect"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div><button class="primary" onclick="addQuiz()">Save Question</button><div id="quizList">${quizHTML()}</div></div>`}
-function addQuiz(){let q=$('quizQ').value.trim(),opts=[1,2,3,4].map(i=>$('quizO'+i).value.trim()),correct=+$('quizCorrect').value;if(!q||opts.some(x=>!x))return toast('Fill in all fields.');quizzes.push({id:uid(),q,opts,correct});store('noteflow_41_quizzes',quizzes);render()}
-function quizHTML(){return quizzes.map((q,i)=>`<div class="task-row"><span>${esc(q.q)} <small>(${q.correct} is correct)</small></span><button class="secondary" onclick="deleteQuiz('${q.id}')">Delete</button></div>`).join('')||'<p class="subtitle">No quiz questions saved.</p>'}
-function deleteQuiz(id){quizzes=quizzes.filter(q=>q.id!==id);store('noteflow_41_quizzes',quizzes);render()}
-function renderJournal(){return shell('Daily Journal','Capture a thought from today.')+`<div class="panel"><div class="field"><label>Today's entry</label><textarea id="journalText" placeholder="What happened today? What did you learn?"></textarea></div><button class="primary" onclick="saveJournal()">Save Journal Entry</button><div class="section-head"><h2>Past Entries</h2></div>${journals.map(j=>`<div class="task-row"><span><b>${j.date}</b><br>${esc(j.text)}</span><button class="secondary" onclick="deleteJournal('${j.id}')">Delete</button></div>`).join('')||'<p class="subtitle">Your journal entries will appear here.</p>'}</div>`}
-function saveJournal(){let text=$('journalText').value.trim();if(!text)return toast('Write an entry first.');journals.unshift({id:uid(),date:new Date().toLocaleDateString(),text});store('noteflow_41_journals',journals);render()}
-function deleteJournal(id){journals=journals.filter(j=>j.id!==id);store('noteflow_41_journals',journals);render()}
-function renderGoals(){return shell('Goal Tracker','Break your ambitions into achievable goals.')+`<div class="panel"><div class="field"><label>New goal</label><input id="goalInput" placeholder="What do you want to achieve?"></div><button class="primary" onclick="addGoal()">＋ Add Goal</button>${goals.map(g=>`<div class="task-row"><input type="checkbox" ${g.done?'checked':''} onchange="toggleGoal('${g.id}')"><span>${esc(g.text)}</span><button class="secondary" onclick="deleteGoal('${g.id}')">Delete</button></div>`).join('')||'<p class="subtitle">No goals yet. Start with one small goal.</p>'}</div>`}
-function addGoal(){let text=$('goalInput').value.trim();if(!text)return;goals.push({id:uid(),text,done:false});store('noteflow_41_goals',goals);render()}
-function toggleGoal(id){let g=goals.find(x=>x.id===id);if(g)g.done=!g.done;store('noteflow_41_goals',goals);render()}
-function deleteGoal(id){goals=goals.filter(g=>g.id!==id);store('noteflow_41_goals',goals);render()}
-function renderReading(){return shell('Reading Tracker','Keep track of books and what you are reading.')+`<div class="panel"><div class="row-fields"><div class="field"><label>Book title</label><input id="bookTitle" placeholder="Book name"></div><div class="field"><label>Author</label><input id="bookAuthor" placeholder="Author"></div></div><button class="primary" onclick="addBook()">＋ Add Book</button>${books.map(b=>`<div class="task-row"><span><b>${esc(b.title)}</b><br><small>${esc(b.author)}</small></span><button class="secondary" onclick="deleteBook('${b.id}')">Remove</button></div>`).join('')||'<p class="subtitle">Your reading list is empty.</p>'}</div>`}
-function addBook(){let title=$('bookTitle').value.trim(),author=$('bookAuthor').value.trim();if(!title)return toast('Enter a book title.');books.push({id:uid(),title,author});store('noteflow_41_books',books);render()}
-function deleteBook(id){books=books.filter(b=>b.id!==id);store('noteflow_41_books',books);render()}
-function renderMarkdown(){return shell('Markdown Editor','Write text using simple Markdown syntax.')+`<div class="panel"><div class="field"><label>Markdown source</label><textarea id="mdInput" placeholder="# My heading&#10;**Bold text**&#10;- A list item" oninput="previewMarkdown()"></textarea></div><div class="section-head"><h2>Preview</h2></div><div class="result" id="mdPreview"></div></div>`}
-function previewMarkdown(){let t=$('mdInput').value;$('mdPreview').innerHTML=esc(t).replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/\*(.*?)\*/g,'<i>$1</i>').replace(/^- (.*)$/gm,'• $1').replace(/\n/g,'<br>')}
-function renderVault(){return shell('File Vault','Keep selected files in this browser on this device.')+`<div class="panel"><div class="field"><label>Select files</label><input type="file" id="vaultFiles" multiple></div><button class="primary" onclick="uploadVault()">Add Files</button><div id="vaultList" class="result"></div><p class="subtitle">Files are stored in this browser's local database. Clearing browser data may remove them. This is not cloud storage.</p></div>`}
-let vaultDB=null;
-function openVaultDB(){return new Promise((resolve,reject)=>{let req=indexedDB.open('NoteFlowVault',1);req.onupgradeneeded=()=>req.result.createObjectStore('files',{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-async function uploadVault(){try{let files=[...$('vaultFiles').files];if(!files.length)return toast('Choose files first.');let db=await openVaultDB();for(let f of files){let data=await f.arrayBuffer();await new Promise((res,rej)=>{let tx=db.transaction('files','readwrite');tx.objectStore('files').put({id:uid(),name:f.name,type:f.type,size:f.size,data});tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}db.close();toast('Files added to your vault.');renderVaultList()}catch(e){toast('Could not save files in this browser.')}}
-async function renderVaultList(){let el=$('vaultList');if(!el)return;try{let db=await openVaultDB(),files=await new Promise((res,rej)=>{let tx=db.transaction('files','readonly'),r=tx.objectStore('files').getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});db.close();el.innerHTML=files.map(f=>`<div class="task-row"><span>${esc(f.name)} <small>(${Math.round(f.size/1024)} KB)</small></span><button class="secondary" onclick="downloadVault('${f.id}')">Download</button><button class="secondary" onclick="deleteVault('${f.id}')">Delete</button></div>`).join('')||'No files stored yet.'}catch{el.textContent='File storage is unavailable.'}}
-async function downloadVault(id){let db=await openVaultDB(),f=await new Promise(res=>{let r=db.transaction('files').objectStore('files').get(id);r.onsuccess=()=>res(r.result)});db.close();if(!f)return;let url=URL.createObjectURL(new Blob([f.data],{type:f.type})),a=document.createElement('a');a.href=url;a.download=f.name;a.click();URL.revokeObjectURL(url)}
-async function deleteVault(id){let db=await openVaultDB();await new Promise(res=>{let tx=db.transaction('files','readwrite');tx.objectStore('files').delete(id);tx.oncomplete=res});db.close();renderVaultList()}
-function renderTemplates(){return shell('Template Library','Start faster with a ready-made note template.')+`<div class="tool-grid">${[['Meeting Notes','## Meeting\\nDate:\\nAttendees:\\n\\n### Discussion\\n\\n### Action Items'],['Study Notes','## Topic\\n\\n### Key Ideas\\n\\n### Important Terms\\n\\n### Questions'],['Daily Plan','## Today's Plan\\n\\n### Top Priorities\\n1.\\n2.\\n3.\\n\\n### Notes'],['Project Plan','## Project\\n\\n### Goal\\n\\n### Milestones\\n\\n### Next Steps']].map(([name,body])=>`<div class="tool-card" onclick="useTemplate('${encodeURIComponent(name)}','${encodeURIComponent(body)}')"><div class="tool-icon">▤</div><h3>${name}</h3><p>Use this template for your next note.</p><span class="tool-tag">USE TEMPLATE →</span></div>`).join('')}</div>`}
-function useTemplate(name,body){openModal();$('noteTitle').value=decodeURIComponent(name);$('noteBody').value=decodeURIComponent(body)}
-function renderExport(){return shell('Export Center','Download a backup of your notes and workspace data.')+`<div class="panel"><h3>Workspace backup</h3><p class="subtitle">Export your notes and other saved data as a JSON file.</p><div class="actions"><button class="primary" onclick="exportData()">⇧ Export Everything</button><button class="secondary" onclick="exportNotesText()">Export Notes as TXT</button><label class="secondary" style="cursor:pointer">Import Backup <input type="file" accept=".json,application/json" style="display:none" onchange="importData(event)"></label></div></div>`}
-function downloadFile(name,content,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-function exportData(){let data={notes,trash,tasks,events,cards,quizzes,journals,goals,books,mind,sessions};downloadFile('noteflow-backup.json',JSON.stringify(data,null,2),'application/json');toast('Backup exported.')}
-function exportNotesText(){downloadFile('noteflow-notes.txt',notes.map(n=>'# '+n.title+'\n\n'+n.body).join('\n\n---\n\n'),'text/plain');toast('Notes exported.')}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);for(let k of ['notes','trash','tasks','events','cards','quizzes','journals','goals','books','mind','sessions'])if(k in d){if(k==='mind')mind=d[k];else if(Array.isArray(d[k]))eval(k+' = d[k]');store('noteflow_41_'+k,d[k])}saveAll();render();toast('Backup imported.')}catch{toast('That backup file is not valid.')}};r.readAsText(f)}
-render();
-</script>
-</body>
-</html>
