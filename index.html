@@ -3,298 +3,223 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NoteFlow 6.0 — Your Space</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoteFlow 7.0 — Aurora</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
-:root{--bg:#080d19;--panel:#101a2d;--card:#14213a;--line:#243450;--text:#edf3ff;--muted:#91a2bd;--blue:#5595ff;--purple:#9b7bff;--green:#45d6a0;--red:#ff6d83}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#090a10;--panel:#11131e;--card:#171a28;--line:#272b3b;--text:#f4f3ff;--muted:#9093a9;--accent:#a78bfa;--cyan:#67e8f9;--pink:#f0abfc}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 80% 0%,#29204a 0%,transparent 35%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer}
+button{cursor:pointer;border:0}
 .app{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#0b1425;border-right:1px solid var(--line);padding:25px 15px;position:fixed;inset:0 auto 0 0;overflow-y:auto}
-.brand{font-size:25px;font-weight:800;margin:5px 10px 35px}
-.brand span{color:var(--blue)}
-.section-label{font-size:10px;color:#71829e;letter-spacing:2px;font-weight:800;margin:25px 12px 10px}
-.nav{width:100%;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:10px;text-align:left;margin:3px 0;font-weight:600}
-.nav:hover,.nav.active{background:#1b2b48;color:white}
-.nav.active{box-shadow:inset 3px 0 var(--blue)}
-.main{margin-left:245px;width:calc(100% - 245px);padding:35px;max-width:1500px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
-.eyebrow{font-size:11px;color:var(--blue);letter-spacing:2px;font-weight:800}
-h1{font-size:32px;margin:7px 0}
-.subtitle{color:var(--muted);font-size:14px}
-.btn{border:1px solid var(--line);background:#1a2b48;color:white;padding:10px 15px;border-radius:9px;font-weight:700}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:#071327}
-.btn.danger{background:#3b1b2a;color:#ff9baa}
-.btn:hover{filter:brightness(1.15)}
+.sidebar{width:245px;background:#0c0e17;border-right:1px solid var(--line);padding:26px 17px;position:fixed;inset:0 auto 0 0;overflow-y:auto;z-index:5}
+.brand{font:700 25px 'Space Grotesk';letter-spacing:-1px;margin:0 0 35px 8px}
+.brand span{color:var(--accent)}
+.side-label{font-size:10px;letter-spacing:2px;color:#696d83;margin:23px 10px 10px}
+.nav{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:12px;color:var(--muted);margin:4px 0;font-size:14px;transition:.2s}
+.nav:hover,.nav.active{background:linear-gradient(100deg,#a78bfa25,#67e8f915);color:white}
+.nav.active{border:1px solid #a78bfa45}
+.nav .ico{width:20px;text-align:center}
+.sidebar-foot{margin-top:35px;padding:15px;background:linear-gradient(135deg,#282044,#171a2a);border:1px solid #393052;border-radius:15px;font-size:12px;color:#c5bddf}
+.main{margin-left:245px;width:calc(100% - 245px);padding:32px 4.5%;max-width:1600px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px;gap:15px}
+.eyebrow{font-size:11px;color:var(--accent);letter-spacing:2px;font-weight:700}
+h1{font:700 clamp(27px,4vw,38px) 'Space Grotesk';margin:8px 0}
+.sub{color:var(--muted);font-size:14px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.search{background:var(--panel);border:1px solid var(--line);padding:11px 14px;border-radius:12px;color:white;width:190px;outline:none}
+.btn{background:linear-gradient(120deg,#a78bfa,#818cf8);color:#11101b;padding:11px 17px;border-radius:11px;font-weight:700;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn.secondary{background:#202338;color:#ddd;border:1px solid var(--line)}
+.btn.danger{background:#49242f;color:#ffb7c5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:26px}
+.stat,.card{background:linear-gradient(145deg,#171a29,#11131d);border:1px solid var(--line);border-radius:18px;padding:20px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font:700 29px 'Space Grotesk';margin-top:10px}
+.stat .symbol{color:var(--accent);font-size:20px}
+.section-title{font:600 19px 'Space Grotesk';margin:28px 0 15px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:25px 0}
-.card,.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}
-.stat strong{font-size:28px;display:block;margin-top:8px}
-.stat small,.muted{color:var(--muted)}
-.stat small{font-size:12px}
-.card h3{margin:0 0 10px}
-.card p{color:var(--muted);font-size:13px;line-height:1.6}
-.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.card-actions button{font-size:12px;padding:7px 10px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-.field{background:#0b1527;color:white;border:1px solid var(--line);padding:12px;border-radius:9px;width:100%;outline:none}
-.field:focus{border-color:var(--blue)}
-textarea.field{min-height:130px;resize:vertical}
-.form{display:grid;gap:12px;max-width:650px}
-.empty{padding:45px 15px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:14px}
-.note-title{font-size:17px;font-weight:700;overflow-wrap:anywhere}
-.tag{font-size:10px;color:var(--blue);text-transform:uppercase;letter-spacing:1px}
-.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
-.modal.show{display:flex}
-.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;width:min(600px,100%);max-height:90vh;overflow:auto}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.timer{font-size:70px;font-weight:800;text-align:center;margin:30px}
-.flashcard{min-height:170px;display:grid;place-items:center;text-align:center;font-size:23px;font-weight:700;cursor:pointer}
-.progress{height:7px;background:#243450;border-radius:20px;overflow:hidden;margin-top:15px}
-.progress div{height:100%;background:var(--green);width:0}
-.mobile-menu{display:none}
-footer{color:#657895;font-size:11px;margin-top:50px}
-@media(max-width:900px){.sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px);padding:22px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line)}.app{display:block}.sidebar{padding:12px}.brand{margin:5px 8px 12px}.section-label{margin-top:13px}.nav{width:auto;display:inline-block;padding:9px}.main{margin:0;width:100%;padding:18px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.top h1{font-size:26px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}}
+.note{min-height:165px;position:relative;overflow:hidden}
+.note:before{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:#a78bfa12;right:-35px;top:-35px}
+.note h3{font:600 17px 'Space Grotesk';margin:0 0 10px}
+.note p{font-size:13px;line-height:1.6;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.note-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--muted);font-size:11px}
+.actions{display:flex;gap:7px}
+.mini{background:#262a3e;color:#ddd;border-radius:8px;padding:7px 9px}
+.mini:hover{background:#514477}
+.view{display:none}
+.view.active{display:block}
+.empty{text-align:center;padding:55px 15px;color:var(--muted);border:1px dashed #383b50;border-radius:18px}
+.field{width:100%;background:#0d0f19;border:1px solid var(--line);border-radius:11px;color:white;padding:12px;outline:none;margin:7px 0 14px}
+textarea.field{min-height:145px;resize:vertical}
+label{font-size:12px;color:#b7b6c9}
+.form-card{max-width:700px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);padding:15px;border-radius:13px;margin:10px 0}
+.item small{display:block;color:var(--muted);margin-top:5px}
+.done{text-decoration:line-through;opacity:.5}
+.timer{text-align:center;padding:40px 20px}
+.timer strong{display:block;font:700 75px 'Space Grotesk';margin:25px}
+.timer .btn{margin:5px}
+.flash{padding:35px;text-align:center;min-height:180px;display:grid;place-items:center;font:600 24px 'Space Grotesk';cursor:pointer}
+.progress{height:7px;background:#282b3b;border-radius:9px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan))}
+.footer{text-align:center;color:#5f6275;font-size:11px;padding:35px}
+@media(max-width:900px){.sidebar{width:75px;padding:20px 10px}.brand{font-size:0;margin:8px 0 30px}.brand:first-letter{font-size:25px}.nav{justify-content:center;padding:13px 5px}.nav .navtext,.side-label,.sidebar-foot{display:none}.main{margin-left:75px;width:calc(100% - 75px);padding:25px 4%}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.search{width:100%}.top-actions{width:100%}.top-actions .btn{flex:1}.main{padding:20px 13px}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
- <div class="brand">Note<span>Flow</span></div>
- <div class="section-label">WORKSPACE</div>
- <button class="nav active" data-page="overview">▦ Overview</button>
- <button class="nav" data-page="notes">▤ All Notes</button>
- <button class="nav" data-page="favorites">☆ Favorites</button>
- <button class="nav" data-page="trash">▱ Trash</button>
- <div class="section-label">PRODUCTIVITY</div>
- <button class="nav" data-page="tasks">✓ Tasks</button>
- <button class="nav" data-page="planner">▦ Planner</button>
- <button class="nav" data-page="focus">◷ Focus Timer</button>
- <button class="nav" data-page="goals">◎ Goals</button>
- <div class="section-label">STUDIO</div>
- <button class="nav" data-page="voice">🎙 Voice Studio</button>
- <button class="nav" data-page="flashcards">▣ Flashcards</button>
- <button class="nav" data-page="journal">✎ Journal</button>
- <button class="nav" data-page="export">⇩ Export Center</button>
+<div class="brand">Note<span>Flow</span> ✦</div>
+<div class="side-label">WORKSPACE</div>
+<div class="nav active" data-page="overview"><span class="ico">◈</span><span class="navtext">Overview</span></div>
+<div class="nav" data-page="notes"><span class="ico">▤</span><span class="navtext">All Notes</span></div>
+<div class="nav" data-page="favorites"><span class="ico">☆</span><span class="navtext">Favorites</span></div>
+<div class="nav" data-page="trash"><span class="ico">▱</span><span class="navtext">Trash</span></div>
+<div class="side-label">PRODUCTIVITY</div>
+<div class="nav" data-page="tasks"><span class="ico">✓</span><span class="navtext">Tasks</span></div>
+<div class="nav" data-page="planner"><span class="ico">▦</span><span class="navtext">Planner</span></div>
+<div class="nav" data-page="timer"><span class="ico">◷</span><span class="navtext">Focus Timer</span></div>
+<div class="nav" data-page="goals"><span class="ico">◎</span><span class="navtext">Goals</span></div>
+<div class="side-label">CREATIVE SPACE</div>
+<div class="nav" data-page="voice"><span class="ico">🎙</span><span class="navtext">Voice Studio</span></div>
+<div class="nav" data-page="flashcards"><span class="ico">▣</span><span class="navtext">Flashcards</span></div>
+<div class="nav" data-page="journal"><span class="ico">✎</span><span class="navtext">Journal</span></div>
+<div class="nav" data-page="export"><span class="ico">⇧</span><span class="navtext">Export Center</span></div>
+<div class="sidebar-foot">✦ YOUR DIGITAL SPACE<br><br>Capture ideas. Build your future.</div>
 </aside>
 
 <main class="main">
- <div class="top">
-  <div>
-   <div class="eyebrow">YOUR DIGITAL WORKSPACE</div>
-   <h1 id="pageTitle">Your Overview</h1>
-   <div class="subtitle" id="pageSubtitle">Your ideas. Your space. Your future.</div>
-  </div>
-  <button class="btn primary" id="quickAdd">＋ New Note</button>
- </div>
- <div id="content"></div>
- <footer>NOTEFLOW 6.0 · YOUR SPACE · YOUR IDEAS</footer>
+<header class="top">
+<div><div class="eyebrow">NOTEFLOW 7.0 · AURORA EDITION</div><h1 id="heading">Your Space.</h1><div class="sub" id="subtitle">A calmer place for your biggest ideas.</div></div>
+<div class="top-actions"><input class="search" id="search" placeholder="⌕ Search notes..."><button class="btn" id="newNote">＋ New Note</button></div>
+</header>
+
+<section class="view active" id="overview">
+<div class="stats">
+<div class="stat"><span class="symbol">▤</span><strong id="statNotes">0</strong><small>Total notes</small></div>
+<div class="stat"><span class="symbol">☆</span><strong id="statFav">0</strong><small>Favorites</small></div>
+<div class="stat"><span class="symbol">✓</span><strong id="statTasks">0</strong><small>Tasks left</small></div>
+<div class="stat"><span class="symbol">◎</span><strong id="statGoals">0</strong><small>Active goals</small></div>
+</div>
+<div class="section-title">Recently created</div>
+<div class="grid" id="recent"></div>
+<div class="section-title">Your productivity space</div>
+<div class="grid">
+<div class="card"><div class="eyebrow">01 / ORGANIZE</div><h3>Capture your ideas</h3><p class="sub">Keep thoughts, plans and inspiration together.</p></div>
+<div class="card"><div class="eyebrow">02 / FOCUS</div><h3>Make progress</h3><p class="sub">Break big goals into manageable tasks.</p></div>
+<div class="card"><div class="eyebrow">03 / CREATE</div><h3>Keep learning</h3><p class="sub">Build flashcards and record your thoughts.</p></div>
+</div>
+</section>
+
+<section class="view" id="notes"><div class="section-title">All Notes</div><div class="grid" id="notesList"></div></section>
+<section class="view" id="favorites"><div class="section-title">Your Favorites</div><div class="grid" id="favoritesList"></div></section>
+<section class="view" id="trash"><div class="section-title">Recently deleted</div><div class="grid" id="trashList"></div></section>
+
+<section class="view" id="editor">
+<div class="card form-card"><div class="eyebrow">YOUR DIGITAL NOTEBOOK</div><h2 id="editorTitle">Create a note</h2>
+<label>Title</label><input class="field" id="noteTitle" placeholder="Give your idea a name...">
+<label>Content</label><textarea class="field" id="noteBody" placeholder="Start writing something amazing..."></textarea>
+<button class="btn" id="saveNote">Save Note</button> <button class="btn secondary" id="cancelNote">Cancel</button>
+</div></section>
+
+<section class="view" id="tasks"><div class="section-title">Tasks & To-do list</div><div class="card"><input class="field" id="taskInput" placeholder="What needs to get done?"><button class="btn" id="addTask">＋ Add Task</button></div><div id="taskList"></div></section>
+<section class="view" id="planner"><div class="section-title">Your Planner</div><div class="card"><label>Plan title</label><input class="field" id="planInput" placeholder="e.g. Study mathematics"><label>Date</label><input class="field" type="date" id="planDate"><button class="btn" id="addPlan">Add to Planner</button></div><div id="planList"></div></section>
+<section class="view" id="timer"><div class="card timer"><div class="eyebrow">DEEP WORK SESSION</div><h2>Focus on what matters.</h2><strong id="clock">25:00</strong><button class="btn" id="startTimer">Start</button><button class="btn secondary" id="pauseTimer">Pause</button><button class="btn secondary" id="resetTimer">Reset</button><p class="sub">A little progress every day adds up.</p></div></section>
+<section class="view" id="goals"><div class="section-title">Goals & Milestones</div><div class="card"><input class="field" id="goalInput" placeholder="Your next big goal..."><button class="btn" id="addGoal">＋ Add Goal</button></div><div id="goalList"></div></section>
+<section class="view" id="voice"><div class="section-title">Voice Studio</div><div class="card"><div class="eyebrow">VOICE TO TEXT</div><h2>Speak your ideas.</h2><p class="sub">Use your browser's speech recognition, if supported.</p><button class="btn" id="record">🎙 Start Recording</button><button class="btn secondary" id="stopRecord">Stop</button><textarea class="field" id="voiceText" placeholder="Your spoken words will appear here..."></textarea><button class="btn" id="saveVoice">Save as Note</button><p class="sub" id="voiceStatus"></p></div></section>
+<section class="view" id="flashcards"><div class="section-title">Flashcards</div><div class="card"><input class="field" id="front" placeholder="Question / Front"><input class="field" id="back" placeholder="Answer / Back"><button class="btn" id="addFlash">Create Flashcard</button></div><div id="flashList"></div></section>
+<section class="view" id="journal"><div class="section-title">Personal Journal</div><div class="card"><div class="eyebrow">A MOMENT FOR YOURSELF</div><input class="field" id="journalTitle" placeholder="Today's reflection"><textarea class="field" id="journalBody" placeholder="Write about your day..."></textarea><button class="btn" id="saveJournal">Save Entry</button></div><div id="journalList"></div></section>
+<section class="view" id="export"><div class="section-title">Export Center</div><div class="card"><h2>Your data, your control.</h2><p class="sub">Download a backup of your NoteFlow workspace or restore one later.</p><button class="btn" id="exportData">⇩ Download Backup</button><label style="display:block;margin-top:20px">Import a previous backup</label><input class="field" type="file" id="importData" accept=".json,application/json"><p class="sub">Importing replaces the current workspace. Export a backup first.</p></div></section>
+<footer class="footer">NOTEFLOW 7.0 · BUILT FOR YOUR IDEAS ✦</footer>
 </main>
 </div>
 
-<div class="modal" id="modal">
- <div class="modal-box">
-  <div class="modal-head"><h3 id="modalTitle">New Note</h3><button class="btn" id="closeModal">✕</button></div>
-  <div id="modalBody"></div>
- </div>
-</div>
-
 <script>
-(() => {
-"use strict";
-
-const KEY="noteflow_60_data";
-const empty={notes:[],tasks:[],goals:[],flashcards:[],journal:[],planner:[],trash:[]};
-let data={...empty};
-try{
- const saved=JSON.parse(localStorage.getItem(KEY)||"null");
- if(saved&&typeof saved==="object"){
-  Object.keys(empty).forEach(k=>data[k]=Array.isArray(saved[k])?saved[k]:[]);
- }
-}catch(e){console.error("Could not load saved data",e);}
-
-let page="overview";
-let timerInterval=null;
-let seconds=25*60;
-let recognition=null;
-let currentFlash=0;
-let flashSide=false;
-
+const KEY="noteflow_70_aurora";
+const blank=()=>({notes:[],tasks:[],goals:[],planner:[],flashcards:[],journal:[]});
+let data=blank(),editing=null,remaining=1500,interval=null,recognition=null;
+try{const old=JSON.parse(localStorage.getItem(KEY)||"null");if(old&&typeof old==="object")for(const k of Object.keys(data))data[k]=Array.isArray(old[k])?old[k]:[]}catch(e){console.warn(e)}
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const date=()=>new Date().toLocaleDateString();
-const titles={overview:"Your Overview",notes:"All Notes",favorites:"Favorites",trash:"Trash",tasks:"Tasks",planner:"Planner",focus:"Focus Timer",goals:"Goals",voice:"Voice Studio",flashcards:"Flashcards",journal:"Journal",export:"Export Center"};
-const subtitles={overview:"Your ideas. Your space. Your future.",notes:"Capture everything worth remembering.",favorites:"Your most important ideas.",trash:"Deleted notes live here.",tasks:"Turn plans into progress.",planner:"Organise your schedule.",focus:"Make time for what matters.",goals:"Small steps. Big achievements.",voice:"Turn your voice into text.",flashcards:"Study smarter with your own cards.",journal:"A space for your thoughts.",export:"Your data belongs to you."};
-
-function setPage(p){
- if(!titles[p])return;
- page=p;
- document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
- $("pageTitle").textContent=titles[p];
- $("pageSubtitle").textContent=subtitles[p];
- $("quickAdd").style.display=["overview","notes","favorites"].includes(p)?"block":"none";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function show(page){
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+ const target=$(page);if(target)target.classList.add("active");
+ document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===page));
+ const titles={overview:["Your Space.","A calmer place for your biggest ideas."],notes:["All Notes","Everything you've captured."],favorites:["Favorites","The ideas worth keeping close."],trash:["Trash","Recover or permanently delete notes."],editor:["Your Notebook","Give your ideas room to grow."],tasks:["Your Tasks","Small steps. Big progress."],planner:["Planner","Make a plan and follow through."],timer:["Focus Mode","Give your attention a home."],goals:["Your Goals","Progress begins with a clear direction."],voice:["Voice Studio","Speak your thoughts into words."],flashcards:["Flashcards","Learn one card at a time."],journal:["Your Journal","A private space for reflection."],export:["Export Center","Your data, your control."]};
+ $("heading").textContent=(titles[page]||titles.overview)[0];$("subtitle").textContent=(titles[page]||titles.overview)[1];
+ $("newNote").style.display=["overview","notes","favorites"].includes(page)?"":"none";
  render();
 }
-function emptyBox(message){return `<div class="empty">${esc(message)}</div>`}
-function stat(label,value){return `<div class="stat"><small>${label}</small><strong>${value}</strong></div>`}
-function card(title,body,actions="",tag=""){return `<div class="card"><div class="tag">${tag}</div><h3>${esc(title)}</h3><p>${body}</p><div class="card-actions">${actions}</div></div>`}
-function action(label,act,id,cls=""){return `<button class="btn ${cls}" data-action="${act}" data-id="${id}">${label}</button>`}
-
-function noteCards(list){
- if(!list.length)return emptyBox("Nothing here yet. Create your first note!");
- return `<div class="grid">${list.map(n=>card(n.title||"Untitled",esc(n.body||"No content").slice(0,180),action("Edit","edit-note",n.id)+action(n.favorite?"★":"☆","favorite",n.id)+action("Delete","delete-note",n.id,"danger"),n.date||"NOTE")).join("")}</div>`;
-}
-function taskCards(){
- if(!data.tasks.length)return emptyBox("No tasks yet. Add something you want to complete.");
- return `<div class="grid">${data.tasks.map(t=>card(t.title,`${t.done?"<strong>Completed</strong>":"Not completed"} · ${esc(t.date||"No due date")}`,action(t.done?"Undo":"Complete","toggle-task",t.id)+action("Delete","delete-task",t.id,"danger"),"TASK")).join("")}</div>`;
-}
+document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>show(n.dataset.page)));
+function noteCard(n){return `<article class="card note"><h3>${esc(n.title||"Untitled")}</h3><p>${esc(n.body)}</p><div class="note-foot"><span>${new Date(n.date).toLocaleDateString()}</span><span class="actions">${n.trash?`<button class="mini" data-action="restore" data-id="${n.id}">↶</button><button class="mini" data-action="delete" data-id="${n.id}">×</button>`:`<button class="mini" data-action="fav" data-id="${n.id}">${n.fav?"★":"☆"}</button><button class="mini" data-action="edit" data-id="${n.id}">✎</button><button class="mini" data-action="trash" data-id="${n.id}">▱</button>`}</span></div></article>`}
+function cards(id,arr){$(id).innerHTML=arr.length?arr.map(noteCard).join(""):`<div class="empty">✦<br><br>Nothing here yet. Create something new!</div>`}
+function listItems(id,arr,type){$(id).innerHTML=arr.length?arr.map(x=>`<div class="item"><div><strong class="${x.done?"done":""}">${esc(x.title)}</strong><small>${esc(x.date||"")}</small></div><div class="actions"><button class="mini" data-action="${type}done" data-id="${x.id}">${x.done?"↶":"✓"}</button><button class="mini" data-action="${type}del" data-id="${x.id}">×</button></div></div>`).join(""):`<div class="empty">Nothing here yet.</div>`}
 function render(){
- const c=$("content");
- if(page==="overview"){
-  c.innerHTML=`<div class="stats">${stat("TOTAL NOTES",data.notes.length)}${stat("FAVORITES",data.notes.filter(n=>n.favorite).length)}${stat("TASKS",data.tasks.length)}${stat("GOALS",data.goals.length)}</div>
-  <div class="toolbar"><button class="btn primary" data-action="new-note">＋ Create Note</button><button class="btn" data-action="new-task">＋ Add Task</button><button class="btn" data-action="new-goal">＋ Add Goal</button></div>
-  <h2>Recent Notes</h2>${noteCards([...data.notes].reverse().slice(0,3))}
-  <h2 style="margin-top:30px">Your Productivity Tools</h2>
-  <div class="grid">
-  ${card("Focus Timer","Stay focused with a simple study timer.",action("Open","go-page","focus"),"PRODUCTIVITY")}
-  ${card("Flashcards","Create cards to help you revise.",action("Open","go-page","flashcards"),"STUDY")}
-  ${card("Voice Studio","Speak and turn your words into text.",action("Open","go-page","voice"),"STUDIO")}
-  </div>`;
- }else if(page==="notes")c.innerHTML=`<div class="toolbar"><button class="btn primary" data-action="new-note">＋ New Note</button><input class="field" id="searchNotes" placeholder="Search notes..." style="max-width:300px"></div><div id="noteResults">${noteCards([...data.notes].reverse())}</div>`;
- else if(page==="favorites")c.innerHTML=noteCards(data.notes.filter(n=>n.favorite));
- else if(page==="trash")c.innerHTML=data.trash.length?`<div class="grid">${data.trash.map(n=>card(n.title,esc(n.body).slice(0,150),action("Restore","restore-note",n.id)+action("Delete Forever","purge-note",n.id,"danger"),"TRASH")).join("")}</div>`:emptyBox("Your trash is empty.");
- else if(page==="tasks")c.innerHTML=`<div class="toolbar"><button class="btn primary" data-action="new-task">＋ Add Task</button></div>${taskCards()}`;
- else if(page==="planner")c.innerHTML=`<div class="toolbar"><button class="btn primary" data-action="new-plan">＋ Add Plan</button></div>${data.planner.length?`<div class="grid">${data.planner.map(p=>card(p.title,`${esc(p.date)} · ${esc(p.time||"")}`,action("Delete","delete-plan",p.id,"danger"),"PLANNER")).join("")}</div>`:emptyBox("Your planner is empty.")}`;
- else if(page==="focus")c.innerHTML=`<div class="card" style="max-width:600px;margin:auto;text-align:center"><div class="eyebrow">FOCUS SESSION</div><div class="timer" id="timerDisplay">${formatTime(seconds)}</div><p>Choose a session length and start focusing.</p><div class="toolbar" style="justify-content:center"><button class="btn" data-action="timer-25">25 min</button><button class="btn" data-action="timer-15">15 min</button><button class="btn" data-action="timer-5">5 min</button></div><div class="toolbar" style="justify-content:center"><button class="btn primary" data-action="timer-start">Start</button><button class="btn" data-action="timer-pause">Pause</button><button class="btn danger" data-action="timer-reset">Reset</button></div></div>`;
- else if(page==="goals")c.innerHTML=`<div class="toolbar"><button class="btn primary" data-action="new-goal">＋ Add Goal</button></div>${data.goals.length?`<div class="grid">${data.goals.map(g=>card(g.title,`<div class="progress"><div style="width:${g.done?100:0}%"></div></div>${g.done?"Completed":"In progress"}`,action(g.done?"Undo":"Complete","toggle-goal",g.id)+action("Delete","delete-goal",g.id,"danger"),"GOAL")).join("")}</div>`:emptyBox("Add your first goal.")}`;
- else if(page==="voice")c.innerHTML=`<div class="card" style="max-width:700px"><h3>🎙 Voice Recorder</h3><p>Use your microphone to turn speech into text. Microphone support depends on your browser and connection.</p><div class="toolbar"><button class="btn primary" data-action="voice-start">Start Listening</button><button class="btn danger" data-action="voice-stop">Stop</button></div><textarea class="field" id="voiceText" placeholder="Your transcript will appear here..."></textarea><div class="toolbar"><button class="btn" data-action="voice-save">Save as Note</button></div><p id="voiceStatus" class="muted">Ready when you are.</p></div>`;
- else if(page==="flashcards")c.innerHTML=`<div class="toolbar"><button class="btn primary" data-action="new-flash">＋ New Flashcard</button></div>${data.flashcards.length?`<div class="card" style="max-width:650px;margin:auto"><div class="eyebrow">FLASHCARD ${currentFlash+1} / ${data.flashcards.length}</div><div class="flashcard" id="flashDisplay" data-action="flip-flash">${esc(flashSide?data.flashcards[currentFlash].back:data.flashcards[currentFlash].front)}</div><p style="text-align:center">Click the card to reveal the other side.</p><div class="toolbar" style="justify-content:center"><button class="btn" data-action="flash-prev">Previous</button><button class="btn" data-action="flip-flash">Flip</button><button class="btn" data-action="flash-next">Next</button><button class="btn danger" data-action="delete-flash" data-id="${data.flashcards[currentFlash].id}">Delete</button></div></div>`:emptyBox("Create your first flashcard.")}`;
- else if(page==="journal")c.innerHTML=`<div class="toolbar"><button class="btn primary" data-action="new-journal">＋ New Entry</button></div>${data.journal.length?`<div class="grid">${[...data.journal].reverse().map(j=>card(j.title,esc(j.body).slice(0,180),action("Delete","delete-journal",j.id,"danger"),j.date)).join("")}</div>`:emptyBox("Your journal is waiting for its first entry.")}`;
- else if(page==="export")c.innerHTML=`<div class="card" style="max-width:650px"><h3>Export your NoteFlow data</h3><p>Download a backup of your notes, tasks, goals, flashcards, planner and journal entries.</p><button class="btn primary" data-action="export-data">Download Backup</button><hr style="border-color:var(--line);margin:25px 0"><h3>Import a backup</h3><p>Select a NoteFlow JSON backup file to restore your data.</p><input class="field" type="file" id="importFile" accept=".json,application/json"><div class="toolbar"><button class="btn" data-action="import-data">Import Backup</button></div></div>`;
+ $("statNotes").textContent=data.notes.filter(n=>!n.trash).length;
+ $("statFav").textContent=data.notes.filter(n=>n.fav&&!n.trash).length;
+ $("statTasks").textContent=data.tasks.filter(t=>!t.done).length;
+ $("statGoals").textContent=data.goals.filter(g=>!g.done).length;
+ const q=$("search").value.toLowerCase();
+ const visible=data.notes.filter(n=>!n.trash&&(`${n.title} ${n.body}`).toLowerCase().includes(q));
+ cards("recent",visible.slice().reverse().slice(0,3));
+ cards("notesList",visible.slice().reverse());
+ cards("favoritesList",visible.filter(n=>n.fav).reverse());
+ cards("trashList",data.notes.filter(n=>n.trash).reverse());
+ listItems("taskList",data.tasks,"task");
+ listItems("goalList",data.goals,"goal");
+ listItems("planList",data.planner,"plan");
+ $("flashList").innerHTML=data.flashcards.map(f=>`<div class="card flash" data-action="flip" data-id="${f.id}">${esc(f.showBack?f.back:f.front)}<small style="font-size:11px;color:#aaa">Click to flip</small><button class="mini" data-action="flashdel" data-id="${f.id}">Delete</button></div>`).join("")||'<div class="empty">No flashcards yet.</div>';
+ $("journalList").innerHTML=data.journal.slice().reverse().map(j=>`<div class="card" style="margin-top:12px"><h3>${esc(j.title)}</h3><p class="sub">${esc(j.body)}</p><small class="sub">${esc(j.date)}</small><button class="mini" data-action="journaldel" data-id="${j.id}">Delete</button></div>`).join("");
 }
-function formatTime(s){return `${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`}
-function showModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modal").classList.add("show")}
-function closeModal(){$("modal").classList.remove("show")}
-function input(label,id,placeholder="",type="text"){return `<label>${label}<input class="field" id="${id}" type="${type}" placeholder="${placeholder}"></label>`}
-function area(label,id,placeholder=""){return `<label>${label}<textarea class="field" id="${id}" placeholder="${placeholder}"></textarea></label>`}
-function formButton(label){return `<button class="btn primary" type="submit">${label}</button>`}
-
-function newNote(n=null){
- showModal(n?"Edit Note":"New Note",`<form class="form" id="noteForm">${input("Title","noteTitle","Give your note a title")}${area("Content","noteBody","Write your thoughts...")}${formButton(n?"Save Changes":"Save Note")}</form>`);
- if(n){$("noteTitle").value=n.title;$("noteBody").value=n.body;}
- $("noteForm").onsubmit=e=>{e.preventDefault();const title=$("noteTitle").value.trim();if(!title)return alert("Please enter a title.");if(n){n.title=title;n.body=$("noteBody").value;}else data.notes.push({id:uid(),title,body:$("noteBody").value,favorite:false,date});save();closeModal();render();};
-}
-function newTask(){
- showModal("Add Task",`<form class="form" id="taskForm">${input("Task name","taskTitle","What needs to be done?")}${input("Due date","taskDate","","date")}${formButton("Save Task")}</form>`);
- $("taskForm").onsubmit=e=>{e.preventDefault();let title=$("taskTitle").value.trim();if(!title)return;data.tasks.push({id:uid(),title,date:$("taskDate").value,done:false});save();closeModal();render();};
-}
-function newGoal(){
- showModal("Add Goal",`<form class="form" id="goalForm">${input("Goal","goalTitle","What do you want to achieve?")}${formButton("Save Goal")}</form>`);
- $("goalForm").onsubmit=e=>{e.preventDefault();let title=$("goalTitle").value.trim();if(!title)return;data.goals.push({id:uid(),title,done:false});save();closeModal();render();};
-}
-function newPlan(){
- showModal("Add Planner Event",`<form class="form" id="planForm">${input("Event","planTitle","What is planned?")}${input("Date","planDate","","date")}${input("Time","planTime","","time")}${formButton("Save Plan")}</form>`);
- $("planForm").onsubmit=e=>{e.preventDefault();let title=$("planTitle").value.trim();if(!title)return;data.planner.push({id:uid(),title,date:$("planDate").value,time:$("planTime").value});save();closeModal();render();};
-}
-function newFlash(){
- showModal("Create Flashcard",`<form class="form" id="flashForm">${area("Front / Question","flashFront","Enter a question or term")}${area("Back / Answer","flashBack","Enter the answer")}${formButton("Save Flashcard")}</form>`);
- $("flashForm").onsubmit=e=>{e.preventDefault();let front=$("flashFront").value.trim(),back=$("flashBack").value.trim();if(!front||!back)return alert("Fill in both sides.");data.flashcards.push({id:uid(),front,back});save();closeModal();render();};
-}
-function newJournal(){
- showModal("New Journal Entry",`<form class="form" id="journalForm">${input("Title","journalTitle","Give today a title")}${area("Your entry","journalBody","Write about your day...")}${formButton("Save Entry")}</form>`);
- $("journalForm").onsubmit=e=>{e.preventDefault();let title=$("journalTitle").value.trim();if(!title)return;data.journal.push({id:uid(),title,body:$("journalBody").value,date:date()});save();closeModal();render();};
-}
-
-function doAction(act,id){
- const find=(arr)=>arr.find(x=>x.id===id);
- switch(act){
- case "new-note":newNote();break;
- case "edit-note":newNote(find(data.notes));break;
- case "favorite":{let n=find(data.notes);if(n)n.favorite=!n.favorite;save();render();break;}
- case "delete-note":{let n=find(data.notes);if(n){data.notes=data.notes.filter(x=>x.id!==id);data.trash.push(n);}save();render();break;}
- case "restore-note":{let n=find(data.trash);if(n){data.trash=data.trash.filter(x=>x.id!==id);data.notes.push(n);}save();render();break;}
- case "purge-note":if(confirm("Permanently delete this note?")){data.trash=data.trash.filter(x=>x.id!==id);save();render();}break;
- case "new-task":newTask();break;
- case "toggle-task":{let t=find(data.tasks);if(t)t.done=!t.done;save();render();break;}
- case "delete-task":data.tasks=data.tasks.filter(x=>x.id!==id);save();render();break;
- case "new-goal":newGoal();break;
- case "toggle-goal":{let g=find(data.goals);if(g)g.done=!g.done;save();render();break;}
- case "delete-goal":data.goals=data.goals.filter(x=>x.id!==id);save();render();break;
- case "new-plan":newPlan();break;
- case "delete-plan":data.planner=data.planner.filter(x=>x.id!==id);save();render();break;
- case "new-flash":newFlash();break;
- case "flip-flash":flashSide=!flashSide;render();break;
- case "flash-prev":currentFlash=(currentFlash-1+data.flashcards.length)%data.flashcards.length;flashSide=false;render();break;
- case "flash-next":currentFlash=(currentFlash+1)%data.flashcards.length;flashSide=false;render();break;
- case "delete-flash":data.flashcards=data.flashcards.filter(x=>x.id!==id);currentFlash=0;save();render();break;
- case "new-journal":newJournal();break;
- case "go-page":setPage(id);break;
- case "timer-25":setTimer(25);break;
- case "timer-15":setTimer(15);break;
- case "timer-5":setTimer(5);break;
- case "timer-start":startTimer();break;
- case "timer-pause":pauseTimer();break;
- case "timer-reset":pauseTimer();seconds=25*60;render();break;
- case "voice-start":startVoice();break;
- case "voice-stop":stopVoice();break;
- case "voice-save":{let text=$("voiceText").value.trim();if(!text)return alert("There is no transcript to save.");data.notes.push({id:uid(),title:"Voice Note — "+date(),body:text,favorite:false,date:date()});save();alert("Voice note saved!");break;}
- case "export-data":exportData();break;
- case "import-data":importData();break;
- }
-}
-
-function setTimer(minutes){pauseTimer();seconds=minutes*60;render()}
-function startTimer(){
- if(timerInterval)return;
- timerInterval=setInterval(()=>{seconds--;let d=$("timerDisplay");if(d)d.textContent=formatTime(seconds);if(seconds<=0){pauseTimer();alert("Focus session complete! Great work.");}},1000);
-}
-function pauseTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}}
-function startVoice(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){$("voiceStatus").textContent="Speech recognition is not supported in this browser. Try Chrome.";return;}
- if(recognition){recognition.stop();recognition=null;}
- recognition=new SR();recognition.continuous=true;recognition.interimResults=true;recognition.lang="en-US";
- recognition.onresult=e=>{let text="";for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+" ";$("voiceText").value=text;};
- recognition.onerror=e=>$("voiceStatus").textContent="Microphone error: "+e.error;
- recognition.onend=()=>{if($("voiceStatus"))$("voiceStatus").textContent="Recording stopped.";};
- recognition.start();$("voiceStatus").textContent="Listening... speak now.";
-}
-function stopVoice(){if(recognition){recognition.stop();recognition=null;}if($("voiceStatus"))$("voiceStatus").textContent="Stopped."}
-function exportData(){
- const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="noteflow-backup.json";a.click();URL.revokeObjectURL(url);
-}
-function importData(){
- const file=$("importFile").files[0];if(!file)return alert("Choose a backup file first.");
- const reader=new FileReader();
- reader.onload=()=>{try{const obj=JSON.parse(reader.result);Object.keys(empty).forEach(k=>data[k]=Array.isArray(obj[k])?obj[k]:[]);save();render();alert("Backup imported successfully.");}catch(e){alert("That file is not a valid NoteFlow backup.");}};
- reader.readAsText(file);
-}
-
+function openEditor(n=null){editing=n?.id||null;$("editorTitle").textContent=n?"Edit note":"Create a note";$("noteTitle").value=n?.title||"";$("noteBody").value=n?.body||"";show("editor")}
+$("newNote").onclick=()=>openEditor();
+$("cancelNote").onclick=()=>show("notes");
+$("saveNote").onclick=()=>{
+ const title=$("noteTitle").value.trim(),body=$("noteBody").value.trim();
+ if(!title&&!body){alert("Write something first.");return}
+ if(editing){const n=data.notes.find(x=>x.id===editing);if(n){n.title=title;n.body=body}}
+ else data.notes.push({id:uid(),title,body,date:new Date().toISOString(),fav:false,trash:false});
+ save();show("notes");
+};
+$("search").addEventListener("input",render);
 document.addEventListener("click",e=>{
- const nav=e.target.closest("[data-page]");
- if(nav){setPage(nav.dataset.page);return;}
- const button=e.target.closest("[data-action]");
- if(button){doAction(button.dataset.action,button.dataset.id);return;}
+ const b=e.target.closest("[data-action]");if(!b)return;
+ const {action,id}=b.dataset;
+ let n=data.notes.find(x=>x.id===id);
+ if(action==="fav"&&n)n.fav=!n.fav;
+ if(action==="trash"&&n)n.trash=true;
+ if(action==="edit"&&n){openEditor(n);return}
+ if(action==="restore"&&n)n.trash=false;
+ if(action==="delete"&&n)data.notes=data.notes.filter(x=>x.id!==id);
+ if(action==="taskdone"||action==="taskdel"){const x=data.tasks.find(x=>x.id===id);if(action==="taskdone"&&x)x.done=!x.done;if(action==="taskdel")data.tasks=data.tasks.filter(x=>x.id!==id)}
+ if(action==="goaldone"||action==="goaldel"){const x=data.goals.find(x=>x.id===id);if(action==="goaldone"&&x)x.done=!x.done;if(action==="goaldel")data.goals=data.goals.filter(x=>x.id!==id)}
+ if(action==="plandone"||action==="plandel"){const x=data.planner.find(x=>x.id===id);if(action==="plandone"&&x)x.done=!x.done;if(action==="plandel")data.planner=data.planner.filter(x=>x.id!==id)}
+ if(action==="flip"){const f=data.flashcards.find(x=>x.id===id);if(f)f.showBack=!f.showBack}
+ if(action==="flashdel")data.flashcards=data.flashcards.filter(x=>x.id!==id);
+ if(action==="journaldel")data.journal=data.journal.filter(x=>x.id!==id);
+ save();
 });
-$("quickAdd").addEventListener("click",()=>newNote());
-$("closeModal").addEventListener("click",closeModal);
-$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal();});
-document.addEventListener("input",e=>{
- if(e.target.id==="searchNotes"){
-  const q=e.target.value.toLowerCase();
-  const results=data.notes.filter(n=>(n.title+" "+n.body).toLowerCase().includes(q));
-  $("noteResults").innerHTML=noteCards(results);
- }
-});
-render();
-})();
+$("addTask").onclick=()=>{const v=$("taskInput").value.trim();if(!v)return;data.tasks.push({id:uid(),title:v,date:new Date().toLocaleDateString(),done:false});$("taskInput").value="";save()};
+$("addGoal").onclick=()=>{const v=$("goalInput").value.trim();if(!v)return;data.goals.push({id:uid(),title:v,done:false});$("goalInput").value="";save()};
+$("addPlan").onclick=()=>{const v=$("planInput").value.trim();if(!v)return;data.planner.push({id:uid(),title:v,date:$("planDate").value,done:false});$("planInput").value="";save()};
+$("addFlash").onclick=()=>{const a=$("front").value.trim(),b=$("back").value.trim();if(!a||!b)return alert("Enter both sides.");data.flashcards.push({id:uid(),front:a,back:b,showBack:false});$("front").value="";$("back").value="";save()};
+$("saveJournal").onclick=()=>{const title=$("journalTitle").value.trim(),body=$("journalBody").value.trim();if(!title&&!body)return;data.journal.push({id:uid(),title,body,date:new Date().toLocaleString()});$("journalTitle").value="";$("journalBody").value="";save()};
+$("exportData").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="noteflow-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("importData").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const incoming=JSON.parse(await file.text());if(!confirm("Replace your current NoteFlow data with this backup?"))return;for(const k of Object.keys(data))data[k]=Array.isArray(incoming[k])?incoming[k]:[];save();alert("Backup imported.")}catch(err){alert("Invalid backup file.")}e.target.value=""};
+function updateClock(){$("clock").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0")}
+$("startTimer").onclick=()=>{if(interval)return;interval=setInterval(()=>{remaining=Math.max(0,remaining-1);updateClock();if(!remaining){clearInterval(interval);interval=null;alert("Focus session complete! Take a short break.")}},1000)};
+$("pauseTimer").onclick=()=>{clearInterval(interval);interval=null};
+$("resetTimer").onclick=()=>{clearInterval(interval);interval=null;remaining=1500;updateClock()};
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+$("record").onclick=()=>{if(!Speech){$("voiceStatus").textContent="Speech recognition is not supported in this browser.";return}recognition=new Speech();recognition.continuous=true;recognition.interimResults=true;recognition.lang="en-US";recognition.onresult=e=>{let text="";for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+" ";$("voiceText").value=text};recognition.onerror=()=>{$("voiceStatus").textContent="Recording stopped or microphone permission was denied."};recognition.start();$("voiceStatus").textContent="Listening... Speak now."};
+$("stopRecord").onclick=()=>{if(recognition)recognition.stop();$("voiceStatus").textContent="Recording stopped."};
+$("saveVoice").onclick=()=>{const body=$("voiceText").value.trim();if(!body)return;data.notes.push({id:uid(),title:"Voice Note",body,date:new Date().toISOString(),fav:false,trash:false});$("voiceText").value="";save();show("notes")};
+updateClock();render();
 </script>
 </body>
 </html>
