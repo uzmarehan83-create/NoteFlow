@@ -4,69 +4,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NoteFlow 5.4 — Your Space</title>
+<title>NoteFlow 5.5 — Aurora Edition</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
-:root{
- --bg:#080b1c;--side:#0b1025;--panel:#111a35;--card:#151f40;
- --line:#29375f;--text:#f5f7ff;--muted:#9ba9ca;
- --purple:#a18aff;--blue:#5aaeff;--cyan:#55e1dc;
- --red:#ff718e;--green:#58ddb1;
-}
+:root{--bg:#080d20;--side:#0c1430;--panel:#111d3b;--card:#172448;--line:#2b3b67;--text:#f5f7ff;--muted:#a3b0d0;--purple:#a78bfa;--blue:#60a5fa;--cyan:#55e6df;--green:#5de0ae;--red:#ff7897}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+body{margin:0;background:radial-gradient(ellipse at top right,#17234a 0%,var(--bg) 55%);color:var(--text);font-family:'DM Sans',sans-serif}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0}
+button{cursor:pointer}
 .app{display:flex;min-height:100vh}
-.sidebar{width:245px;background:var(--side);border-right:1px solid var(--line);padding:25px 17px;position:fixed;inset:0 auto 0 0;overflow:auto}
-.logo{font-size:25px;font-weight:800;margin:0 0 35px}
-.logo span{color:var(--cyan)}
-.nav-label{font-size:10px;letter-spacing:2px;color:var(--muted);margin:25px 10px 10px}
-.nav{width:100%;text-align:left;padding:12px;border-radius:11px;color:var(--muted);background:transparent;margin:3px 0}
-.nav:hover,.nav.active{background:#19254a;color:white}
-.main{margin-left:245px;padding:35px;width:calc(100% - 245px);max-width:1600px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
-.top small{color:var(--muted)}
-h1{font-size:32px;margin:5px 0}
-h2{font-size:21px;margin:0 0 17px}
-h3{margin:0 0 10px}
+.sidebar{width:245px;position:fixed;inset:0 auto 0 0;background:rgba(10,17,40,.97);border-right:1px solid var(--line);padding:25px 17px;overflow:auto;z-index:5}
+.logo{font-size:25px;font-weight:800;margin-bottom:30px}.logo span{color:var(--cyan)}
+.nav-label{font-size:10px;letter-spacing:2px;color:var(--muted);margin:23px 10px 9px}
+.nav{display:block;width:100%;text-align:left;padding:11px 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);margin:3px 0}
+.nav:hover,.nav.active{background:linear-gradient(100deg,#273765,#19294c);color:white}
+.main{margin-left:245px;padding:34px;width:calc(100% - 245px);max-width:1700px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+h1{font-size:32px;margin:5px 0}h2{font-size:21px;margin:0 0 15px}h3{margin:0 0 10px}
 p{color:var(--muted);line-height:1.6}
-.btn{background:linear-gradient(120deg,var(--purple),var(--blue));color:#07101f;padding:11px 17px;border-radius:10px;font-weight:800}
-.btn.secondary{background:#202c50;color:white;border:1px solid var(--line)}
-.btn.danger{background:#492238;color:#ffb3c4}
+small,.muted{color:var(--muted)}
+.btn{background:linear-gradient(120deg,var(--purple),var(--blue));color:#081226;padding:11px 17px;border:0;border-radius:10px;font-weight:800}
+.btn.secondary{background:#202f55;color:white;border:1px solid var(--line)}
+.btn.danger{background:#49243b;color:#ffbdce}
 .btn.small{padding:7px 11px;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin-bottom:25px}
-.panel,.stat,.note,.toolcard{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px}
-.stat strong{display:block;font-size:29px;margin-top:9px}
-.stat span,.muted{color:var(--muted);font-size:13px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-input,textarea,select{background:#0a1229;border:1px solid var(--line);color:white;border-radius:10px;padding:12px;width:100%;outline:none}
+input,textarea,select{width:100%;background:#0a1430;border:1px solid var(--line);color:white;border-radius:10px;padding:12px;outline:none}
 input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
 textarea{min-height:120px;resize:vertical}
-.search{max-width:350px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:24px}
+.stat,.panel,.note{background:linear-gradient(145deg,#142143,#101a35);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:30px;margin-top:8px}
+.toolbar,.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.search{max-width:360px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.note{min-height:145px}
-.note h3{overflow-wrap:anywhere}
-.note p{white-space:pre-wrap;overflow-wrap:anywhere}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
-.tag{font-size:11px;color:var(--cyan)}
-.hidden{display:none!important}
-.empty{padding:35px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:15px}
-.option{display:flex;align-items:center;gap:12px;padding:13px;background:#0a1229;border:1px solid var(--line);border-radius:12px;margin:9px 0;cursor:pointer}
-.option.selected{border-color:var(--cyan);background:#12303a}
+.note{min-height:140px;overflow-wrap:anywhere}.note p{white-space:pre-wrap}
+.tag{font-size:11px;color:var(--cyan);letter-spacing:1px}
+.option{display:flex;align-items:center;gap:12px;padding:13px;background:#0b1530;border:1px solid var(--line);border-radius:11px;margin:9px 0}
 .option input{width:auto}
-.answer-list{margin-top:15px}
+.empty{padding:30px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:14px}
+.timer{font-size:58px;font-weight:800;text-align:center;margin:25px}
 hr{border:0;border-top:1px solid var(--line);margin:20px 0}
-.timer{font-size:55px;font-weight:800;text-align:center;margin:25px}
-footer{text-align:center;color:var(--muted);font-size:12px;margin:40px}
-@media(max-width:760px){
- .sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line)}
- .app{display:block}.main{margin:0;width:100%;padding:20px}
- .sidebar{padding:15px}.logo{margin:0 0 12px}
- .nav-label{margin:12px 5px 5px}
- .nav{width:auto;margin:3px;padding:9px}
- .top{align-items:flex-start;flex-direction:column}
-}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:40px 0 10px}
+.hidden{display:none!important}
+@media(max-width:760px){.app{display:block}.sidebar{position:relative;width:100%;height:auto;padding:15px;border-right:0;border-bottom:1px solid var(--line)}.logo{margin-bottom:12px}.nav-label{margin:12px 5px 5px}.nav{display:inline-block;width:auto;padding:9px}.main{margin:0;width:100%;padding:18px}.top{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -98,140 +77,273 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:40px}
   <button class="btn" id="quickAdd">＋ New Note</button>
  </div>
  <div id="content"></div>
- <footer>NOTEFLOW 5.4 · YOUR SPACE · YOUR IDEAS</footer>
+ <footer>NOTEFLOW 5.5 · AURORA EDITION · YOUR SPACE</footer>
 </main>
 </div>
 
 <script>
-const KEY="noteflow_54_aurora";
-let data={notes:[],tasks:[],goals:[],flashcards:[],quiz:[],journal:[],planner:[]};
-try{
- const saved=JSON.parse(localStorage.getItem(KEY)||"null");
- if(saved)data={...data,...saved};
-}catch(e){}
-let page="overview",editing=null,quizIndex=0,quizScore=0,quizActive=false;
-let timerSeconds=1500,timerInterval=null;
+"use strict";
 
-function save(){localStorage.setItem(KEY,JSON.stringify(data))}
-function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2)}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function go(p){
- page=p;document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
+const STORAGE_KEY="noteflow_55_aurora";
+const emptyData={notes:[],tasks:[],goals:[],flashcards:[],quiz:[],journal:[],planner:[]};
+let data={...emptyData};
+
+try{
+ const oldData=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");
+ if(oldData&&typeof oldData==="object")data={...emptyData,...oldData};
+}catch(error){console.warn("Could not load saved data:",error)}
+
+let page="overview";
+let editingNote=null;
+let timerSeconds=1500;
+let timerInterval=null;
+let recognition=null;
+let quizIndex=0;
+let quizScore=0;
+let quizActive=false;
+let generatedQuiz=null;
+
+function saveData(){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}
+ catch(error){alert("Could not save data. Your browser storage may be full.");}
+}
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,ch=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[ch]);
+}
+function setPage(p){
+ page=p;
+ quizActive=false;
+ document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
  render();
 }
-document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
-document.getElementById("quickAdd").onclick=()=>{go("notes");newNote()};
-function setTitle(t,s){document.getElementById("pageTitle").textContent=t;document.getElementById("pageSubtitle").textContent=s}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+document.getElementById("quickAdd").addEventListener("click",()=>{setPage("notes");newNote()});
+
 function render(){
- const c=document.getElementById("content");
- const titles={overview:["Your Workspace","Your ideas. Your space. Your future."],notes:["Your Notes","Capture every idea."],favorites:["Favorites","Your most important notes."],trash:["Trash","Deleted notes live here."],tasks:["Tasks","Keep track of what needs to get done."],planner:["Planner","Organise your schedule."],focus:["Focus Timer","Give your work your full attention."],goals:["Your Goals","Small steps. Big progress."],voice:["Voice Studio","Turn your voice into text."],flashcards:["Flashcards","Make learning easier."],quiz:["Quiz Maker","Create questions and test yourself."],journal:["Journal","A space for your thoughts."],export:["Export Center","Take your data with you."]};
- setTitle(...titles[page]);
- const views={overview,notes,favorites,trash,tasks,planner,focus,goals,voice,flashcards,quiz,journal,export};
- c.innerHTML=views[page]();
- if(page==="focus")updateTimer();
+ const titles={
+ overview:["Your Workspace","Your ideas. Your space. Your future."],
+ notes:["Your Notes","Capture every idea."],
+ favorites:["Favorites","Your most important notes."],
+ trash:["Trash","Deleted notes live here."],
+ tasks:["Tasks","Keep track of what needs to get done."],
+ planner:["Planner","Organise your schedule."],
+ focus:["Focus Timer","Give your work your full attention."],
+ goals:["Your Goals","Small steps. Big progress."],
+ voice:["Voice Studio","Turn your voice into text."],
+ flashcards:["Flashcards","Make learning easier."],
+ quiz:["Quiz Maker","Create questions and test yourself."],
+ journal:["Journal","A space for your thoughts."],
+ export:["Export Center","Take your data with you."]
+ };
+ document.getElementById("pageTitle").textContent=titles[page][0];
+ document.getElementById("pageSubtitle").textContent=titles[page][1];
+
+ // Each page is explicitly mapped to its renderer.
+ const pageViews={
+  overview:overviewPage,
+  notes:notesPage,
+  favorites:favoritesPage,
+  trash:trashPage,
+  tasks:tasksPage,
+  planner:plannerPage,
+  focus:focusPage,
+  goals:goalsPage,
+  voice:voicePage,
+  flashcards:flashcardsPage,
+  quiz:quizPage,
+  journal:journalPage,
+  export:exportPage
+ };
+ document.getElementById("content").innerHTML=pageViews[page]();
+ if(page==="focus")updateTimerDisplay();
 }
-function overview(){
+
+function overviewPage(){
  return `<div class="grid">
  <div class="stat"><span>TOTAL NOTES</span><strong>${data.notes.filter(n=>!n.deleted).length}</strong></div>
  <div class="stat"><span>FAVORITES</span><strong>${data.notes.filter(n=>n.favorite&&!n.deleted).length}</strong></div>
- <div class="stat"><span>TASKS</span><strong>${data.tasks.filter(t=>!t.done).length}</strong></div>
+ <div class="stat"><span>OPEN TASKS</span><strong>${data.tasks.filter(t=>!t.done).length}</strong></div>
  <div class="stat"><span>QUIZ QUESTIONS</span><strong>${data.quiz.length}</strong></div>
- </div><div class="panel"><h2>Welcome to NoteFlow ✦</h2><p>Your personal space for notes, studying, planning and productivity.</p><div class="toolbar"><button class="btn" onclick="go('notes');newNote()">＋ Create a note</button><button class="btn secondary" onclick="go('quiz')">✦ Make a quiz</button><button class="btn secondary" onclick="go('tasks')">☑ Add a task</button></div></div>
- <br><h2>Recently updated notes</h2>${noteCards(data.notes.filter(n=>!n.deleted).slice(-4).reverse())}`;
+ </div>
+ <div class="panel"><h2>Welcome to NoteFlow ✦</h2><p>Your personal space for notes, studying, planning and productivity.</p>
+ <div class="toolbar"><button class="btn" onclick="setPage('notes');newNote()">＋ Create a note</button><button class="btn secondary" onclick="setPage('quiz')">✦ Make a quiz</button><button class="btn secondary" onclick="setPage('tasks')">☑ Add a task</button></div></div>
+ <br><h2>Recently updated notes</h2>${noteCards(data.notes.filter(n=>!n.deleted).slice().reverse().slice(0,4))}`;
 }
+
 function noteCards(items){
- if(!items.length)return `<div class="empty">Nothing here yet.</div>`;
- return `<div class="cards">${items.map(n=>`<article class="note"><div class="tag">${n.favorite?"★ FAVORITE":"NOTE"}</div><h3>${esc(n.title)}</h3><p>${esc(n.body).slice(0,150)}</p><div class="actions"><button class="btn small" onclick="editNote('${n.id}')">Edit</button><button class="btn secondary small" onclick="toggleFav('${n.id}')">${n.favorite?"★":"☆"}</button><button class="btn danger small" onclick="deleteNote('${n.id}')">Delete</button></div></article>`).join("")}</div>`;
+ if(!items.length)return `<div class="empty">Nothing here yet. Create something new!</div>`;
+ return `<div class="cards">${items.map(n=>`
+ <article class="note">
+ <div class="tag">${n.favorite?"★ FAVORITE":"NOTE"}</div>
+ <h3>${safe(n.title)}</h3><p>${safe(n.body).slice(0,180)}</p>
+ <div class="actions">
+ <button class="btn small" onclick="editNote('${n.id}')">Edit</button>
+ <button class="btn secondary small" onclick="toggleFavorite('${n.id}')">${n.favorite?"★":"☆"}</button>
+ <button class="btn danger small" onclick="deleteNote('${n.id}')">Delete</button>
+ </div></article>`).join("")}</div>`;
 }
-function notes(){
- return `<div class="toolbar"><input class="search" id="noteSearch" placeholder="Search your notes..." oninput="filterNotes()"><button class="btn" onclick="newNote()">＋ New Note</button></div><div id="noteList">${noteCards(data.notes.filter(n=>!n.deleted).slice().reverse())}</div>`;
+function notesPage(){
+ return `<div class="toolbar"><input class="search" id="noteSearch" placeholder="Search your notes..." oninput="filterNotes()"><button class="btn" onclick="newNote()">＋ New Note</button></div>
+ <div id="noteList">${noteCards(data.notes.filter(n=>!n.deleted).slice().reverse())}</div>`;
 }
 function filterNotes(){
  const q=document.getElementById("noteSearch").value.toLowerCase();
- document.getElementById("noteList").innerHTML=noteCards(data.notes.filter(n=>!n.deleted&&(n.title+n.body).toLowerCase().includes(q)).reverse());
+ document.getElementById("noteList").innerHTML=noteCards(data.notes.filter(n=>!n.deleted&&(n.title+" "+n.body).toLowerCase().includes(q)).reverse());
 }
-function newNote(){editing=null;noteEditor()}
-function editNote(x){editing=x;noteEditor()}
+function newNote(){editingNote=null;noteEditor()}
+function editNote(noteId){editingNote=noteId;noteEditor()}
 function noteEditor(){
- const n=data.notes.find(x=>x.id===editing)||{title:"",body:""};
- document.getElementById("content").innerHTML=`<div class="panel"><h2>${editing?"Edit note":"Create a note"}</h2><input id="noteTitle" placeholder="Note title" value="${esc(n.title)}"><br><br><textarea id="noteBody" placeholder="Start writing...">${esc(n.body)}</textarea><div class="actions"><button class="btn" onclick="saveNote()">Save Note</button><button class="btn secondary" onclick="go('notes')">Cancel</button></div></div>`;
+ const note=data.notes.find(n=>n.id===editingNote)||{title:"",body:""};
+ document.getElementById("content").innerHTML=`<div class="panel">
+ <h2>${editingNote?"Edit note":"Create a note"}</h2>
+ <input id="noteTitle" placeholder="Note title" value="${safe(note.title)}"><br><br>
+ <textarea id="noteBody" placeholder="Start writing...">${safe(note.body)}</textarea>
+ <div class="actions"><button class="btn" onclick="saveNote()">Save Note</button><button class="btn secondary" onclick="setPage('notes')">Cancel</button></div>
+ </div>`;
 }
 function saveNote(){
- const title=document.getElementById("noteTitle").value.trim(),body=document.getElementById("noteBody").value.trim();
+ const title=document.getElementById("noteTitle").value.trim();
+ const body=document.getElementById("noteBody").value.trim();
  if(!title&&!body)return alert("Write something first.");
- if(editing){Object.assign(data.notes.find(n=>n.id===editing),{title:title||"Untitled",body,updated:Date.now()})}
- else data.notes.push({id:id(),title:title||"Untitled",body,favorite:false,deleted:false,updated:Date.now()});
- save();go("notes");
+ if(editingNote){
+  const n=data.notes.find(n=>n.id===editingNote);
+  if(n){n.title=title||"Untitled";n.body=body;n.updated=Date.now()}
+ }else{
+  data.notes.push({id:makeId(),title:title||"Untitled",body,favorite:false,deleted:false,updated:Date.now()});
+ }
+ saveData();setPage("notes");
 }
-function toggleFav(x){let n=data.notes.find(n=>n.id===x);n.favorite=!n.favorite;save();render()}
-function deleteNote(x){let n=data.notes.find(n=>n.id===x);n.deleted=true;save();render()}
-function favorites(){return noteCards(data.notes.filter(n=>n.favorite&&!n.deleted))}
-function trash(){return `<div class="toolbar"><button class="btn danger" onclick="emptyTrash()">Empty Trash</button></div>${noteCards(data.notes.filter(n=>n.deleted).map(n=>({...n,title:"🗑 "+n.title})).reverse())}<div class="actions">${data.notes.filter(n=>n.deleted).map(n=>`<button class="btn secondary small" onclick="restoreNote('${n.id}')">Restore ${esc(n.title)}</button>`).join("")}</div>`}
-function restoreNote(x){data.notes.find(n=>n.id===x).deleted=false;save();render()}
-function emptyTrash(){if(confirm("Permanently delete all trashed notes?")){data.notes=data.notes.filter(n=>!n.deleted);save();render()}}
+function toggleFavorite(noteId){
+ const n=data.notes.find(n=>n.id===noteId);if(!n)return;
+ n.favorite=!n.favorite;saveData();render();
+}
+function deleteNote(noteId){
+ const n=data.notes.find(n=>n.id===noteId);if(!n)return;
+ n.deleted=true;saveData();render();
+}
+function favoritesPage(){return noteCards(data.notes.filter(n=>n.favorite&&!n.deleted).reverse())}
+function trashPage(){
+ const items=data.notes.filter(n=>n.deleted);
+ return `<div class="toolbar"><button class="btn danger" onclick="emptyTrash()">Empty Trash</button></div>
+ ${noteCards(items.map(n=>({...n,title:"🗑 "+n.title})).reverse())}
+ ${items.map(n=>`<button class="btn secondary small" onclick="restoreNote('${n.id}')">Restore ${safe(n.title)}</button>`).join(" ")}`;
+}
+function restoreNote(noteId){const n=data.notes.find(n=>n.id===noteId);if(n)n.deleted=false;saveData();render()}
+function emptyTrash(){
+ if(!confirm("Permanently delete all trashed notes?"))return;
+ data.notes=data.notes.filter(n=>!n.deleted);saveData();render();
+}
 
-function tasks(){
- return `<div class="panel"><h2>Add a task</h2><div class="toolbar"><input id="taskInput" placeholder="What do you need to do?"><button class="btn" onclick="addTask()">Add Task</button></div></div><br><div class="panel"><h2>Your tasks</h2>${data.tasks.length?data.tasks.map(t=>`<div class="option"><input type="checkbox" ${t.done?"checked":""} onchange="taskDone('${t.id}')"><span style="${t.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(t.text)}</span><button class="btn danger small" onclick="removeTask('${t.id}')">Delete</button></div>`).join(""):"<p>No tasks yet.</p>"}</div>`;
+function tasksPage(){
+ return `<div class="panel"><h2>Add a task</h2><div class="toolbar"><input id="taskInput" placeholder="What do you need to do?"><button class="btn" onclick="addTask()">Add Task</button></div></div>
+ <br><div class="panel"><h2>Your tasks</h2>
+ ${data.tasks.length?data.tasks.map(t=>`<div class="option"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask('${t.id}')"><span style="${t.done?"text-decoration:line-through;color:var(--muted)":""}">${safe(t.text)}</span><button class="btn danger small" onclick="removeTask('${t.id}')">Delete</button></div>`).join(""):"<p>No tasks yet.</p>"}</div>`;
 }
-function addTask(){let x=document.getElementById("taskInput").value.trim();if(!x)return;data.tasks.push({id:id(),text:x,done:false});save();render()}
-function taskDone(x){let t=data.tasks.find(t=>t.id===x);t.done=!t.done;save();render()}
-function removeTask(x){data.tasks=data.tasks.filter(t=>t.id!==x);save();render()}
+function addTask(){
+ const input=document.getElementById("taskInput"),text=input.value.trim();
+ if(!text)return alert("Enter a task first.");
+ data.tasks.push({id:makeId(),text,done:false});saveData();render();
+}
+function toggleTask(taskId){const t=data.tasks.find(t=>t.id===taskId);if(t)t.done=!t.done;saveData();render()}
+function removeTask(taskId){data.tasks=data.tasks.filter(t=>t.id!==taskId);saveData();render()}
 
-function planner(){
- return `<div class="panel"><h2>Add to your planner</h2><input id="planText" placeholder="What are you planning?"><br><br><input id="planDate" type="date"><br><br><button class="btn" onclick="addPlan()">Add to Planner</button></div><br><div class="panel"><h2>Your schedule</h2>${data.planner.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(p=>`<div class="option"><strong>${esc(p.date)}</strong> — ${esc(p.text)}<button class="btn danger small" onclick="removePlan('${p.id}')">Delete</button></div>`).join("")||"<p>Your planner is empty.</p>"}</div>`;
+function plannerPage(){
+ return `<div class="panel"><h2>Add to your planner</h2>
+ <input id="planText" placeholder="What are you planning?"><br><br>
+ <input id="planDate" type="date"><br><br><button class="btn" onclick="addPlan()">Add to Planner</button></div>
+ <br><div class="panel"><h2>Your schedule</h2>
+ ${data.planner.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(p=>`<div class="option"><strong>${safe(p.date)}</strong> — ${safe(p.text)}<button class="btn danger small" onclick="removePlan('${p.id}')">Delete</button></div>`).join("")||"<p>Your planner is empty.</p>"}</div>`;
 }
-function addPlan(){let text=document.getElementById("planText").value.trim(),date=document.getElementById("planDate").value;if(!text||!date)return alert("Enter an activity and date.");data.planner.push({id:id(),text,date});save();render()}
-function removePlan(x){data.planner=data.planner.filter(p=>p.id!==x);save();render()}
+function addPlan(){
+ const text=document.getElementById("planText").value.trim(),date=document.getElementById("planDate").value;
+ if(!text||!date)return alert("Enter an activity and date.");
+ data.planner.push({id:makeId(),text,date});saveData();render();
+}
+function removePlan(planId){data.planner=data.planner.filter(p=>p.id!==planId);saveData();render()}
 
-function focus(){
- return `<div class="panel" style="text-align:center"><div class="tag">FOCUS SESSION</div><div class="timer" id="timerDisplay">25:00</div><div class="toolbar" style="justify-content:center"><button class="btn" onclick="startTimer()">Start</button><button class="btn secondary" onclick="pauseTimer()">Pause</button><button class="btn secondary" onclick="resetTimer()">Reset</button></div><p>Focus for 25 minutes, then take a short break.</p></div>`;
+function focusPage(){
+ return `<div class="panel" style="text-align:center"><div class="tag">FOCUS SESSION</div>
+ <div class="timer" id="timerDisplay">25:00</div>
+ <div class="toolbar" style="justify-content:center">
+ <button class="btn" onclick="startTimer()">Start</button>
+ <button class="btn secondary" onclick="pauseTimer()">Pause</button>
+ <button class="btn secondary" onclick="resetTimer()">Reset</button>
+ </div><p>Focus for 25 minutes, then take a short break.</p></div>`;
 }
-function updateTimer(){let el=document.getElementById("timerDisplay");if(el)el.textContent=String(Math.floor(timerSeconds/60)).padStart(2,"0")+":"+String(timerSeconds%60).padStart(2,"0")}
-function startTimer(){if(timerInterval)return;timerInterval=setInterval(()=>{if(timerSeconds>0){timerSeconds--;updateTimer()}else{pauseTimer();alert("Focus session complete! Great work.")}},1000)}
-function pauseTimer(){clearInterval(timerInterval);timerInterval=null}
-function resetTimer(){pauseTimer();timerSeconds=1500;updateTimer()}
+function updateTimerDisplay(){
+ const el=document.getElementById("timerDisplay");
+ if(el)el.textContent=String(Math.floor(timerSeconds/60)).padStart(2,"0")+":"+String(timerSeconds%60).padStart(2,"0");
+}
+function startTimer(){
+ if(timerInterval)return;
+ timerInterval=setInterval(()=>{
+  if(timerSeconds>0){timerSeconds--;updateTimerDisplay()}
+  else{pauseTimer();alert("Focus session complete! Great work.")}
+ },1000);
+}
+function pauseTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
+function resetTimer(){pauseTimer();timerSeconds=1500;updateTimerDisplay()}
 
-function goals(){
- return `<div class="panel"><h2>Create a goal</h2><input id="goalInput" placeholder="What do you want to achieve?"><br><br><button class="btn" onclick="addGoal()">Add Goal</button></div><br><div class="cards">${data.goals.map(g=>`<div class="note"><h3>${esc(g.text)}</h3><div class="tag">${g.done?"COMPLETED":"IN PROGRESS"}</div><div class="actions"><button class="btn small" onclick="goalDone('${g.id}')">${g.done?"Undo":"Complete"}</button><button class="btn danger small" onclick="removeGoal('${g.id}')">Delete</button></div></div>`).join("")||"<div class='empty'>No goals yet.</div>"}</div>`;
+function goalsPage(){
+ return `<div class="panel"><h2>Create a goal</h2><input id="goalInput" placeholder="What do you want to achieve?"><br><br><button class="btn" onclick="addGoal()">Add Goal</button></div><br>
+ <div class="cards">${data.goals.map(g=>`<div class="note"><h3>${safe(g.text)}</h3><div class="tag">${g.done?"COMPLETED":"IN PROGRESS"}</div><div class="actions"><button class="btn small" onclick="toggleGoal('${g.id}')">${g.done?"Undo":"Complete"}</button><button class="btn danger small" onclick="removeGoal('${g.id}')">Delete</button></div></div>`).join("")||"<div class='empty'>No goals yet.</div>"}</div>`;
 }
-function addGoal(){let x=document.getElementById("goalInput").value.trim();if(!x)return;data.goals.push({id:id(),text:x,done:false});save();render()}
-function goalDone(x){let g=data.goals.find(g=>g.id===x);g.done=!g.done;save();render()}
-function removeGoal(x){data.goals=data.goals.filter(g=>g.id!==x);save();render()}
+function addGoal(){const text=document.getElementById("goalInput").value.trim();if(!text)return;data.goals.push({id:makeId(),text,done:false});saveData();render()}
+function toggleGoal(goalId){const g=data.goals.find(g=>g.id===goalId);if(g)g.done=!g.done;saveData();render()}
+function removeGoal(goalId){data.goals=data.goals.filter(g=>g.id!==goalId);saveData();render()}
 
-function voice(){
- return `<div class="panel"><h2>Voice Studio</h2><p>Use your microphone to turn speech into text. Your browser may ask for microphone permission.</p><button class="btn" onclick="startVoice()">🎙 Start Speaking</button> <button class="btn secondary" onclick="stopVoice()">Stop</button><br><br><textarea id="voiceText" placeholder="Your transcript will appear here..."></textarea><div class="actions"><button class="btn" onclick="saveVoiceNote()">Save as Note</button></div><p id="voiceStatus"></p></div>`;
+function voicePage(){
+ return `<div class="panel"><h2>Voice Studio</h2><p>Turn your speech into text. Your browser may ask for microphone permission.</p>
+ <button class="btn" onclick="startVoice()">🎙 Start Speaking</button> <button class="btn secondary" onclick="stopVoice()">Stop</button><br><br>
+ <textarea id="voiceText" placeholder="Your transcript will appear here..."></textarea>
+ <div class="actions"><button class="btn" onclick="saveVoiceNote()">Save as Note</button></div><p id="voiceStatus"></p></div>`;
 }
-let recognition=null;
 function startVoice(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){alert("Speech recognition is not supported in this browser. Try Chrome.");return}
- recognition=new SR();recognition.continuous=true;recognition.interimResults=true;
- recognition.onresult=e=>{let text="";for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+" ";document.getElementById("voiceText").value=text};
- recognition.onerror=()=>document.getElementById("voiceStatus").textContent="Microphone error. Check browser permissions.";
- recognition.start();document.getElementById("voiceStatus").textContent="Listening...";
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition)return alert("Speech recognition is not supported in this browser. Try Chrome.");
+ recognition=new SpeechRecognition();recognition.continuous=true;recognition.interimResults=true;
+ recognition.onresult=e=>{
+  let text="";
+  for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript+" ";
+  const field=document.getElementById("voiceText");if(field)field.value=text;
+ };
+ recognition.onerror=()=>{const s=document.getElementById("voiceStatus");if(s)s.textContent="Microphone error. Check browser permissions."};
+ recognition.start();
+ const s=document.getElementById("voiceStatus");if(s)s.textContent="Listening...";
 }
-function stopVoice(){if(recognition)recognition.stop();document.getElementById("voiceStatus").textContent="Stopped."}
-function saveVoiceNote(){let body=document.getElementById("voiceText").value.trim();if(!body)return alert("There is no transcript yet.");data.notes.push({id:id(),title:"Voice Note",body,favorite:false,deleted:false,updated:Date.now()});save();go("notes")}
+function stopVoice(){if(recognition)recognition.stop();const s=document.getElementById("voiceStatus");if(s)s.textContent="Stopped."}
+function saveVoiceNote(){
+ const field=document.getElementById("voiceText"),body=field.value.trim();
+ if(!body)return alert("There is no transcript yet.");
+ data.notes.push({id:makeId(),title:"Voice Note",body,favorite:false,deleted:false,updated:Date.now()});
+ saveData();setPage("notes");
+}
 
-function flashcards(){
- return `<div class="panel"><h2>Create a flashcard</h2><input id="flashQ" placeholder="Question or term"><br><br><textarea id="flashA" placeholder="Answer or definition"></textarea><br><br><button class="btn" onclick="addFlash()">Save Flashcard</button></div><br><div class="cards">${data.flashcards.map((f,i)=>`<div class="note"><div class="tag">FLASHCARD ${i+1}</div><h3>${esc(f.q)}</h3><p>${esc(f.a)}</p><button class="btn danger small" onclick="removeFlash('${f.id}')">Delete</button></div>`).join("")||"<div class='empty'>No flashcards yet.</div>"}</div>`;
+function flashcardsPage(){
+ return `<div class="panel"><h2>Create a flashcard</h2><input id="flashQ" placeholder="Question or term"><br><br><textarea id="flashA" placeholder="Answer or definition"></textarea><br><br><button class="btn" onclick="addFlashcard()">Save Flashcard</button></div><br>
+ <div class="cards">${data.flashcards.map((f,i)=>`<div class="note"><div class="tag">FLASHCARD ${i+1}</div><h3>${safe(f.q)}</h3><p>${safe(f.a)}</p><button class="btn danger small" onclick="removeFlashcard('${f.id}')">Delete</button></div>`).join("")||"<div class='empty'>No flashcards yet.</div>"}</div>`;
 }
-function addFlash(){let q=document.getElementById("flashQ").value.trim(),a=document.getElementById("flashA").value.trim();if(!q||!a)return alert("Enter both a question and answer.");data.flashcards.push({id:id(),q,a});save();render()}
-function removeFlash(x){data.flashcards=data.flashcards.filter(f=>f.id!==x);save();render()}
+function addFlashcard(){
+ const q=document.getElementById("flashQ").value.trim(),a=document.getElementById("flashA").value.trim();
+ if(!q||!a)return alert("Enter both a question and answer.");
+ data.flashcards.push({id:makeId(),q,a});saveData();render();
+}
+function removeFlashcard(flashId){data.flashcards=data.flashcards.filter(f=>f.id!==flashId);saveData();render()}
 
 /* QUIZ MAKER */
-function quiz(){
- if(quizActive)return quizTaking();
+function quizPage(){
+ if(quizActive)return quizTakingPage();
  return `<div class="panel">
- <div class="tag">AUTOMATIC CHOICE GENERATOR</div>
- <h2>Create a quiz question</h2>
- <p>Enter a question. NoteFlow will create four answer choices for you. Then select the correct answer.</p>
+ <div class="tag">QUIZ BUILDER</div><h2>Create a quiz question</h2>
+ <p>Enter a question, generate four suggested choices, then select the correct answer.</p>
  <textarea id="quizQuestion" placeholder="Example: What is the largest planet in our solar system?"></textarea>
  <div class="actions"><button class="btn" onclick="generateChoices()">✦ Generate 4 Choices</button></div>
- <div id="generatedArea"></div>
- </div>
- <br><div class="panel"><h2>Your quiz questions (${data.quiz.length})</h2>
- ${data.quiz.map((q,i)=>`<div class="option"><span>${i+1}. ${esc(q.question)}</span><button class="btn danger small" onclick="removeQuestion('${q.id}')">Delete</button></div>`).join("")||"<p>No questions saved yet.</p>"}
+ <div id="generatedArea"></div></div><br>
+ <div class="panel"><h2>Your quiz questions (${data.quiz.length})</h2>
+ ${data.quiz.map((q,i)=>`<div class="option"><span>${i+1}. ${safe(q.question)}</span><button class="btn danger small" onclick="removeQuestion('${q.id}')">Delete</button></div>`).join("")||"<p>No questions saved yet.</p>"}
  ${data.quiz.length?'<div class="actions"><button class="btn" onclick="beginQuiz()">▶ Start Quiz</button></div>':""}
  </div>`;
 }
@@ -239,7 +351,7 @@ function generateChoices(){
  const question=document.getElementById("quizQuestion").value.trim();
  if(question.length<5)return alert("Please enter a complete question.");
  const q=question.toLowerCase();
- let correct="",wrong=[];
+ let correct,wrong;
  if(q.includes("largest planet")){correct="Jupiter";wrong=["Earth","Mars","Venus"]}
  else if(q.includes("capital of france")){correct="Paris";wrong=["Rome","Madrid","Berlin"]}
  else if(q.includes("capital of pakistan")){correct="Islamabad";wrong=["Karachi","Lahore","Peshawar"]}
@@ -251,51 +363,74 @@ function generateChoices(){
  else if(q.includes("human body")&&q.includes("pump")){correct="The heart";wrong=["The lungs","The stomach","The brain"]}
  else if(q.includes("h2o")||q.includes("water formula")){correct="H₂O";wrong=["CO₂","O₂","NaCl"]}
  else{
-  const words=question.replace(/[?.,!]/g,"").split(/\s+/).filter(w=>w.length>3);
-  const topic=words.slice(-3).join(" ")||"the topic";
-  correct="The correct answer about "+topic;
-  wrong=["An unrelated answer about "+topic,"The opposite of the correct idea","None of these explanations"];
+  return alert("I don't have a reliable built-in answer for that question yet. This version supports the example topics listed in the Quiz Maker. It does not use an AI service.");
  }
  const choices=[correct,...wrong].sort(()=>Math.random()-.5);
- document.getElementById("generatedArea").innerHTML=`<hr><h3>Choose the correct answer</h3><p class="muted">Select the right option before saving.</p>${choices.map((v,i)=>`<label class="option"><input type="radio" name="correctChoice" value="${esc(v)}"><span>${String.fromCharCode(65+i)}. ${esc(v)}</span></label>`).join("")}<div class="actions"><button class="btn" onclick="saveGeneratedQuestion()">Save Question</button><button class="btn secondary" onclick="generateChoices()">Regenerate Choices</button></div>`;
- window.generatedQuiz={question,choices,correct};
+ generatedQuiz={question,choices,correct};
+ document.getElementById("generatedArea").innerHTML=`<hr><h3>Choose the correct answer</h3>
+ ${choices.map((v,i)=>`<label class="option"><input type="radio" name="correctChoice" value="${i}"><span>${String.fromCharCode(65+i)}. ${safe(v)}</span></label>`).join("")}
+ <div class="actions"><button class="btn" onclick="saveGeneratedQuestion()">Save Question</button><button class="btn secondary" onclick="generateChoices()">Regenerate Choices</button></div>`;
 }
 function saveGeneratedQuestion(){
  const selected=document.querySelector('input[name="correctChoice"]:checked');
  if(!selected)return alert("Select the correct answer first.");
- data.quiz.push({id:id(),question:window.generatedQuiz.question,choices:window.generatedQuiz.choices,correct:selected.value});
- save();render();
+ data.quiz.push({id:makeId(),question:generatedQuiz.question,choices:generatedQuiz.choices,correct:generatedQuiz.choices[Number(selected.value)]});
+ generatedQuiz=null;saveData();render();
 }
-function removeQuestion(x){data.quiz=data.quiz.filter(q=>q.id!==x);save();render()}
+function removeQuestion(questionId){data.quiz=data.quiz.filter(q=>q.id!==questionId);saveData();render()}
 function beginQuiz(){if(!data.quiz.length)return;quizIndex=0;quizScore=0;quizActive=true;render()}
-function quizTaking(){
+function quizTakingPage(){
+ if(quizIndex>=data.quiz.length){
+  return `<div class="panel" style="text-align:center"><h2>Quiz complete!</h2><div class="timer">${quizScore} / ${data.quiz.length}</div><p>You scored ${Math.round(quizScore/data.quiz.length*100)}%.</p><button class="btn" onclick="quizActive=false;render()">Finish</button></div>`;
+ }
  const q=data.quiz[quizIndex];
- if(!q)return `<div class="panel"><h2>Quiz complete!</h2><div class="timer">${quizScore} / ${data.quiz.length}</div><p>You got ${Math.round(quizScore/data.quiz.length*100)}% correct.</p><button class="btn" onclick="quizActive=false;render()">Finish</button></div>`;
- return `<div class="panel"><div class="tag">QUESTION ${quizIndex+1} OF ${data.quiz.length}</div><h2>${esc(q.question)}</h2>${q.choices.map(v=>`<button class="option" style="width:100%;text-align:left;color:white" onclick="answerQuiz('${encodeURIComponent(v)}')">${esc(v)}</button>`).join("")}</div>`;
+ return `<div class="panel"><div class="tag">QUESTION ${quizIndex+1} OF ${data.quiz.length}</div><h2>${safe(q.question)}</h2>
+ ${q.choices.map((v,i)=>`<button class="option" style="width:100%;text-align:left;color:white" onclick="answerQuiz(${i})">${safe(v)}</button>`).join("")}</div>`;
 }
-function answerQuiz(encoded){
- const answer=decodeURIComponent(encoded),q=data.quiz[quizIndex];
- if(answer===q.correct)quizScore++;
+function answerQuiz(choiceIndex){
+ const q=data.quiz[quizIndex];if(!q)return;
+ if(q.choices[choiceIndex]===q.correct)quizScore++;
  quizIndex++;render();
 }
 
-function journal(){
- return `<div class="panel"><h2>Write in your journal</h2><textarea id="journalText" placeholder="How was your day? What did you learn?"></textarea><br><br><button class="btn" onclick="saveJournal()">Save Entry</button></div><br><div class="cards">${data.journal.slice().reverse().map(j=>`<div class="note"><div class="tag">${esc(j.date)}</div><p>${esc(j.text)}</p><button class="btn danger small" onclick="removeJournal('${j.id}')">Delete</button></div>`).join("")||"<div class='empty'>Your journal is empty.</div>"}</div>`;
+function journalPage(){
+ return `<div class="panel"><h2>Write in your journal</h2><textarea id="journalText" placeholder="How was your day? What did you learn?"></textarea><br><br><button class="btn" onclick="saveJournalEntry()">Save Entry</button></div><br>
+ <div class="cards">${data.journal.slice().reverse().map(j=>`<div class="note"><div class="tag">${safe(j.date)}</div><p>${safe(j.text)}</p><button class="btn danger small" onclick="removeJournalEntry('${j.id}')">Delete</button></div>`).join("")||"<div class='empty'>Your journal is empty.</div>"}</div>`;
 }
-function saveJournal(){let text=document.getElementById("journalText").value.trim();if(!text)return;data.journal.push({id:id(),text,date:new Date().toLocaleDateString()});save();render()}
-function removeJournal(x){data.journal=data.journal.filter(j=>j.id!==x);save();render()}
+function saveJournalEntry(){
+ const text=document.getElementById("journalText").value.trim();if(!text)return;
+ data.journal.push({id:makeId(),text,date:new Date().toLocaleDateString()});saveData();render();
+}
+function removeJournalEntry(journalId){data.journal=data.journal.filter(j=>j.id!==journalId);saveData();render()}
 
 function exportPage(){
- return `<div class="panel"><h2>Export your NoteFlow data</h2><p>Download your notes, tasks, flashcards, quiz questions, planner and journal as a JSON backup.</p><button class="btn" onclick="exportData()">⇩ Download Backup</button><hr><h2>Import a backup</h2><p>Select a NoteFlow JSON backup file.</p><input type="file" id="importFile" accept=".json"><br><br><button class="btn secondary" onclick="importData()">Import Backup</button></div>`;
+ return `<div class="panel"><h2>Export your NoteFlow data</h2>
+ <p>Download your notes, tasks, flashcards, quiz questions, planner and journal as a JSON backup.</p>
+ <button class="btn" onclick="exportData()">⇩ Download Backup</button>
+ <hr><h2>Import a backup</h2><p>Select a NoteFlow JSON backup file.</p>
+ <input type="file" id="importFile" accept=".json"><br><br><button class="btn secondary" onclick="importData()">Import Backup</button></div>`;
 }
 function exportData(){
  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
- const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="noteflow-backup.json";a.click();URL.revokeObjectURL(a.href);
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download="noteflow-backup.json";a.click();
+ URL.revokeObjectURL(url);
 }
 function importData(){
- const file=document.getElementById("importFile").files[0];if(!file)return alert("Choose a backup file.");
- const reader=new FileReader();reader.onload=()=>{try{const imported=JSON.parse(reader.result);if(!imported||typeof imported!=="object")throw Error();data={...data,...imported};save();render();alert("Backup imported successfully.")}catch(e){alert("That file is not a valid NoteFlow backup.")}};reader.readAsText(file);
+ const file=document.getElementById("importFile").files[0];
+ if(!file)return alert("Choose a backup file first.");
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const imported=JSON.parse(reader.result);
+   if(!imported||typeof imported!=="object")throw new Error("Invalid backup");
+   data={...emptyData,...data,...imported};saveData();render();
+   alert("Backup imported successfully.");
+  }catch(error){alert("That file is not a valid NoteFlow backup.")}
+ };
+ reader.readAsText(file);
 }
+
 render();
 </script>
 </body>
