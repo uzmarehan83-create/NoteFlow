@@ -1424,7 +1424,7 @@ async function askCoach(){
   const res=await fetch("https://noteflow-coach.uzmarehan83.workers.dev/",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message:prompt})
+   body:JSON.stringify({goal:prompt,preferences:""})
   });
 
   if(!res.ok)throw new Error("Connection failed");
