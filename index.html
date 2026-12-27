@@ -1407,199 +1407,54 @@ function importData(){
  reader.readAsText(file);
 }
 
-// AI COACH
+// AI COasync function askCoach() {
+  const prompt = document.getElementById("coachPrompt").value.trim();
 
-async function askCoach(){
- const prompt=document.getElementById("coachPrompt").value.trim();
- if(!prompt)return showToast("Write your question first!");
+  if (!prompt) return showToast("Write your question first!");
 
- const button=document.getElementById("coachButton");
- const response=document.getElementById("coachResponse");
+  const button = document.getElementById("coachButton");
+  const response = document.getElementById("coachResponse");
 
- button.disabled=true;
- button.textContent="✨ Creating your plan...";
- response.innerHTML='<div class="ai-response">Your AI Coach is thinking...</div>';
+  button.disabled = true;
+  button.textContent = "✨ Creating your plan...";
+  response.innerHTML = '<div class="ai-response">Your AI Coach is thinking...</div>';
 
- try{
-  const res=await fetch("https://noteflow-coach.uzmarehan83.workers.dev/",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({goal:prompt,preferences:""})
-  });
+  try {
+    const res = await fetch("https://noteflow-coach.uzmarehan83.workers.dev/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        goal: prompt,
+        preferences: ""
+      })
+    });
 
-  if(!res.ok)throw new Error("Connection failed");
+    const result = await res.json();
 
-  const result=await res.json();
+    if (!res.ok) {
+      throw new Error(result.error || "Request failed: " + res.status);
+    }
 
-  const answer=
-   result.response||
-   result.reply||
-   result.text||
-   result.message||
-   "No response received.";
+    const answer =
+      result.answer ||
+      result.response ||
+      result.reply ||
+      result.text ||
+      result.message ||
+      "No response received.";
 
-  response.innerHTML=`<div class="ai-response">${escapeHTML(answer)}</div>`;
+    response.innerHTML =
+      `<div class="ai-response">${escapeHTML(answer)}</div>`;
 
- }catch(error){
-  response.innerHTML='<div class="ai-response">Could not connect to your AI Coach. Please check your internet connection and try again.</div>';
- }finally{
-  button.disabled=false;
-  button.textContent="✨ Make a Plan with AI";
- }
-}
+  } catch (error) {
+    console.error("NoteFlow AI Coach:", error);
 
-// SEARCH
+    response.innerHTML =
+      `<div class="ai-response">${escapeHTML(error.message)}</div>`;
 
-function searchNotes(query){
- const results=data.notes.filter(n=>
-  (n.title+" "+n.content).toLowerCase().includes(query.toLowerCase())
- );
+  } finally {
+    button.disabled = false;
+    button.textContent = "✨ Make a Plan with AI";
+  }
+}ACH
 
- if(query.trim()){
-  openPage("notes");
-  document.getElementById("notesList").innerHTML=
-   results.length?results.map(noteHTML).join(""):'<div class="empty">No matching notes found.</div>';
- }
-}
-
-// DASHBOARD
-
-function renderDashboard(){
- const completed=data.tasks.filter(t=>t.done).length;
- const activeGoals=data.goals.filter(g=>g.progress<100).length;
- const progress=data.tasks.length?
-  Math.round(completed/data.tasks.length*100):0;
-
- document.getElementById("noteCount").textContent=data.notes.length;
- document.getElementById("taskCount").textContent=completed;
- document.getElementById("goalCount").textContent=activeGoals;
- document.getElementById("progressPercent").textContent=progress+"%";
- document.getElementById("progressRing").style.background=
-  `conic-gradient(#26d9ff 0%,#963cff ${progress}%,#292153 ${progress}%)`;
-
- const recent=data.notes.slice(0,3);
- document.getElementById("recentNotes").innerHTML=recent.length?
-  recent.map((n,i)=>`
-   <div class="note-row">
-    <div class="note-icon ${i%2?"blue":""}">📄</div>
-    <div><h4>${escapeHTML(n.title)}</h4><p>${escapeHTML(new Date(n.date||Date.now()).toLocaleDateString())}</p></div>
-    ${n.pinned?'<span class="note-pin">📌</span>':""}
-   </div>`).join(""):'<p style="color:var(--muted)">Your notes will appear here.</p>';
-
- const upcoming=data.tasks.filter(t=>!t.done).slice(0,3);
-
- document.getElementById("upcomingTasks").innerHTML=upcoming.length?
-  upcoming.map(t=>`
-   <div class="task-row">
-    <button class="task-circle" onclick="toggleTask('${t.id}')"></button>
-    <div class="task-info"><h4>${escapeHTML(t.title)}</h4><p>${escapeHTML(t.date||"No due date")}</p></div>
-    <span class="priority ${escapeHTML(t.priority)}">${escapeHTML(t.priority)}</span>
-   </div>`).join(""):'<p style="color:var(--muted)">No pending tasks. Enjoy your free time!</p>';
-
- const goal=data.goals.find(g=>g.progress<100)||data.goals[0];
-
- document.getElementById("dashboardGoal").innerHTML=goal?
-  `<div class="goal-line">
-   <span class="goal-emoji">🎯</span>
-   <div style="flex:1">
-    <div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:9px">
-     <span style="font-size:13px">${escapeHTML(goal.title)}</span>
-     <strong>${goal.progress}%</strong>
-    </div>
-    <div class="goal-track"><div class="goal-fill" style="width:${goal.progress}%"></div></div>
-   </div>
-  </div>`:'<p style="color:var(--muted)">Create your first goal to track progress.</p>';
-}
-
-// RENDER ALL
-
-function renderAll(){
- renderDashboard();
-
- document.getElementById("notesList").innerHTML=
-  data.notes.length?data.notes.map(noteHTML).join(""):'<div class="empty"><div class="empty-icon">📝</div>No notes yet. Create your first note!</div>';
-
- const favorites=data.notes.filter(n=>n.favorite);
-
- document.getElementById("favoritesList").innerHTML=
-  favorites.length?favorites.map(noteHTML).join(""):'<div class="empty">⭐ No favorite notes yet.</div>';
-
- document.getElementById("trashList").innerHTML=
-  data.trash.length?data.trash.map(n=>`
-   <div class="content-item">
-    <div><h3>${escapeHTML(n.title)}</h3><p>${escapeHTML(n.content)}</p></div>
-    <div class="item-actions">
-     <button class="small-btn" onclick="restoreNote('${n.id}')">Restore</button>
-     <button class="small-btn danger" onclick="permanentDelete('${n.id}')">Delete Forever</button>
-    </div>
-   </div>`).join(""):'<div class="empty">🗑️ Your trash is empty.</div>';
-
- document.getElementById("tasksList").innerHTML=
-  data.tasks.length?data.tasks.map(taskHTML).join(""):'<div class="empty">☑️ No tasks yet.</div>';
-
- document.getElementById("plannerList").innerHTML=
-  data.planner.length?data.planner.map(p=>`
-   <div class="content-item">
-    <div><h3>📅 ${escapeHTML(p.title)}</h3><p>${escapeHTML(p.date)} ${escapeHTML(p.time)}<br>${escapeHTML(p.details)}</p></div>
-    <button class="small-btn danger" onclick="deletePlan('${p.id}')">Delete</button>
-   </div>`).join(""):'<div class="empty">📅 Your schedule is waiting.</div>';
-
- document.getElementById("goalsList").innerHTML=
-  data.goals.length?data.goals.map(g=>`
-   <div class="content-item">
-    <div style="flex:1">
-     <h3>🎯 ${escapeHTML(g.title)}</h3>
-     <div class="goal-track" style="margin-top:12px"><div class="goal-fill" style="width:${g.progress}%"></div></div>
-     <p style="margin-top:7px">${g.progress}% complete</p>
-    </div>
-    <div class="item-actions">
-     <button class="small-btn" onclick="changeGoal('${g.id}')">Update</button>
-     <button class="small-btn danger" onclick="deleteGoal('${g.id}')">Delete</button>
-    </div>
-   </div>`).join(""):'<div class="empty">🎯 Set your first goal!</div>';
-
- document.getElementById("flashcardsList").innerHTML=
-  data.flashcards.length?data.flashcards.map(c=>`
-   <div class="content-item" style="display:block">
-    <div class="flashcard" onclick="flipCard('${c.id}')">
-     <div>
-      <div>${escapeHTML(c.question)}</div>
-      <div id="answer-${c.id}" style="display:none;color:#d4a9ff;margin-top:20px">${escapeHTML(c.answer)}</div>
-      <p style="margin-top:15px;font-size:12px;color:#bba8ed">Click to reveal answer</p>
-     </div>
-    </div>
-    <button class="small-btn danger" style="margin-top:12px" onclick="deleteFlashcard('${c.id}')">Delete</button>
-   </div>`).join(""):'<div class="empty">🗂️ Create your first flashcard!</div>';
-
- document.getElementById("journalList").innerHTML=
-  data.journal.length?data.journal.map(j=>`
-   <div class="content-item">
-    <div><h3>📖 Journal Entry</h3><p>${escapeHTML(j.content)}<br><br>${escapeHTML(j.date)}</p></div>
-    <button class="small-btn danger" onclick="deleteJournal('${j.id}')">Delete</button>
-   </div>`).join(""):'<div class="empty">📖 Your journal is waiting for your first entry.</div>';
-
- if(window.lucide)lucide.createIcons();
-}
-
-// THEME
-
-function toggleTheme(){
- document.body.classList.toggle("light");
-
- if(document.body.classList.contains("light")){
-  document.body.style.filter="brightness(1.35)";
-  showToast("Brighter view enabled.");
- }else{
-  document.body.style.filter="";
-  showToast("Dark theme restored.");
- }
-}
-
-// INITIALIZE
-
-renderAll();
-updateTimer();
-
-</script>
-</body>
-</html>
